@@ -33,7 +33,7 @@ never commit `.env`).
 ## How the project is organised
 
 - `BIBLE.md`: the full spec (design, data model, pages, rules).
-- `CLAUDE.md`: file ownership and workflow rules both developers' Claude follow.
+- `AGENTS.md`: file ownership and workflow rules both developers' AI agents follow (`CLAUDE.md` points to it).
 - `src/types.ts`, `src/config.ts`: the shared contract.
 - `src/lib/`: data access (`api.ts`), link helpers (`media.ts`), Supabase (Dev 2).
 - `src/pages/`, `src/components/`: the public website (Dev 1); `src/pages/admin/`: admin area (Dev 2).

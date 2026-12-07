@@ -1,6 +1,6 @@
 # CE Library — Project Bible
 
-The spec both Claudes read. Prompts name the sections they need; read only those.
+The spec both AI agents read (Claude Code for Dev 2, Google Antigravity for Dev 1). Prompts name the sections they need; read only those.
 If you change this file, change the Bible tab in the shared doc too (and the other way round).
 
 ## 1. Vision
@@ -34,7 +34,7 @@ Google Drive link ("Anyone with the link") instead of an upload.
 | --- | --- | --- |
 | Public website: design, pages, components, languages | Dev 1 | `src/components/` (not `admin/`), `src/pages/` (not `admin/`), `src/styles/`, `src/i18n/`, `public/`, `index.html`, Tailwind config |
 | Data, Supabase, admin page, deploy, scripts | Dev 2 | `src/lib/`, `src/pages/admin/`, `src/components/admin/`, `supabase/`, `scripts/`, `.github/`, `vercel.json`, `.env.example` |
-| Shared contract (message your partner first, small separate PR) | Both | `src/types.ts`, `src/config.ts`, `src/App.tsx`, `package.json`, `CLAUDE.md`, `BIBLE.md` |
+| Shared contract (message your partner first, small separate PR) | Both | `src/types.ts`, `src/config.ts`, `src/App.tsx`, `package.json`, `AGENTS.md`, `CLAUDE.md`, `BIBLE.md` |
 
 Rules:
 - Public UI never imports Supabase. It only calls functions from `src/lib/api.ts` and `src/lib/media.ts`.
