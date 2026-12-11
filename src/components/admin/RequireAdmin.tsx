@@ -2,7 +2,8 @@
 import type { ReactNode } from 'react';
 import { Link, Navigate, useLocation } from 'react-router';
 import { useAuth } from '../../lib/authContext';
-import { AdminButton, AdminMessage } from './AdminUi';
+import { Button, Spinner } from '../ui';
+import { AdminMessage } from './AdminUi';
 
 export default function RequireAdmin({ children }: { children: ReactNode }) {
   const { configured, loading, user, isAdmin, signOut } = useAuth();
@@ -11,8 +12,8 @@ export default function RequireAdmin({ children }: { children: ReactNode }) {
   if (!configured) {
     return (
       <AdminMessage>
-        <h1 className="text-lg font-semibold text-slate-900">Admin is not set up</h1>
-        <p className="text-sm text-slate-600">
+        <h1 className="text-lg font-semibold">Admin is not set up</h1>
+        <p className="text-sm text-slate-600 dark:text-slate-400">
           VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY are missing from .env.
         </p>
       </AdminMessage>
@@ -22,9 +23,7 @@ export default function RequireAdmin({ children }: { children: ReactNode }) {
   if (loading) {
     return (
       <AdminMessage>
-        <p className="text-sm text-slate-600" role="status">
-          Checking your sign-in…
-        </p>
+        <Spinner label="Checking your sign-in" />
       </AdminMessage>
     );
   }
@@ -34,17 +33,17 @@ export default function RequireAdmin({ children }: { children: ReactNode }) {
   if (!isAdmin) {
     return (
       <AdminMessage>
-        <h1 className="text-lg font-semibold text-slate-900">Not an admin</h1>
-        <p className="text-sm text-slate-600">
+        <h1 className="text-lg font-semibold">Not an admin</h1>
+        <p className="text-sm text-slate-600 dark:text-slate-400">
           {user.email} is signed in but is not in the admins list.
         </p>
         <div className="flex justify-center gap-2">
-          <AdminButton variant="plain" onClick={() => void signOut()}>
+          <Button variant="secondary" onClick={() => void signOut()}>
             Sign out
-          </AdminButton>
+          </Button>
           <Link
             to="/"
-            className="inline-flex min-h-11 items-center px-4 text-sm font-medium text-slate-800 underline"
+            className="inline-flex min-h-11 items-center rounded-lg px-4 text-sm font-medium text-blue-700 hover:underline dark:text-blue-400"
           >
             Go to the site
           </Link>

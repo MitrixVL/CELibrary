@@ -2,7 +2,8 @@
 import { useState, type FormEvent } from 'react';
 import { Navigate, useLocation } from 'react-router';
 import { SITE_NAME } from '../../config';
-import { AdminButton, AdminField, AdminMessage } from '../../components/admin/AdminUi';
+import { AdminMessage } from '../../components/admin/AdminUi';
+import { Button, Input } from '../../components/ui';
 import { useAuth } from '../../lib/authContext';
 
 export default function LoginPage() {
@@ -28,14 +29,14 @@ export default function LoginPage() {
 
   return (
     <AdminMessage>
-      <h1 className="text-lg font-semibold text-slate-900">{SITE_NAME} admin</h1>
+      <h1 className="text-lg font-semibold">{SITE_NAME} admin</h1>
       {!configured ? (
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-slate-600 dark:text-slate-400">
           VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY are missing from .env.
         </p>
       ) : (
         <form onSubmit={onSubmit} className="space-y-4 text-start">
-          <AdminField
+          <Input
             id="admin-email"
             label="Email"
             type="email"
@@ -44,7 +45,7 @@ export default function LoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-          <AdminField
+          <Input
             id="admin-password"
             label="Password"
             type="password"
@@ -54,13 +55,13 @@ export default function LoginPage() {
             onChange={(e) => setPassword(e.target.value)}
           />
           {error && (
-            <p role="alert" className="text-sm font-medium text-red-700">
+            <p role="alert" className="text-sm font-medium text-red-600 dark:text-red-400">
               {error}
             </p>
           )}
-          <AdminButton type="submit" className="w-full" disabled={busy || loading}>
-            {busy ? 'Signing in…' : 'Sign in'}
-          </AdminButton>
+          <Button type="submit" fullWidth loading={busy} disabled={loading}>
+            Sign in
+          </Button>
         </form>
       )}
     </AdminMessage>
