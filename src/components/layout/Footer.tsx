@@ -5,24 +5,24 @@ import { Logo } from './Logo';
 
 export function Footer() {
   const linkClass =
-    'inline-flex min-h-11 items-center text-sm text-slate-600 transition-colors hover:text-blue-700 dark:text-slate-400 dark:hover:text-blue-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400 rounded';
+    'inline-flex min-h-11 items-center text-sm text-[#57514C] transition-colors hover:text-[#111111] dark:text-[#A8A099] dark:hover:text-[#F7F4F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5EFEA] rounded-full px-1';
 
   return (
-    <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+    <footer className="border-t border-[#EAE2DC] bg-[#F5EFEA] dark:border-[#2E2A27] dark:bg-[#1E1C1A]">
       <div className="mx-auto max-w-6xl px-4 py-8 sm:py-10">
         <div className="grid gap-8 md:grid-cols-3">
           <div className="space-y-3">
             <Logo />
-            <p className="max-w-sm text-sm text-slate-600 dark:text-slate-400">
+            <p className="max-w-sm text-sm text-[#57514C] dark:text-[#A8A099]">
               {t('footer.aboutLine')}
             </p>
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+            <p className="text-xs font-semibold text-[#6C6560] dark:text-[#9D958E]">
               {UNIVERSITY} · {DEPARTMENT}
             </p>
           </div>
 
           <nav aria-label={t('footer.stagesHeading')} className="space-y-1">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-100">
+            <p className="px-1 text-xs font-semibold uppercase tracking-wider text-[#111111] dark:text-[#F7F4F1]">
               {t('footer.stagesHeading')}
             </p>
             <ul className="grid grid-cols-2 gap-x-4 md:grid-cols-1">
@@ -37,7 +37,7 @@ export function Footer() {
           </nav>
 
           <nav aria-label={t('footer.navigationLabel')} className="space-y-1">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-100">
+            <p className="px-1 text-xs font-semibold uppercase tracking-wider text-[#111111] dark:text-[#F7F4F1]">
               {t('footer.linksHeading')}
             </p>
             <ul className="space-y-0.5">
@@ -61,7 +61,7 @@ export function Footer() {
               <li className="pt-2">
                 <Link
                   to="/suggest"
-                  className="inline-flex min-h-11 items-center justify-center rounded-lg bg-blue-700 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-800 dark:bg-blue-400 dark:text-slate-950 dark:hover:bg-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-blue-400 dark:focus-visible:ring-offset-slate-950"
+                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#111111] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#2a2725] dark:bg-[#F5EFEA] dark:text-[#111111] dark:hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5EFEA] dark:focus-visible:ring-[#F5EFEA] dark:focus-visible:ring-offset-[#1E1C1A]"
                 >
                   {t('footer.suggestCta')}
                 </Link>

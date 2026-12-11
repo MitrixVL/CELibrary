@@ -56,7 +56,7 @@ export function Tabs({ items, value, onChange, ariaLabel, className = '' }: Tabs
       role="tablist"
       aria-label={ariaLabel}
       className={[
-        'flex items-center gap-1 overflow-x-auto border-b border-slate-200 dark:border-slate-800',
+        'inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full bg-[#F5EFEA] p-1 dark:bg-[#262320]',
         className,
       ]
         .filter(Boolean)
@@ -78,22 +78,22 @@ export function Tabs({ items, value, onChange, ariaLabel, className = '' }: Tabs
             onClick={() => onChange(item.id)}
             onKeyDown={(e) => handleKeyDown(e, idx)}
             className={[
-              'relative inline-flex min-h-11 shrink-0 items-center gap-2 border-b-2 px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400',
+              'relative inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium transition-all cursor-pointer',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5EFEA]',
               'disabled:opacity-50 disabled:pointer-events-none',
               isSelected
-                ? 'border-blue-700 text-blue-700 dark:border-blue-400 dark:text-blue-400'
-                : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100',
+                ? 'bg-[#111111] text-white shadow-[0_4px_12px_rgba(17,17,17,0.14)] dark:bg-[#F5EFEA] dark:text-[#111111]'
+                : 'text-[#57514C] hover:text-[#111111] dark:text-[#B5AEA8] dark:hover:text-[#F7F4F1]',
             ].join(' ')}
           >
             <span>{item.label}</span>
             {item.count !== undefined && (
               <span
                 className={[
-                  'rounded-md px-1.5 py-0.5 text-xs tabular-nums',
+                  'rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums',
                   isSelected
-                    ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
-                    : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300',
+                    ? 'bg-white/20 text-white dark:bg-[#111111]/15 dark:text-[#111111]'
+                    : 'bg-white text-[#111111] dark:bg-[#141312] dark:text-[#F7F4F1]',
                 ].join(' ')}
               >
                 {item.count}

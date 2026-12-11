@@ -10,7 +10,7 @@ import {
   Link2,
   PlayCircle,
 } from 'lucide-react';
-import { COURSE_COLORS, DEPARTMENT, STAGES, UNIVERSITY } from '../config';
+import { DEPARTMENT, STAGES, UNIVERSITY, type CourseColor } from '../config';
 import { t } from '../i18n';
 import { ApiError, getCourses, getRecentResources, getStats } from '../lib/api';
 import type { Course, Resource, Stats } from '../types';
@@ -29,6 +29,8 @@ interface AsyncBlock<T> {
   error: string | null;
 }
 
+const STAGE_PASTEL_THEMES: CourseColor[] = ['rose', 'amber', 'violet', 'teal'];
+
 function formatError(err: unknown): string {
   if (err instanceof ApiError) return t(err.key);
   return t('errors.generic');
@@ -39,10 +41,10 @@ function BlockError({ message, onRetry }: { message: string; onRetry: () => void
     <Card className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
       <div className="flex items-start gap-3">
         <AlertCircle
-          className="mt-0.5 h-5 w-5 shrink-0 text-red-600 dark:text-red-400"
+          className="mt-0.5 h-5 w-5 shrink-0 text-[#9F2D40] dark:text-[#FDA4AF]"
           aria-hidden="true"
         />
-        <p className="text-sm text-slate-700 dark:text-slate-300">{message}</p>
+        <p className="text-sm text-[#1D1B1A] dark:text-[#D6CFC8]">{message}</p>
       </div>
       <Button variant="secondary" size="sm" onClick={onRetry}>
         {t('common.retry')}
@@ -139,26 +141,30 @@ export default function HomePage() {
     navigate(trimmed ? `/search?q=${encodeURIComponent(trimmed)}` : '/search');
   };
 
-  const quickLinks: { to: string; label: string; icon: ReactNode }[] = [
+  const quickLinks: { to: string; label: string; icon: ReactNode; iconBg: string }[] = [
     {
       to: '/search?type=video',
       label: t('home.quick.videos'),
-      icon: <PlayCircle className="h-4 w-4 text-red-600 dark:text-red-400" />,
+      icon: <PlayCircle className="h-4 w-4 text-[#9F2D40] dark:text-[#FDA4AF]" />,
+      iconBg: 'bg-[#F6CFD4] dark:bg-[#3A2228]',
     },
     {
       to: '/search?type=pdf',
       label: t('home.quick.pdfs'),
-      icon: <FileText className="h-4 w-4 text-amber-600 dark:text-amber-400" />,
+      icon: <FileText className="h-4 w-4 text-[#8F5512] dark:text-[#FCD34D]" />,
+      iconBg: 'bg-[#FBE0BC] dark:bg-[#3A2B1C]',
     },
     {
       to: '/search?category=exam',
       label: t('home.quick.exams'),
-      icon: <FileCheck className="h-4 w-4 text-blue-700 dark:text-blue-400" />,
+      icon: <FileCheck className="h-4 w-4 text-[#372A85] dark:text-[#C4B5FD]" />,
+      iconBg: 'bg-[#DCD8FF] dark:bg-[#27243B]',
     },
     {
       to: '/search?category=lab',
       label: t('home.quick.labs'),
-      icon: <FlaskConical className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />,
+      icon: <FlaskConical className="h-4 w-4 text-[#145B43] dark:text-[#6EE7B7]" />,
+      iconBg: 'bg-[#C7F2E2] dark:bg-[#1B332B]',
     },
   ];
 
@@ -166,22 +172,22 @@ export default function HomePage() {
     {
       key: 'courses',
       label: t('home.stats.courses'),
-      icon: <BookOpen className="h-4 w-4 text-blue-700 dark:text-blue-400" />,
+      icon: <BookOpen className="h-4 w-4 text-[#111111] dark:text-[#F5EFEA]" />,
     },
     {
       key: 'video',
       label: t('home.stats.videos'),
-      icon: <PlayCircle className="h-4 w-4 text-red-600 dark:text-red-400" />,
+      icon: <PlayCircle className="h-4 w-4 text-[#9F2D40] dark:text-[#FDA4AF]" />,
     },
     {
       key: 'pdf',
       label: t('home.stats.pdfs'),
-      icon: <FileText className="h-4 w-4 text-amber-600 dark:text-amber-400" />,
+      icon: <FileText className="h-4 w-4 text-[#8F5512] dark:text-[#FCD34D]" />,
     },
     {
       key: 'link',
       label: t('home.stats.links'),
-      icon: <Link2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />,
+      icon: <Link2 className="h-4 w-4 text-[#145B43] dark:text-[#6EE7B7]" />,
     },
   ];
 
@@ -189,14 +195,14 @@ export default function HomePage() {
     <Layout title={t('home.pageTitle')}>
       <div className="mx-auto max-w-6xl space-y-12 px-4 py-8 sm:py-12">
         {/* 1. Opening Section */}
-        <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+        <section className="rounded-[28px] border border-[#EAE2DC] bg-[#F5EFEA] p-6 sm:p-8 dark:border-[#2E2A27] dark:bg-[#1E1C1A]">
+          <p className="inline-flex items-center gap-2 rounded-full bg-[#C7F2E2] px-3 py-1 text-xs font-semibold text-[#145B43] dark:bg-[#1A312A] dark:text-[#6EE7B7]">
             {UNIVERSITY} · {DEPARTMENT}
           </p>
-          <h1 className="mt-2 max-w-2xl text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100">
+          <h1 className="mt-3 max-w-2xl text-3xl font-bold tracking-[-0.03em] text-[#111111] sm:text-4xl dark:text-[#F7F4F1]">
             {t('home.heroTitle')}
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#57514C] sm:text-base dark:text-[#B5AEA8]">
             {t('home.heroSubtitle')}
           </p>
 
@@ -206,21 +212,30 @@ export default function HomePage() {
             className="mt-6 flex max-w-2xl flex-col gap-2.5 sm:flex-row"
           >
             <div className="flex-1">
-              <SearchInput value={query} onValueChange={setQuery} />
+              <SearchInput
+                value={query}
+                onValueChange={setQuery}
+                className="bg-white dark:bg-[#141312]"
+              />
             </div>
             <Button type="submit" variant="primary" size="md">
               {t('common.search')}
             </Button>
           </form>
 
-          <nav aria-label={t('home.quickLinksLabel')} className="mt-5 flex flex-wrap gap-2">
+          <nav aria-label={t('home.quickLinksLabel')} className="mt-5 flex flex-wrap gap-2.5">
             {quickLinks.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-white hover:text-slate-900 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-blue-400 dark:focus-visible:ring-offset-slate-900"
+                className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-[#E7DDD5] bg-white ps-1.5 pe-4 py-1.5 text-sm font-medium text-[#111111] transition-colors hover:bg-[#ECE3DB] dark:border-[#38332F] dark:bg-[#262320] dark:text-[#F7F4F1] dark:hover:bg-[#322E2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5EFEA] dark:focus-visible:ring-[#F5EFEA] dark:focus-visible:ring-offset-[#1E1C1A]"
               >
-                <span aria-hidden="true">{item.icon}</span>
+                <span
+                  aria-hidden="true"
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${item.iconBg}`}
+                >
+                  {item.icon}
+                </span>
                 <span>{item.label}</span>
               </Link>
             ))}
@@ -230,10 +245,10 @@ export default function HomePage() {
         {/* 2. Four Stage Cards */}
         <section className="space-y-4">
           <div>
-            <h2 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+            <h2 className="text-xl font-semibold tracking-tight text-[#111111] dark:text-[#F7F4F1]">
               {t('home.stagesHeading')}
             </h2>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            <p className="mt-1 text-sm text-[#6C6560] dark:text-[#A8A099]">
               {t('home.stagesSubheading')}
             </p>
           </div>
@@ -262,36 +277,34 @@ export default function HomePage() {
                   (sum, c) => sum + c.counts.video + c.counts.pdf + c.counts.link,
                   0,
                 );
-                const accent = COURSE_COLORS[idx % COURSE_COLORS.length];
+                const accent = STAGE_PASTEL_THEMES[idx % STAGE_PASTEL_THEMES.length];
 
                 return (
                   <Link
                     key={stage.value}
                     to={`/stage/${stage.value}`}
-                    className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-blue-400 dark:focus-visible:ring-offset-slate-950"
+                    className="group block rounded-[24px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-[#F5EFEA] dark:focus-visible:ring-offset-[#141312]"
                   >
                     <Card
                       interactive
                       accent={accent}
-                      className="flex h-full flex-col justify-between gap-4"
+                      className="flex h-full flex-col justify-between gap-5"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-base font-semibold text-slate-900 transition-colors group-hover:text-blue-700 dark:text-slate-100 dark:group-hover:text-blue-400">
+                        <h3 className="text-lg font-semibold text-[#111111] dark:text-[#F7F4F1]">
                           {t(`stages.${stage.value}`)}
                         </h3>
-                        <ArrowRight
-                          className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-700 dark:group-hover:text-blue-400 rtl:rotate-180"
-                          aria-hidden="true"
-                        />
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/90 text-[#111111] shadow-[0_1px_4px_rgba(0,0,0,0.06)] transition-transform group-hover:translate-x-0.5 dark:bg-[#141312]/80 dark:text-[#F7F4F1]">
+                          <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                        </span>
                       </div>
 
-                      <div className="flex items-center gap-3 text-xs font-medium text-slate-600 dark:text-slate-400">
-                        <span>
+                      <div className="flex items-center gap-2.5 text-xs font-semibold text-[#111111]/80 dark:text-[#E5DFD9]">
+                        <span className="rounded-full bg-white/80 px-2.5 py-0.5 dark:bg-[#141312]/70">
                           {courseCount === 1
                             ? t('home.courseCountOne')
                             : t('home.courseCount', { count: courseCount })}
                         </span>
-                        <span aria-hidden="true">·</span>
                         <span>
                           {resourceCount === 1
                             ? t('home.resourceCountOne')
@@ -310,17 +323,17 @@ export default function HomePage() {
         <section className="space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+              <h2 className="text-xl font-semibold tracking-tight text-[#111111] dark:text-[#F7F4F1]">
                 {t('home.recentHeading')}
               </h2>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              <p className="mt-1 text-sm text-[#6C6560] dark:text-[#A8A099]">
                 {t('home.recentSubheading')}
               </p>
             </div>
 
             <Link
               to="/search"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#F5EFEA] px-4 py-2 text-sm font-medium text-[#111111] transition-colors hover:bg-[#ECE3DB] dark:bg-[#262320] dark:text-[#F7F4F1] dark:hover:bg-[#322E2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5EFEA]"
             >
               <span>{t('home.viewAllSearch')}</span>
               <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
@@ -367,14 +380,14 @@ export default function HomePage() {
 
         {/* 4. Site Stats */}
         <section className="space-y-4">
-          <h2 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+          <h2 className="text-xl font-semibold tracking-tight text-[#111111] dark:text-[#F7F4F1]">
             {t('home.statsHeading')}
           </h2>
 
           {statsState.loading && (
             <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
               {statItems.map((item) => (
-                <Card key={item.key} padding="sm" className="space-y-2.5">
+                <Card key={item.key} padding="sm" accent="slate" className="space-y-2.5">
                   <Skeleton className="h-4 w-20 rounded" />
                   <Skeleton className="h-7 w-12 rounded" />
                 </Card>
@@ -389,12 +402,17 @@ export default function HomePage() {
           {!statsState.loading && !statsState.error && statsState.data && (
             <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
               {statItems.map((item) => (
-                <Card key={item.key} padding="sm" className="space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400">
-                    <span aria-hidden="true">{item.icon}</span>
+                <Card key={item.key} padding="sm" accent="slate" className="space-y-3">
+                  <div className="flex items-center gap-2.5 text-xs font-semibold text-[#57514C] dark:text-[#B5AEA8]">
+                    <span
+                      aria-hidden="true"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white shadow-[0_1px_4px_rgba(0,0,0,0.05)] dark:bg-[#141312]"
+                    >
+                      {item.icon}
+                    </span>
                     <span>{item.label}</span>
                   </div>
-                  <p className="text-2xl font-bold tabular-nums tracking-tight text-slate-900 dark:text-slate-100">
+                  <p className="text-2xl font-bold tabular-nums tracking-tight text-[#111111] dark:text-[#F7F4F1]">
                     {statsState.data![item.key]}
                   </p>
                 </Card>

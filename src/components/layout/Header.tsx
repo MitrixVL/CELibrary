@@ -1,26 +1,16 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router';
 import { ChevronDown, Menu, Moon, Sun } from 'lucide-react';
 import { STAGES } from '../../config';
 import { t } from '../../i18n';
 import { useTheme } from '../../styles/theme';
-import { SearchInput } from '../ui';
+import { HeaderSearch } from './HeaderSearch';
 import { Logo } from './Logo';
 import { MobileMenu } from './MobileMenu';
 
 export function Header() {
-  const { pathname, search } = useLocation();
-  const navigate = useNavigate();
+  const { pathname } = useLocation();
   const { resolvedTheme, toggleTheme } = useTheme();
-
-  const urlQuery = pathname === '/search' ? (new URLSearchParams(search).get('q') ?? '') : '';
-  const [prevUrlQuery, setPrevUrlQuery] = useState(urlQuery);
-  const [query, setQuery] = useState(urlQuery);
-
-  if (urlQuery !== prevUrlQuery) {
-    setPrevUrlQuery(urlQuery);
-    setQuery(urlQuery);
-  }
 
   const [stagesOpen, setStagesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -49,27 +39,21 @@ export function Header() {
     };
   }, [stagesOpen]);
 
-  const handleSearchSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const trimmed = query.trim();
-    navigate(trimmed ? `/search?q=${encodeURIComponent(trimmed)}` : '/search');
-  };
-
   const navLinkClass = (active: boolean) =>
     [
-      'inline-flex min-h-11 items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors whitespace-nowrap',
-      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:ring-offset-white',
-      'dark:focus-visible:ring-blue-400 dark:focus-visible:ring-offset-slate-950',
+      'inline-flex min-h-11 items-center gap-1 rounded-full px-4 py-2 text-sm font-medium transition-colors whitespace-nowrap',
+      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 focus-visible:ring-offset-white',
+      'dark:focus-visible:ring-[#F5EFEA] dark:focus-visible:ring-offset-[#141312]',
       active
-        ? 'text-blue-700 bg-blue-50 dark:text-blue-400 dark:bg-blue-950/60'
-        : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100',
+        ? 'bg-[#111111] text-white dark:bg-[#F5EFEA] dark:text-[#111111]'
+        : 'text-[#57514C] hover:bg-[#F5EFEA] hover:text-[#111111] dark:text-[#B5AEA8] dark:hover:bg-[#262320] dark:hover:text-[#F7F4F1]',
     ].join(' ');
 
   const isStageActive = pathname.startsWith('/stage/');
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-xs dark:border-slate-800 dark:bg-slate-950/95">
+      <header className="sticky top-0 z-40 border-b border-[#EFE8E2] bg-white/95 backdrop-blur-xs dark:border-[#2A2623] dark:bg-[#141312]/95">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
           <div className="flex items-center gap-4 lg:gap-6">
             <Logo onClick={() => setStagesOpen(false)} />
@@ -94,7 +78,7 @@ export function Header() {
                   <div
                     role="menu"
                     aria-label={t('nav.stagesMenuLabel')}
-                    className="absolute start-0 top-full mt-2 w-48 rounded-xl border border-slate-200 bg-white p-1.5 shadow-md dark:border-slate-800 dark:bg-slate-900"
+                    className="absolute start-0 top-full mt-2 w-48 rounded-[22px] border border-[#EAE2DC] bg-white p-1.5 shadow-[0_18px_40px_rgba(17,17,17,0.1)] dark:border-[#332F2C] dark:bg-[#1E1C1A]"
                   >
                     {STAGES.map((stage) => {
                       const target = `/stage/${stage.value}`;
@@ -106,11 +90,11 @@ export function Header() {
                           to={target}
                           onClick={() => setStagesOpen(false)}
                           className={[
-                            'flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-                            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400',
+                            'flex min-h-11 items-center rounded-2xl px-3.5 py-2 text-sm font-medium transition-colors',
+                            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5EFEA]',
                             active
-                              ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-400'
-                              : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100',
+                              ? 'bg-[#111111] text-white dark:bg-[#F5EFEA] dark:text-[#111111]'
+                              : 'text-[#57514C] hover:bg-[#F5EFEA] hover:text-[#111111] dark:text-[#D6CFC8] dark:hover:bg-[#262320] dark:hover:text-[#F7F4F1]',
                           ].join(' ')}
                         >
                           {t(`stages.${stage.value}`)}
@@ -146,13 +130,7 @@ export function Header() {
           </div>
 
           <div className="flex items-center gap-2">
-            <form
-              onSubmit={handleSearchSubmit}
-              role="search"
-              className="hidden md:block md:w-52 lg:w-64"
-            >
-              <SearchInput value={query} onValueChange={setQuery} />
-            </form>
+            <HeaderSearch />
 
             <button
               type="button"
@@ -160,7 +138,7 @@ export function Header() {
               aria-label={
                 resolvedTheme === 'dark' ? t('theme.switchToLight') : t('theme.switchToDark')
               }
-              className="flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-blue-400 dark:focus-visible:ring-offset-slate-950 cursor-pointer"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F5EFEA] text-[#111111] transition-colors hover:bg-[#ECE3DB] dark:bg-[#262320] dark:text-[#F7F4F1] dark:hover:bg-[#322E2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-[#F5EFEA] dark:focus-visible:ring-offset-[#141312] cursor-pointer"
             >
               {resolvedTheme === 'dark' ? (
                 <Sun className="h-4.5 w-4.5" aria-hidden="true" />
@@ -174,7 +152,7 @@ export function Header() {
               onClick={() => setMobileOpen(true)}
               aria-label={t('nav.openMenu')}
               aria-expanded={mobileOpen}
-              className="flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900 md:hidden dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-blue-400 dark:focus-visible:ring-offset-slate-950 cursor-pointer"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F5EFEA] text-[#111111] transition-colors hover:bg-[#ECE3DB] md:hidden dark:bg-[#262320] dark:text-[#F7F4F1] dark:hover:bg-[#322E2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-[#F5EFEA] dark:focus-visible:ring-offset-[#141312] cursor-pointer"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>

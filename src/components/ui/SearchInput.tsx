@@ -1,4 +1,4 @@
-import { useId, type InputHTMLAttributes } from 'react';
+import { useId, type InputHTMLAttributes, type RefObject } from 'react';
 import { Search, X } from 'lucide-react';
 import { t } from '../../i18n';
 
@@ -10,6 +10,8 @@ export interface SearchInputProps extends Omit<
   onValueChange: (value: string) => void;
   label?: string;
   onClear?: () => void;
+  inputRef?: RefObject<HTMLInputElement | null>;
+  shortcutHint?: string;
 }
 
 export function SearchInput({
@@ -18,6 +20,8 @@ export function SearchInput({
   label,
   placeholder,
   onClear,
+  inputRef,
+  shortcutHint,
   id,
   className = '',
   ...rest
@@ -34,21 +38,22 @@ export function SearchInput({
       </label>
       <div className="relative flex items-center">
         <Search
-          className="pointer-events-none absolute start-3.5 h-4 w-4 text-slate-500 dark:text-slate-400"
+          className="pointer-events-none absolute start-4 h-4 w-4 text-[#6C6560] dark:text-[#A8A099]"
           aria-hidden="true"
         />
         <input
+          ref={inputRef}
           id={inputId}
           type="search"
           value={value}
           onChange={(e) => onValueChange(e.target.value)}
           placeholder={resolvedPlaceholder}
           className={[
-            'w-full min-h-11 rounded-lg border border-slate-200 bg-white ps-10 pe-11 py-2 text-sm text-slate-900',
-            'placeholder:text-slate-400 transition-colors hover:border-slate-300',
-            'dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:hover:border-slate-700',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:ring-offset-white',
-            'dark:focus-visible:ring-blue-400 dark:focus-visible:ring-offset-slate-950',
+            'w-full min-h-11 rounded-full border border-transparent bg-[#F5EFEA] ps-10 pe-11 py-2 text-sm text-[#111111]',
+            'placeholder:text-[#6C6560] transition-colors hover:border-[#DED3CA]',
+            'dark:bg-[#262320] dark:text-[#F7F4F1] dark:placeholder:text-[#9D958E] dark:hover:border-[#3D3733]',
+            'focus-visible:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 focus-visible:ring-offset-white',
+            'dark:focus-visible:bg-[#1E1C1A] dark:focus-visible:ring-[#F5EFEA] dark:focus-visible:ring-offset-[#141312]',
             '[&::-webkit-search-cancel-button]:appearance-none',
             className,
           ]
@@ -56,7 +61,7 @@ export function SearchInput({
             .join(' ')}
           {...rest}
         />
-        {value.length > 0 && (
+        {value.length > 0 ? (
           <button
             type="button"
             onClick={() => {
@@ -64,10 +69,19 @@ export function SearchInput({
               onClear?.();
             }}
             aria-label={t('search.clearLabel')}
-            className="absolute end-1 flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400 cursor-pointer"
+            className="absolute end-1.5 flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#111111] shadow-[0_1px_3px_rgba(0,0,0,0.06)] hover:bg-[#ECE3DB] dark:bg-[#141312] dark:text-[#F7F4F1] dark:hover:bg-[#322E2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5EFEA] cursor-pointer"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
+        ) : (
+          shortcutHint && (
+            <kbd
+              aria-hidden="true"
+              className="pointer-events-none absolute end-2.5 hidden h-6 min-w-6 items-center justify-center rounded-full border border-[#E2D6CC] bg-white px-1.5 font-mono text-xs text-[#6C6560] lg:inline-flex dark:border-[#38332F] dark:bg-[#141312] dark:text-[#A8A099]"
+            >
+              {shortcutHint}
+            </kbd>
+          )
         )}
       </div>
     </div>

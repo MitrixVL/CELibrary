@@ -20,19 +20,19 @@ export default function NotFoundPage() {
       <div className="mx-auto flex max-w-lg flex-col items-center px-4 py-16 text-center sm:py-24">
         <div className="mb-4 flex items-center gap-2.5">
           <span
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-blue-700 dark:border-slate-800 dark:bg-slate-900 dark:text-blue-400"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F5EFEA] text-[#111111] dark:bg-[#262320] dark:text-[#F5EFEA]"
             aria-hidden="true"
           >
             <Compass className="h-5 w-5" />
           </span>
-          <Badge tone="blue">{t('notFound.badge')}</Badge>
+          <Badge tone="rose">{t('notFound.badge')}</Badge>
         </div>
 
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
+        <h1 className="text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl dark:text-[#F7F4F1]">
           {t('notFound.title')}
         </h1>
 
-        <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+        <p className="mt-2.5 text-sm leading-relaxed text-[#6C6560] dark:text-[#A8A099]">
           {t('notFound.description')}
         </p>
 

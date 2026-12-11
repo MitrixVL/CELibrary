@@ -13,18 +13,18 @@ export interface ToastProps {
 const VARIANT_CLASSES: Record<ToastVariant, { container: string; icon: string }> = {
   info: {
     container:
-      'border-slate-200 bg-white text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100',
-    icon: 'text-blue-700 dark:text-blue-400',
+      'border-[#EAE2DC] bg-white text-[#111111] dark:border-[#332F2C] dark:bg-[#1E1C1A] dark:text-[#F7F4F1]',
+    icon: 'text-[#111111] dark:text-[#F5EFEA]',
   },
   success: {
     container:
-      'border-emerald-200 bg-white text-slate-900 dark:border-emerald-900 dark:bg-slate-900 dark:text-slate-100',
-    icon: 'text-emerald-600 dark:text-emerald-400',
+      'border-[#ADE6D0] bg-white text-[#111111] dark:border-[#2D5448] dark:bg-[#1E1C1A] dark:text-[#F7F4F1]',
+    icon: 'text-[#145B43] dark:text-[#6EE7B7]',
   },
   error: {
     container:
-      'border-red-200 bg-white text-slate-900 dark:border-red-900 dark:bg-slate-900 dark:text-slate-100',
-    icon: 'text-red-600 dark:text-red-400',
+      'border-[#EBBBC1] bg-white text-[#111111] dark:border-[#56343C] dark:bg-[#1E1C1A] dark:text-[#F7F4F1]',
+    icon: 'text-[#9F2D40] dark:text-[#FDA4AF]',
   },
 };
 
@@ -46,7 +46,7 @@ export function Toast({ message, variant = 'info', onDismiss, className = '' }: 
     <div
       role={variant === 'error' ? 'alert' : 'status'}
       className={[
-        'flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-sm shadow-sm',
+        'flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-sm shadow-[0_10px_28px_rgba(17,17,17,0.08)]',
         styles.container,
         className,
       ]
@@ -60,7 +60,7 @@ export function Toast({ message, variant = 'info', onDismiss, className = '' }: 
           type="button"
           onClick={onDismiss}
           aria-label={t('toast.dismissLabel')}
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400 cursor-pointer"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F5EFEA] text-[#111111] hover:bg-[#ECE3DB] dark:bg-[#262320] dark:text-[#F7F4F1] dark:hover:bg-[#322E2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5EFEA] cursor-pointer"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>

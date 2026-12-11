@@ -12,7 +12,7 @@ export function Skeleton({ variant = 'rect', lines = 3, className = '' }: Skelet
           <div
             key={idx}
             className={[
-              'h-3.5 animate-pulse rounded bg-slate-200 dark:bg-slate-800',
+              'h-3.5 animate-pulse rounded-full bg-[#EAE2DC] dark:bg-[#2B2724]',
               idx === lines - 1 && lines > 1 ? 'w-2/3' : 'w-full',
             ].join(' ')}
           />
@@ -26,7 +26,7 @@ export function Skeleton({ variant = 'rect', lines = 3, className = '' }: Skelet
       <div
         aria-hidden="true"
         className={[
-          'h-10 w-10 animate-pulse rounded-full bg-slate-200 dark:bg-slate-800',
+          'h-10 w-10 animate-pulse rounded-full bg-[#EAE2DC] dark:bg-[#2B2724]',
           className,
         ]
           .filter(Boolean)
@@ -38,7 +38,7 @@ export function Skeleton({ variant = 'rect', lines = 3, className = '' }: Skelet
   return (
     <div
       aria-hidden="true"
-      className={['h-24 w-full animate-pulse rounded-xl bg-slate-200 dark:bg-slate-800', className]
+      className={['h-24 w-full animate-pulse rounded-2xl bg-[#EAE2DC] dark:bg-[#2B2724]', className]
         .filter(Boolean)
         .join(' ')}
     />

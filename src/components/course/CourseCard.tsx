@@ -4,9 +4,11 @@ import { COURSE_COLORS, type CourseColor } from '../../config';
 import { t } from '../../i18n';
 import type { Course } from '../../types';
 import { Badge, Card } from '../ui';
+import { HighlightText } from '../search';
 
 export interface CourseCardProps {
   course: Course;
+  highlightQuery?: string;
   className?: string;
 }
 
@@ -14,13 +16,13 @@ function resolveCourseColor(color: string): CourseColor {
   return (COURSE_COLORS as readonly string[]).includes(color) ? (color as CourseColor) : 'blue';
 }
 
-export function CourseCard({ course, className = '' }: CourseCardProps) {
+export function CourseCard({ course, highlightQuery, className = '' }: CourseCardProps) {
   const accentColor = resolveCourseColor(course.color);
 
   return (
     <Link
       to={`/course/${course.slug}`}
-      className="group block h-full rounded-xl text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-blue-400 dark:focus-visible:ring-offset-slate-950"
+      className="group block h-full rounded-[24px] text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-[#F5EFEA] dark:focus-visible:ring-offset-[#141312]"
     >
       <Card
         interactive
@@ -31,38 +33,43 @@ export function CourseCard({ course, className = '' }: CourseCardProps) {
           <div className="flex flex-wrap items-center gap-1.5">
             <Badge tone="neutral">{t(`semesters.${course.semester}`)}</Badge>
             {course.code && (
-              <Badge tone={accentColor} className="font-mono">
-                {course.code}
+              <Badge tone="neutral" className="font-mono">
+                <HighlightText text={course.code} query={highlightQuery} />
               </Badge>
             )}
           </div>
 
           <div className="space-y-1.5">
-            <h3 className="text-base font-semibold leading-snug text-slate-900 transition-colors group-hover:text-blue-700 dark:text-slate-100 dark:group-hover:text-blue-400">
-              {course.title}
+            <h3 className="text-base font-semibold leading-snug text-[#111111] transition-opacity group-hover:opacity-80 dark:text-[#F7F4F1]">
+              <HighlightText text={course.title} query={highlightQuery} />
             </h3>
 
             {course.instructor && (
-              <p className="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-400">
+              <p className="flex items-center gap-1.5 text-xs font-medium text-[#1D1B1A]/80 dark:text-[#D6CFC8]">
                 <User className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span className="truncate">{course.instructor}</span>
+                <span className="truncate">
+                  <HighlightText text={course.instructor} query={highlightQuery} />
+                </span>
               </p>
             )}
 
             {course.description && (
-              <p className="line-clamp-2 text-sm text-slate-600 dark:text-slate-400">
-                {course.description}
+              <p className="line-clamp-2 text-sm text-[#1D1B1A]/75 dark:text-[#C4BCB5]">
+                <HighlightText text={course.description} query={highlightQuery} />
               </p>
             )}
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 border-t border-slate-100 pt-3 text-xs font-medium tabular-nums text-slate-600 dark:border-slate-800/80 dark:text-slate-400">
+        <div className="flex flex-wrap items-center gap-4 border-t border-black/10 pt-3 text-xs font-semibold tabular-nums text-[#111111]/85 dark:border-white/10 dark:text-[#E5DFD9]">
           <span
             className="inline-flex items-center gap-1.5"
             aria-label={t('course.videosCount', { count: course.counts.video })}
           >
-            <PlayCircle className="h-3.5 w-3.5 text-red-600 dark:text-red-400" aria-hidden="true" />
+            <PlayCircle
+              className="h-3.5 w-3.5 text-[#9F2D40] dark:text-[#FDA4AF]"
+              aria-hidden="true"
+            />
             <span>{course.counts.video}</span>
             <span>{t('types.video')}</span>
           </span>
@@ -72,7 +79,7 @@ export function CourseCard({ course, className = '' }: CourseCardProps) {
             aria-label={t('course.pdfsCount', { count: course.counts.pdf })}
           >
             <FileText
-              className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400"
+              className="h-3.5 w-3.5 text-[#8F5512] dark:text-[#FCD34D]"
               aria-hidden="true"
             />
             <span>{course.counts.pdf}</span>
@@ -83,10 +90,7 @@ export function CourseCard({ course, className = '' }: CourseCardProps) {
             className="inline-flex items-center gap-1.5"
             aria-label={t('course.linksCount', { count: course.counts.link })}
           >
-            <Link2
-              className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"
-              aria-hidden="true"
-            />
+            <Link2 className="h-3.5 w-3.5 text-[#145B43] dark:text-[#6EE7B7]" aria-hidden="true" />
             <span>{course.counts.link}</span>
             <span>{t('types.link')}</span>
           </span>

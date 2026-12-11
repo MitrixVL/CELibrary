@@ -24,7 +24,7 @@ import {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-4">
-      <h2 className="border-b border-slate-200 pb-2 text-lg font-semibold text-slate-900 dark:border-slate-800 dark:text-slate-100">
+      <h2 className="border-b border-[#EAE2DC] pb-2 text-lg font-semibold text-[#111111] dark:border-[#2E2A27] dark:text-[#F7F4F1]">
         {title}
       </h2>
       {children}
@@ -38,25 +38,25 @@ function ComparisonSample({ title, dark = false }: { title: string; dark?: boole
 
   return (
     <div className={dark ? 'dark' : ''}>
-      <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 text-slate-900 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100">
+      <div className="rounded-[26px] border border-[#EAE2DC] bg-[#F5EFEA] p-5 text-[#111111] dark:border-[#2E2A27] dark:bg-[#141312] dark:text-[#F7F4F1]">
         <div className="mb-4 flex items-center justify-between">
-          <span className="text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">
+          <span className="text-xs font-semibold uppercase tracking-wide text-[#6C6560] dark:text-[#A8A099]">
             {title}
           </span>
           <TypeBadge type="video" />
         </div>
 
-        <Card interactive accent="blue" className="space-y-4">
+        <Card interactive accent="rose" className="space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div className="space-y-1">
-              <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+              <h3 className="text-base font-semibold text-[#111111] dark:text-[#F7F4F1]">
                 {t('styleguide.comparison.sampleCourse')}
               </h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400">
+              <p className="text-sm text-[#1D1B1A]/75 dark:text-[#C4BCB5]">
                 {t('styleguide.comparison.sampleCourseDesc')}
               </p>
             </div>
-            <Badge tone="blue">{t('stages.2')}</Badge>
+            <Badge tone="neutral">{t('stages.2')}</Badge>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -121,16 +121,16 @@ function StyleguideContent() {
   return (
     <div className="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:py-12">
       {/* Header */}
-      <header className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800">
+      <header className="flex flex-col gap-4 border-b border-[#EAE2DC] pb-6 sm:flex-row sm:items-center sm:justify-between dark:border-[#2E2A27]">
         <div className="space-y-1.5">
           <div className="flex items-center gap-2">
-            <Badge tone="blue">{SITE_NAME}</Badge>
-            <Badge tone="neutral">{t('styleguide.badge')}</Badge>
+            <Badge tone="teal">{SITE_NAME}</Badge>
+            <Badge tone="slate">{t('styleguide.badge')}</Badge>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
+          <h1 className="text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl dark:text-[#F7F4F1]">
             {t('styleguide.title')}
           </h1>
-          <p className="max-w-2xl text-sm text-slate-600 dark:text-slate-400">
+          <p className="max-w-2xl text-sm text-[#6C6560] dark:text-[#A8A099]">
             {t('styleguide.subtitle')}
           </p>
         </div>
@@ -157,32 +157,33 @@ function StyleguideContent() {
       <Section title={t('styleguide.sections.tokens')}>
         <div className="grid gap-4 md:grid-cols-2">
           <Card className="space-y-4">
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h3 className="text-sm font-semibold text-[#111111] dark:text-[#F7F4F1]">
               {t('styleguide.tokens.fonts')}
             </h3>
-            <p className="text-base font-medium text-slate-900 dark:text-slate-100">
+            <p className="text-base font-medium text-[#111111] dark:text-[#F7F4F1]">
               {t('styleguide.tokens.englishSample')}
             </p>
-            <p dir="rtl" className="text-base font-medium text-slate-900 dark:text-slate-100">
+            <p dir="rtl" className="text-base font-medium text-[#111111] dark:text-[#F7F4F1]">
               {t('styleguide.tokens.kurdishSample')}
             </p>
           </Card>
 
           <Card className="space-y-4">
             <div className="space-y-2">
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <h3 className="text-sm font-semibold text-[#111111] dark:text-[#F7F4F1]">
                 {t('styleguide.tokens.accentLabel')}
               </h3>
               <div className="flex items-center gap-3">
-                <div className="h-9 w-9 rounded-lg bg-blue-700 dark:bg-blue-400" />
-                <span className="text-sm font-mono text-slate-600 dark:text-slate-400">
-                  blue-700 / dark:blue-400
+                <div className="h-9 w-9 rounded-full bg-[#111111] dark:bg-[#F5EFEA]" />
+                <div className="h-9 w-9 rounded-full border border-[#E7DDD5] bg-[#F5EFEA] dark:border-[#38332F] dark:bg-[#262320]" />
+                <span className="font-mono text-sm text-[#6C6560] dark:text-[#A8A099]">
+                  #111111 / #F5EFEA
                 </span>
               </div>
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <h3 className="text-sm font-semibold text-[#111111] dark:text-[#F7F4F1]">
                 {t('styleguide.tokens.coursePaletteLabel')}
               </h3>
               <div className="flex flex-wrap gap-2">
@@ -264,28 +265,28 @@ function StyleguideContent() {
       <Section title={t('styleguide.sections.cards')}>
         <div className="grid gap-4 md:grid-cols-3">
           <Card>
-            <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h3 className="text-base font-semibold text-[#111111] dark:text-[#F7F4F1]">
               {t('styleguide.cards.defaultTitle')}
             </h3>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            <p className="mt-1 text-sm text-[#6C6560] dark:text-[#A8A099]">
               {t('styleguide.cards.defaultBody')}
             </p>
           </Card>
 
           <Card interactive>
-            <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h3 className="text-base font-semibold text-[#111111] dark:text-[#F7F4F1]">
               {t('styleguide.cards.interactiveTitle')}
             </h3>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            <p className="mt-1 text-sm text-[#6C6560] dark:text-[#A8A099]">
               {t('styleguide.cards.interactiveBody')}
             </p>
           </Card>
 
           <Card accent="teal">
-            <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h3 className="text-base font-semibold text-[#111111] dark:text-[#F7F4F1]">
               {t('styleguide.cards.accentTitle')}
             </h3>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            <p className="mt-1 text-sm text-[#1D1B1A]/75 dark:text-[#C4BCB5]">
               {t('styleguide.cards.accentBody')}
             </p>
           </Card>
@@ -298,7 +299,7 @@ function StyleguideContent() {
           <div className="space-y-2">
             <SearchInput value={searchValue} onValueChange={setSearchValue} />
             {searchValue && (
-              <p className="text-xs text-slate-600 dark:text-slate-400">
+              <p className="text-xs text-[#6C6560] dark:text-[#A8A099]">
                 {t('styleguide.inputs.searchQuery', { query: searchValue })}
               </p>
             )}
@@ -343,7 +344,7 @@ function StyleguideContent() {
                 </Chip>
               ))}
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400">
+            <p className="text-xs text-[#6C6560] dark:text-[#A8A099]">
               {t('styleguide.chips.selectedLabel', {
                 name:
                   selectedChip === 'all'
@@ -360,7 +361,7 @@ function StyleguideContent() {
               onChange={setActiveTab}
               ariaLabel={t('styleguide.tabs.ariaLabel')}
             />
-            <p className="text-xs text-slate-600 dark:text-slate-400">
+            <p className="text-xs text-[#6C6560] dark:text-[#A8A099]">
               {t('styleguide.tabs.activeLabel', { name: t(`semesters.${activeTab}`) })}
             </p>
           </div>
@@ -372,7 +373,7 @@ function StyleguideContent() {
         <div className="grid gap-4 md:grid-cols-2">
           <Card className="space-y-5">
             <div className="space-y-2">
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <h3 className="text-sm font-semibold text-[#111111] dark:text-[#F7F4F1]">
                 {t('styleguide.states.spinners')}
               </h3>
               <div className="flex items-center gap-4">
@@ -383,7 +384,7 @@ function StyleguideContent() {
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <h3 className="text-sm font-semibold text-[#111111] dark:text-[#F7F4F1]">
                 {t('styleguide.states.skeletons')}
               </h3>
               <div className="flex items-center gap-3">
@@ -464,7 +465,7 @@ function StyleguideContent() {
           }
         >
           <div className="space-y-4">
-            <p className="text-sm text-slate-600 dark:text-slate-400">
+            <p className="text-sm text-[#6C6560] dark:text-[#A8A099]">
               {t('styleguide.overlays.modalBody')}
             </p>
             <Input

@@ -207,9 +207,9 @@ function CourseContent({ slug }: { slug: string }) {
   };
 
   const typeIcons: Record<ResourceType, ReactNode> = {
-    video: <PlayCircle className="h-4 w-4 text-red-600 dark:text-red-400" />,
-    pdf: <FileText className="h-4 w-4 text-amber-600 dark:text-amber-400" />,
-    link: <Link2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />,
+    video: <PlayCircle className="h-4 w-4 text-[#9F2D40] dark:text-[#FDA4AF]" />,
+    pdf: <FileText className="h-4 w-4 text-[#8F5512] dark:text-[#FCD34D]" />,
+    link: <Link2 className="h-4 w-4 text-[#145B43] dark:text-[#6EE7B7]" />,
   };
 
   const filteredResources = allResources.filter((resource) => {
@@ -233,8 +233,8 @@ function CourseContent({ slug }: { slug: string }) {
             <Skeleton className="h-4 w-56 rounded" />
             <Card className="space-y-4">
               <div className="flex gap-2">
-                <Skeleton className="h-5 w-16 rounded-lg" />
-                <Skeleton className="h-5 w-20 rounded-lg" />
+                <Skeleton className="h-5 w-16 rounded-full" />
+                <Skeleton className="h-5 w-20 rounded-full" />
               </div>
               <Skeleton className="h-8 w-2/3 rounded" />
               <Skeleton variant="text" lines={2} />
@@ -251,10 +251,10 @@ function CourseContent({ slug }: { slug: string }) {
           <Card className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
             <div className="flex items-start gap-3">
               <AlertCircle
-                className="mt-0.5 h-5 w-5 shrink-0 text-red-600 dark:text-red-400"
+                className="mt-0.5 h-5 w-5 shrink-0 text-[#9F2D40] dark:text-[#FDA4AF]"
                 aria-hidden="true"
               />
-              <p className="text-sm text-slate-700 dark:text-slate-300">{courseState.error}</p>
+              <p className="text-sm text-[#1D1B1A] dark:text-[#D6CFC8]">{courseState.error}</p>
             </div>
             <Button variant="secondary" size="sm" onClick={retryCourse}>
               {t('common.retry')}
@@ -267,23 +267,26 @@ function CourseContent({ slug }: { slug: string }) {
             {/* Breadcrumb */}
             <nav
               aria-label={t('stage.breadcrumbLabel')}
-              className="flex flex-wrap items-center gap-1.5 text-sm text-slate-600 dark:text-slate-400"
+              className="flex flex-wrap items-center gap-1.5 text-sm text-[#6C6560] dark:text-[#A8A099]"
             >
               <Link
                 to="/"
-                className="inline-flex min-h-11 items-center rounded px-1 font-medium transition-colors hover:text-blue-700 dark:hover:text-blue-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400"
+                className="inline-flex min-h-11 items-center rounded-full px-1.5 font-medium transition-colors hover:text-[#111111] dark:hover:text-[#F7F4F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5EFEA]"
               >
                 {t('nav.home')}
               </Link>
-              <ChevronRight className="h-4 w-4 text-slate-400 rtl:rotate-180" aria-hidden="true" />
+              <ChevronRight className="h-4 w-4 text-[#9D958E] rtl:rotate-180" aria-hidden="true" />
               <Link
                 to={`/stage/${course.stage}`}
-                className="inline-flex min-h-11 items-center rounded px-1 font-medium transition-colors hover:text-blue-700 dark:hover:text-blue-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400"
+                className="inline-flex min-h-11 items-center rounded-full px-1.5 font-medium transition-colors hover:text-[#111111] dark:hover:text-[#F7F4F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5EFEA]"
               >
                 {t(`stages.${course.stage}`)}
               </Link>
-              <ChevronRight className="h-4 w-4 text-slate-400 rtl:rotate-180" aria-hidden="true" />
-              <span aria-current="page" className="font-medium text-slate-900 dark:text-slate-100">
+              <ChevronRight className="h-4 w-4 text-[#9D958E] rtl:rotate-180" aria-hidden="true" />
+              <span
+                aria-current="page"
+                className="font-semibold text-[#111111] dark:text-[#F7F4F1]"
+              >
                 {course.title}
               </span>
             </nav>
@@ -292,54 +295,54 @@ function CourseContent({ slug }: { slug: string }) {
             {(() => {
               const accentColor = resolveCourseColor(course.color);
               return (
-                <Card accent={accentColor} className="space-y-4">
+                <Card accent={accentColor} padding="lg" className="space-y-4">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge tone="neutral">{t(`stages.${course.stage}`)}</Badge>
                     <Badge tone="neutral">{t(`semesters.${course.semester}`)}</Badge>
                     {course.code && (
-                      <Badge tone={accentColor} className="font-mono">
+                      <Badge tone="neutral" className="font-mono">
                         {course.code}
                       </Badge>
                     )}
                   </div>
 
                   <div className="space-y-2">
-                    <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
+                    <h1 className="text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl dark:text-[#F7F4F1]">
                       {course.title}
                     </h1>
 
                     {course.instructor && (
-                      <p className="flex items-center gap-1.5 text-sm font-medium text-slate-700 dark:text-slate-300">
-                        <User className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
+                      <p className="flex items-center gap-1.5 text-sm font-medium text-[#1D1B1A]/85 dark:text-[#D6CFC8]">
+                        <User className="h-4 w-4 shrink-0" aria-hidden="true" />
                         <span>{course.instructor}</span>
                       </p>
                     )}
 
                     {course.description && (
-                      <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                      <p className="max-w-3xl text-sm leading-relaxed text-[#1D1B1A]/80 dark:text-[#C4BCB5]">
                         {course.description}
                       </p>
                     )}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-5 border-t border-slate-100 pt-3 text-sm font-medium tabular-nums text-slate-700 dark:border-slate-800/80 dark:text-slate-300">
+                  <div className="flex flex-wrap items-center gap-5 border-t border-black/10 pt-3 text-sm font-semibold tabular-nums text-[#111111]/85 dark:border-white/10 dark:text-[#E5DFD9]">
                     <span className="inline-flex items-center gap-1.5">
                       <PlayCircle
-                        className="h-4 w-4 text-red-600 dark:text-red-400"
+                        className="h-4 w-4 text-[#9F2D40] dark:text-[#FDA4AF]"
                         aria-hidden="true"
                       />
                       <span>{t('course.videosCount', { count: course.counts.video })}</span>
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <FileText
-                        className="h-4 w-4 text-amber-600 dark:text-amber-400"
+                        className="h-4 w-4 text-[#8F5512] dark:text-[#FCD34D]"
                         aria-hidden="true"
                       />
                       <span>{t('course.pdfsCount', { count: course.counts.pdf })}</span>
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <Link2
-                        className="h-4 w-4 text-emerald-600 dark:text-emerald-400"
+                        className="h-4 w-4 text-[#145B43] dark:text-[#6EE7B7]"
                         aria-hidden="true"
                       />
                       <span>{t('course.linksCount', { count: course.counts.link })}</span>
@@ -362,10 +365,10 @@ function CourseContent({ slug }: { slug: string }) {
               <Card className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                 <div className="flex items-start gap-3">
                   <AlertCircle
-                    className="mt-0.5 h-5 w-5 shrink-0 text-red-600 dark:text-red-400"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-[#9F2D40] dark:text-[#FDA4AF]"
                     aria-hidden="true"
                   />
-                  <p className="text-sm text-slate-700 dark:text-slate-300">
+                  <p className="text-sm text-[#1D1B1A] dark:text-[#D6CFC8]">
                     {resourcesState.error}
                   </p>
                 </div>
@@ -413,7 +416,7 @@ function CourseContent({ slug }: { slug: string }) {
                         key={type}
                         selected={activeType === type}
                         count={typeCounts[type]}
-                        icon={activeType === type ? undefined : typeIcons[type]}
+                        icon={typeIcons[type]}
                         onClick={() => setTypeFilter(activeType === type ? 'all' : type)}
                       >
                         {t(`coursePage.typePlural.${type}`)}
@@ -467,10 +470,10 @@ function CourseContent({ slug }: { slug: string }) {
                     {groupedResources.map(({ category, items }) => (
                       <section key={category} className="space-y-3">
                         <div className="flex items-center gap-2">
-                          <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+                          <h2 className="text-lg font-semibold text-[#111111] dark:text-[#F7F4F1]">
                             {t(`coursePage.categoryPlural.${category}`)}
                           </h2>
-                          <Badge tone="neutral">{items.length}</Badge>
+                          <Badge tone="slate">{items.length}</Badge>
                         </div>
 
                         <div className="grid gap-4 md:grid-cols-2">
