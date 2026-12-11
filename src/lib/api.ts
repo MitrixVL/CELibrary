@@ -18,11 +18,13 @@ import {
   RESOURCE_COLUMNS_WITH_COURSE,
   isUuid,
   isVisible,
+  orderByIds,
   toCourse,
   toLikePattern,
   toResource,
   type CourseRow,
   type ResourceRow,
+  type SearchHit,
 } from './mappers';
 import * as mock from './mockApi';
 import { PDF_BUCKET, supabase } from './supabase';
@@ -79,27 +81,41 @@ export async function getCourse(slug: string): Promise<Course | null> {
   return data ? toCourse(data as unknown as CourseRow) : null;
 }
 
-export async function getResources(filter: ResourceFilter): Promise<Resource[]> {
-  if (!supabase) return mock.getResources(filter);
-  let query = supabase
+/** Every resource filter except the text query. */
+function resourceQuery(db: NonNullable<typeof supabase>, filter: ResourceFilter) {
+  let query = db
     .from('resources')
     .select(filter.stage ? RESOURCE_COLUMNS_WITH_COURSE : RESOURCE_COLUMNS)
     .eq('is_published', true);
-
   if (filter.courseId === null) query = query.is('course_id', null);
-  else if (filter.courseId !== undefined) {
-    if (!isUuid(filter.courseId)) return [];
-    query = query.eq('course_id', filter.courseId);
-  }
+  else if (filter.courseId !== undefined) query = query.eq('course_id', filter.courseId);
   if (filter.type) query = query.eq('type', filter.type);
   if (filter.category) query = query.eq('category', filter.category);
   if (filter.stage) query = query.eq('course.stage', filter.stage);
-  if (filter.q) {
-    // Simple text match for now; D2-04 replaces it with full-text search.
-    const p = toLikePattern(filter.q);
-    if (p) query = query.or(`title.ilike.${p},description.ilike.${p},source.ilike.${p}`);
-  }
+  return query;
+}
 
+export async function getResources(filter: ResourceFilter): Promise<Resource[]> {
+  if (!supabase) return mock.getResources(filter);
+  if (filter.courseId && !isUuid(filter.courseId)) return [];
+  const q = filter.q?.trim();
+
+  if (q) {
+    const hits = await rankedSearch(q, filter, filter.limit ?? MAX_HITS);
+    if (hits) return resourcesByRank(hits.resources, filter);
+  }
+  return listResources(filter, q);
+}
+
+/** Resources in their set order. With `text`, a plain text match (when search_library is unavailable). */
+async function listResources(filter: ResourceFilter, text?: string): Promise<Resource[]> {
+  if (!supabase) return [];
+  let query = resourceQuery(supabase, filter);
+  if (text) {
+    const p = toLikePattern(text);
+    if (!p) return [];
+    query = query.or(`title.ilike.${p},description.ilike.${p},source.ilike.${p}`);
+  }
   query = query.order('sort_order').order('created_at', { ascending: false });
   if (filter.limit) query = query.limit(filter.limit);
   const { data, error } = await query;
@@ -145,12 +161,81 @@ export async function getPopularResources(limit = 8): Promise<Resource[]> {
   return toResources(data);
 }
 
+/** The most hits search_library returns per kind (its own cap is 100). */
+const MAX_HITS = 100;
+let searchUnavailable = false;
+
+/**
+ * Ranked ids from the search_library function (supabase/migrations/002_search.sql), best first.
+ * Null when the function fails or is not installed, so callers fall back to a plain text match.
+ */
+async function rankedSearch(
+  q: string,
+  filter: ResourceFilter,
+  max: number,
+): Promise<{ courses: string[]; resources: string[] } | null> {
+  if (!supabase || searchUnavailable) return null;
+  const { data, error } = await supabase.rpc('search_library', {
+    q,
+    // A course filter is applied afterwards, so ask for every hit.
+    max: filter.courseId !== undefined ? MAX_HITS : Math.min(max, MAX_HITS),
+    stage_filter: filter.stage ?? null,
+    type_filter: filter.type ?? null,
+    category_filter: filter.category ?? null,
+  });
+  if (error) {
+    // 42883 / PGRST202: the function does not exist yet. Stop asking for the rest of the visit.
+    if (error.code === '42883' || error.code === 'PGRST202') searchUnavailable = true;
+    console.warn('CE Library: search_library failed, using a plain text match.', error.message);
+    return null;
+  }
+  const hits = (data ?? []) as SearchHit[];
+  return {
+    courses: hits.filter((h) => h.kind === 'course').map((h) => h.id),
+    resources: hits.filter((h) => h.kind === 'resource').map((h) => h.id),
+  };
+}
+
+async function coursesByRank(ids: string[]): Promise<Course[]> {
+  if (!supabase || !ids.length) return [];
+  const { data, error } = await supabase
+    .from('courses')
+    .select(COURSE_COLUMNS)
+    .eq('is_published', true)
+    .in('id', ids);
+  if (error) fail(error);
+  return orderByIds((data as unknown as CourseRow[]).map(toCourse), ids);
+}
+
+async function resourcesByRank(ids: string[], filter: ResourceFilter): Promise<Resource[]> {
+  if (!supabase || !ids.length) return [];
+  const { data, error } = await resourceQuery(supabase, filter).in('id', ids);
+  if (error) fail(error);
+  const list = orderByIds(toResources(data), ids);
+  return filter.limit ? list.slice(0, filter.limit) : list;
+}
+
 export async function search(q: string, filter: ResourceFilter = {}): Promise<SearchResult> {
   if (!supabase) return mock.search(q, filter);
-  const p = toLikePattern(q);
-  if (q.trim().length < 2 || !p) return { courses: [], resources: [] };
+  const text = q.trim();
+  if (text.length < 2) return { courses: [], resources: [] };
+  if (filter.courseId && !isUuid(filter.courseId)) return { courses: [], resources: [] };
 
-  // Simple text match for now; D2-04 replaces it with ranked full-text search.
+  const hits = await rankedSearch(text, filter, filter.limit ?? 30);
+  if (hits) {
+    const [courses, resources] = await Promise.all([
+      coursesByRank(hits.courses),
+      resourcesByRank(hits.resources, filter),
+    ]);
+    return { courses, resources };
+  }
+  return textSearch(text, filter);
+}
+
+/** The fallback when search_library is unavailable: a plain text match, not ranked. */
+async function textSearch(q: string, filter: ResourceFilter): Promise<SearchResult> {
+  const p = toLikePattern(q);
+  if (!supabase || !p) return { courses: [], resources: [] };
   let courseQuery = supabase
     .from('courses')
     .select(COURSE_COLUMNS)
@@ -160,7 +245,7 @@ export async function search(q: string, filter: ResourceFilter = {}): Promise<Se
 
   const [courses, resources] = await Promise.all([
     courseQuery.order('stage').order('semester').order('sort_order').limit(20),
-    getResources({ ...filter, q, limit: filter.limit ?? 30 }),
+    listResources({ ...filter, limit: filter.limit ?? 30 }, q),
   ]);
   if (courses.error) fail(courses.error);
   return { courses: (courses.data as unknown as CourseRow[]).map(toCourse), resources };

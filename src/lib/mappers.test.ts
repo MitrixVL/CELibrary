@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   isUuid,
   isVisible,
+  orderByIds,
   toCourse,
   toLikePattern,
   toResource,
@@ -144,5 +145,13 @@ describe('toLikePattern', () => {
 
   it('is empty when nothing is left', () => {
     expect(toLikePattern(' %, ')).toBe('');
+  });
+});
+
+describe('orderByIds', () => {
+  it('follows the order of the ids and drops the rest', () => {
+    const items = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
+    expect(orderByIds(items, ['c', 'x', 'a'])).toEqual([{ id: 'c' }, { id: 'a' }]);
+    expect(orderByIds(items, [])).toEqual([]);
   });
 });

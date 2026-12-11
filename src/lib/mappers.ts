@@ -120,3 +120,19 @@ export function toLikePattern(q: string): string {
     .join(' ');
   return words ? `%${words}%` : '';
 }
+
+/** One row returned by the search_library function. */
+export interface SearchHit {
+  kind: 'course' | 'resource';
+  id: string;
+  rank: number;
+}
+
+/** Puts items in the order of `ids` (best search match first); items not in `ids` are dropped. */
+export function orderByIds<T extends { id: string }>(items: T[], ids: string[]): T[] {
+  const byId = new Map(items.map((item) => [item.id, item]));
+  return ids.flatMap((id) => {
+    const item = byId.get(id);
+    return item ? [item] : [];
+  });
+}
