@@ -11,3 +11,4 @@ backups/
 .vscode/*
 !.vscode/extensions.json
 .idea
+.vercel
