@@ -19,6 +19,25 @@ export const en = {
   'theme.switchToLight': 'Switch to light mode',
   'theme.switchToDark': 'Switch to dark mode',
 
+  'language.label': 'Language',
+  'language.change': 'Change the language to {{name}}',
+
+  'site.affiliation': 'University of Sulaimani · Computer Engineering',
+
+  'date.short': '{{month}} {{day}}, {{year}}',
+  'months.1': 'Jan',
+  'months.2': 'Feb',
+  'months.3': 'Mar',
+  'months.4': 'Apr',
+  'months.5': 'May',
+  'months.6': 'Jun',
+  'months.7': 'Jul',
+  'months.8': 'Aug',
+  'months.9': 'Sep',
+  'months.10': 'Oct',
+  'months.11': 'Nov',
+  'months.12': 'Dec',
+
   'stages.1': 'Stage 1',
   'stages.2': 'Stage 2',
   'stages.3': 'Stage 3',

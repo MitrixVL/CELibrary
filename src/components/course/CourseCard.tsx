@@ -54,7 +54,7 @@ export function CourseCard({ course, highlightQuery, className = '' }: CourseCar
             )}
 
             {course.description && (
-              <p className="line-clamp-2 text-sm text-[#1D1B1A]/75 dark:text-[#C4BCB5]">
+              <p dir="auto" className="line-clamp-2 text-sm text-[#1D1B1A]/75 dark:text-[#C4BCB5]">
                 <HighlightText text={course.description} query={highlightQuery} />
               </p>
             )}

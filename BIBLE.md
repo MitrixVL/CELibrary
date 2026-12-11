@@ -187,14 +187,21 @@ below; change the look only when the user asks, and update this section when you
 Requirements that hold whatever the design:
 - Mobile first: works from 375 px wide; touch targets at least 44 px.
 - Accessible: visible focus, labels on every input, alt text, AA colour contrast.
-- Kurdish-ready: all UI text goes through `t('key')` from `src/i18n`; layouts work right to left
-  (Kurdish Sorani, `ckb`, arrives in D1-09); the fonts cover Arabic script.
+- Two languages: English (`en`) and Kurdish Sorani (`ckb`, right to left). All UI text goes
+  through `t('key')` from `src/i18n`; `ckb.ts` must hold every key in `en.ts` (the type check
+  enforces it), and phrases marked `// check` wait for a native speaker. The header button (and
+  the mobile menu) switches language; the choice is saved in localStorage (`ce-library-locale`)
+  and `LocaleRoot` sets `<html lang dir>`. Layouts use logical classes (`ms-`, `pe-`, `start-`,
+  `end-`) and arrows flip with `rtl:rotate-180`. Course and resource titles keep their own
+  direction (`<bdi>`, `dir="auto"`); links and codes stay left to right. Dates use translated
+  month names (browsers have no Kurdish date data); numbers use Latin digits.
 - Video, PDF and link resources are easy to tell apart at a glance.
 - Fast on a phone with mobile data: no heavy images or large font files.
 - `course.color` holds one of the keys in `COURSE_COLORS` in `src/config.ts` (`blue`, `teal`,
   `violet`, `amber`, `rose`, `slate`; the database only accepts these). The design decides what
   each key looks like.
-- The admin area is English only and reuses `src/components/ui` and the same theme.
+- The admin area is English only (always left to right, whatever the visitor chose) and reuses
+  `src/components/ui` and the same theme.
 
 Design decisions (read from `src/styles/index.css` and `src/components/ui`):
 - Fonts: `Plus Jakarta Sans` for Latin text and `Noto Sans Arabic` for Kurdish/Arabic (`[dir="rtl"]` uses `--font-arabic`).

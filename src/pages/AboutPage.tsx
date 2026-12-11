@@ -2,7 +2,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Mail, MessageSquarePlus, Scale, Users } from 'lucide-react';
-import { CONTACT_EMAIL, DEPARTMENT, UNIVERSITY } from '../config';
+import { CONTACT_EMAIL } from '../config';
 import { t } from '../i18n';
 import { Breadcrumb, Layout } from '../components/layout';
 import { Card } from '../components/ui';
@@ -47,7 +47,7 @@ export default function AboutPage() {
 
         <header className="space-y-3">
           <p className="inline-flex rounded-full bg-[#C7F2E2] px-3 py-1 text-xs font-semibold text-[#145B43] dark:bg-[#1A312A] dark:text-[#6EE7B7]">
-            {UNIVERSITY} · {DEPARTMENT}
+            {t('site.affiliation')}
           </p>
           <h1 className="text-3xl font-bold tracking-tight text-[#111111] sm:text-4xl dark:text-[#F7F4F1]">
             {t('about.title')}

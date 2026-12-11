@@ -233,7 +233,7 @@ export default function SuggestPage() {
                 {/* Honeypot: hidden from people, filled in by bots. */}
                 <div
                   aria-hidden="true"
-                  className="absolute -left-[9999px] h-px w-px overflow-hidden"
+                  className="absolute -start-[9999px] h-px w-px overflow-hidden"
                 >
                   <label htmlFor="suggest-website">{t('suggest.honeypotLabel')}</label>
                   <input

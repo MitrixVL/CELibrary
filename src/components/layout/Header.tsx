@@ -5,6 +5,7 @@ import { STAGES } from '../../config';
 import { t } from '../../i18n';
 import { useTheme } from '../../styles/theme';
 import { HeaderSearch } from './HeaderSearch';
+import { LanguageButton } from './LanguageSwitch';
 import { Logo } from './Logo';
 import { MobileMenu } from './MobileMenu';
 
@@ -131,6 +132,8 @@ export function Header() {
 
           <div className="flex items-center gap-2">
             <HeaderSearch />
+
+            <LanguageButton />
 
             <button
               type="button"

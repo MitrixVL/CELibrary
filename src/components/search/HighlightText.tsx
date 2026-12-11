@@ -23,15 +23,16 @@ export interface HighlightTextProps {
 
 export function HighlightText({ text, query }: HighlightTextProps) {
   const tokens = extractTokens(query);
+  // <bdi>: a title keeps its own direction (an English title inside a Kurdish page, or the reverse).
   if (tokens.length === 0 || !text) {
-    return <>{text}</>;
+    return <bdi>{text}</bdi>;
   }
 
   const pattern = new RegExp(`(${tokens.map(escapeRegex).join('|')})`, 'gi');
   const parts = text.split(pattern);
 
   return (
-    <>
+    <bdi>
       {parts.map((part, idx) => {
         if (!part) return null;
         const isMatch = tokens.some((token) => token.toLowerCase() === part.toLowerCase());
@@ -45,6 +46,6 @@ export function HighlightText({ text, query }: HighlightTextProps) {
           </mark>
         );
       })}
-    </>
+    </bdi>
   );
 }

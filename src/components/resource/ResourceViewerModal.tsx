@@ -106,17 +106,17 @@ function VideoViewerBody({ resource }: { resource: Resource }) {
           <Badge tone="slate">{t(`languages.${resource.language}`)}</Badge>
           {resource.source && (
             <span className="text-xs font-medium text-[#6C6560] dark:text-[#A8A099]">
-              {resource.source}
+              <bdi>{resource.source}</bdi>
             </span>
           )}
         </div>
 
         <h3 className="text-base font-semibold text-[#111111] dark:text-[#F7F4F1]">
-          {resource.title}
+          <bdi>{resource.title}</bdi>
         </h3>
 
         {resource.description && (
-          <p className="text-sm leading-relaxed text-[#57514C] dark:text-[#B5AEA8]">
+          <p dir="auto" className="text-sm leading-relaxed text-[#57514C] dark:text-[#B5AEA8]">
             {resource.description}
           </p>
         )}
@@ -163,7 +163,7 @@ function PdfViewerBody({ resource }: { resource: Resource }) {
       )}
 
       {resource.description && (
-        <p className="text-sm leading-relaxed text-[#57514C] dark:text-[#B5AEA8]">
+        <p dir="auto" className="text-sm leading-relaxed text-[#57514C] dark:text-[#B5AEA8]">
           {resource.description}
         </p>
       )}
@@ -175,7 +175,7 @@ function PdfViewerBody({ resource }: { resource: Resource }) {
           <Badge tone="slate">{t(`languages.${resource.language}`)}</Badge>
           {resource.source && (
             <span className="text-xs font-medium text-[#6C6560] dark:text-[#A8A099]">
-              {resource.source}
+              <bdi>{resource.source}</bdi>
             </span>
           )}
         </div>
@@ -222,12 +222,12 @@ function LinkViewerBody({ resource }: { resource: Resource }) {
         <Badge tone="slate">{t(`languages.${resource.language}`)}</Badge>
         {resource.source && (
           <span className="text-xs font-medium text-[#6C6560] dark:text-[#A8A099]">
-            {resource.source}
+            <bdi>{resource.source}</bdi>
           </span>
         )}
       </div>
 
-      <p className="text-sm text-[#57514C] dark:text-[#B5AEA8]">
+      <p dir="auto" className="text-sm text-[#57514C] dark:text-[#B5AEA8]">
         {resource.description ?? t('viewer.linkReady')}
       </p>
 
