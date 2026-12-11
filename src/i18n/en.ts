@@ -224,6 +224,28 @@ export const en = {
   'course.videosCount': '{{count}} videos',
   'course.pdfsCount': '{{count}} PDFs',
   'course.linksCount': '{{count}} links',
+
+  'coursePage.typeFiltersLabel': 'Filter by resource type',
+  'coursePage.categoryFiltersLabel': 'Filter by category',
+  'coursePage.filterAll': 'All',
+  'coursePage.typePlural.video': 'Videos',
+  'coursePage.typePlural.pdf': 'PDFs',
+  'coursePage.typePlural.link': 'Links',
+  'coursePage.categoryPlural.book': 'Books',
+  'coursePage.categoryPlural.lecture': 'Lectures',
+  'coursePage.categoryPlural.lab': 'Labs',
+  'coursePage.categoryPlural.exam': 'Past exams',
+  'coursePage.categoryPlural.tutorial': 'Tutorials',
+  'coursePage.categoryPlural.tool': 'Tools',
+  'coursePage.categoryPlural.other': 'Other',
+  'coursePage.emptyTitle': 'No resources for this course yet',
+  'coursePage.emptyDescription':
+    'No videos, PDFs or links have been published for this course yet. Have useful study material to share?',
+  'coursePage.emptySuggestCta': 'Suggest a resource',
+  'coursePage.filteredEmptyTitle': 'No matching resources',
+  'coursePage.filteredEmptyDescription':
+    'Try switching or clearing your active filters to see all resources in this course.',
+  'coursePage.clearFilters': 'Clear filters',
 } as const;
 
 export type TranslationKey = keyof typeof en;
