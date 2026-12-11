@@ -246,6 +246,22 @@ export const en = {
   'coursePage.filteredEmptyDescription':
     'Try switching or clearing your active filters to see all resources in this course.',
   'coursePage.clearFilters': 'Clear filters',
+
+  'resource.copyLink': 'Copy link',
+  'resource.copied': 'Copied',
+  'resource.linkCopied': 'Resource link copied to clipboard.',
+  'resource.copyFailed': 'Could not copy link.',
+  'resource.openExternal': 'Open in new tab',
+
+  'viewer.playVideo': 'Play video',
+  'viewer.playlistReady': 'YouTube playlist ready — click Play to load the player.',
+  'viewer.openOnYouTube': 'Open on YouTube',
+  'viewer.cannotEmbedVideo': 'This video cannot be embedded here. Open it directly in a new tab.',
+  'viewer.cannotEmbedPdf':
+    'Inline preview is not available for this PDF. Use Download or Open in new tab below.',
+  'viewer.downloadPdf': 'Download',
+  'viewer.openNewTab': 'Open in new tab',
+  'viewer.linkReady': 'External link resource — opens safely in a new tab.',
 } as const;
 
 export type TranslationKey = keyof typeof en;

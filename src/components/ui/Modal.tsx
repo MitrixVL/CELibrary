@@ -8,7 +8,7 @@ export interface ModalProps {
   onClose: () => void;
   title: string;
   description?: string;
-  size?: 'md' | 'lg';
+  size?: 'md' | 'lg' | 'xl';
   footer?: ReactNode;
   children: ReactNode;
 }
@@ -105,7 +105,7 @@ export function Modal({
 
   if (!open || typeof document === 'undefined') return null;
 
-  const sizeClass = size === 'lg' ? 'sm:max-w-2xl' : 'sm:max-w-lg';
+  const sizeClass = size === 'xl' ? 'sm:max-w-4xl' : size === 'lg' ? 'sm:max-w-2xl' : 'sm:max-w-lg';
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center sm:p-4">
