@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import {
   AlertCircle,
@@ -16,7 +16,12 @@ import { t } from '../i18n';
 import { ApiError, getCourse, getResources } from '../lib/api';
 import type { Category, Course, Resource, ResourceType } from '../types';
 import { Layout } from '../components/layout';
-import { ResourceCard, ResourceCardSkeleton } from '../components/resource';
+import {
+  fireTrackOpen,
+  ResourceCard,
+  ResourceCardSkeleton,
+  ResourceViewerModal,
+} from '../components/resource';
 import { Badge, Button, Card, Chip, EmptyState, Skeleton } from '../components/ui';
 import NotFoundPage from './NotFoundPage';
 
@@ -49,6 +54,7 @@ function CourseContent({ slug }: { slug: string }) {
   const [courseAttempt, setCourseAttempt] = useState(0);
   const [resourcesAttempt, setResourcesAttempt] = useState(0);
   const [loadedSlug, setLoadedSlug] = useState(slug);
+  const lastTrackedRef = useRef<string | null>(null);
 
   const [courseState, setCourseState] = useState<CourseLoadState>({
     data: null,
@@ -106,9 +112,38 @@ function CourseContent({ slug }: { slug: string }) {
     };
   }, [courseId, resourcesAttempt]);
 
+  const course = courseState.data;
+  const allResources = resourcesState.data ?? [];
+
+  const openId = searchParams.get('open');
+  const openedResource = openId ? (allResources.find((r) => r.id === openId) ?? null) : null;
+
+  useEffect(() => {
+    if (!openedResource) {
+      lastTrackedRef.current = null;
+      return;
+    }
+    if (lastTrackedRef.current !== openedResource.id) {
+      lastTrackedRef.current = openedResource.id;
+      fireTrackOpen(openedResource.id);
+    }
+  }, [openedResource]);
+
   if (courseState.notFound) {
     return <NotFoundPage />;
   }
+
+  const handleOpenResource = (resource: Resource) => {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set('open', resource.id);
+    setSearchParams(nextParams, { replace: true });
+  };
+
+  const handleCloseModal = () => {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete('open');
+    setSearchParams(nextParams, { replace: true });
+  };
 
   const rawType = searchParams.get('type');
   const activeType: ResourceType | 'all' = (RESOURCE_TYPES as readonly string[]).includes(
@@ -160,9 +195,6 @@ function CourseContent({ slug }: { slug: string }) {
     setResourcesState({ data: null, loading: true, error: null });
     setResourcesAttempt((n) => n + 1);
   };
-
-  const course = courseState.data;
-  const allResources = resourcesState.data ?? [];
 
   const availableCategories = CATEGORIES.filter((category) =>
     allResources.some((r) => r.category === category),
@@ -447,6 +479,7 @@ function CourseContent({ slug }: { slug: string }) {
                               key={resource.id}
                               resource={resource}
                               showCourse={false}
+                              onOpen={handleOpenResource}
                             />
                           ))}
                         </div>
@@ -459,6 +492,8 @@ function CourseContent({ slug }: { slug: string }) {
           </>
         )}
       </div>
+
+      <ResourceViewerModal resource={openedResource} onClose={handleCloseModal} />
     </Layout>
   );
 }

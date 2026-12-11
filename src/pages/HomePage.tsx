@@ -15,7 +15,12 @@ import { t } from '../i18n';
 import { ApiError, getCourses, getRecentResources, getStats } from '../lib/api';
 import type { Course, Resource, Stats } from '../types';
 import { Layout } from '../components/layout';
-import { ResourceCard, ResourceCardSkeleton } from '../components/resource';
+import {
+  fireTrackOpen,
+  ResourceCard,
+  ResourceCardSkeleton,
+  ResourceViewerModal,
+} from '../components/resource';
 import { Button, Card, EmptyState, SearchInput, Skeleton } from '../components/ui';
 
 interface AsyncBlock<T> {
@@ -49,6 +54,7 @@ function BlockError({ message, onRetry }: { message: string; onRetry: () => void
 export default function HomePage() {
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
+  const [openedResource, setOpenedResource] = useState<Resource | null>(null);
 
   const [coursesAttempt, setCoursesAttempt] = useState(0);
   const [recentAttempt, setRecentAttempt] = useState(0);
@@ -346,7 +352,14 @@ export default function HomePage() {
             recentState.data.length > 0 && (
               <div className="grid gap-4 md:grid-cols-2">
                 {recentState.data.map((resource) => (
-                  <ResourceCard key={resource.id} resource={resource} />
+                  <ResourceCard
+                    key={resource.id}
+                    resource={resource}
+                    onOpen={(res) => {
+                      fireTrackOpen(res.id);
+                      setOpenedResource(res);
+                    }}
+                  />
                 ))}
               </div>
             )}
@@ -390,6 +403,8 @@ export default function HomePage() {
           )}
         </section>
       </div>
+
+      <ResourceViewerModal resource={openedResource} onClose={() => setOpenedResource(null)} />
     </Layout>
   );
 }
