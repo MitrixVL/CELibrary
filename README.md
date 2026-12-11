@@ -30,10 +30,32 @@ Project Settings > API Keys; never commit `.env`).
 | `npm test`        | Run the unit tests                  |
 | `npm run format`  | Format the code with Prettier       |
 
+## Deploy
+
+The live site is **https://ce-library.vercel.app**, hosted on [Vercel](https://vercel.com) (free
+plan, project `ce-library`) and connected to this GitHub repo:
+
+- Every push to `main` (a merged pull request) updates the live site.
+- Every pull request gets its own preview link, posted on the pull request by the Vercel bot.
+- `vercel.json` sends every address to `index.html`, so links such as `/course/calculus-1` work
+  when opened directly, and caches the built files in `/assets` for a year (their names change
+  on every build).
+
+Vercel settings (Project > Settings): framework **Vite**, build command `npm run build`, output
+`dist`. Under **Environment Variables**, `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are set
+for **Production** and **Preview** (the same values as `.env`). These two are safe in the browser;
+the Supabase `service_role` key never goes in Vercel, the repo or the site. After changing a
+variable, redeploy (Deployments > the latest > Redeploy) so the build picks it up.
+
+In Supabase > Authentication > URL Configuration, **Site URL** is the Vercel address, so admin
+sign-in works on the live site.
+
+Adding courses and resources happens in `/admin` and never needs a redeploy.
+
 ## How the project is organised
 
 - `BIBLE.md`: the full spec (design, data model, pages, rules).
-- `AGENTS.md`: file ownership and workflow rules both developers' AI agents follow (`CLAUDE.md` points to it).
+- `AGENTS.md`: the project rules and the workflow for every prompt (`CLAUDE.md` points to it).
 - `src/types.ts`, `src/config.ts`: the shared contract.
 - `src/lib/`: data access (`api.ts`), link helpers (`media.ts`), Supabase, admin data (`admin.ts`).
 - `src/pages/`, `src/components/`: the public website; `src/pages/admin/`, `src/components/admin/`: admin area.
