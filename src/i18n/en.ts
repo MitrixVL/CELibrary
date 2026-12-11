@@ -146,6 +146,37 @@ export const en = {
   'styleguide.overlays.infoMessage': 'Loaded Stage 2 courses from library.',
   'styleguide.overlays.successMessage': 'Resource link copied to clipboard.',
   'styleguide.overlays.errorMessage': 'Could not save changes. Please retry.',
+
+  'nav.skipToContent': 'Skip to main content',
+  'nav.primaryLabel': 'Main navigation',
+  'nav.home': 'Home',
+  'nav.stages': 'Stages',
+  'nav.stagesMenuLabel': 'Computer Engineering stages',
+  'nav.general': 'General',
+  'nav.suggest': 'Suggest',
+  'nav.about': 'About',
+  'nav.styleguide': 'Styleguide',
+  'nav.openMenu': 'Open navigation menu',
+  'nav.closeMenu': 'Close navigation menu',
+  'nav.mobileMenuLabel': 'Mobile navigation',
+
+  'footer.aboutLine':
+    'Free videos, PDFs and links for Computer Engineering courses, organised by stage and semester.',
+  'footer.navigationLabel': 'Footer navigation',
+  'footer.stagesHeading': 'Stages',
+  'footer.linksHeading': 'Library',
+  'footer.suggestCta': 'Suggest a resource',
+
+  'notFound.pageTitle': 'Page not found',
+  'notFound.badge': '404',
+  'notFound.title': 'We couldn’t find that page',
+  'notFound.description':
+    'The link may be outdated or the address might have a typo. Try searching the library or head back home.',
+  'notFound.searchPlaceholder': 'Search for a course or topic...',
+  'notFound.backHome': 'Back to home',
+  'notFound.browseGeneral': 'Browse General library',
+
+  'placeholder.subtitle': 'This page is coming up in the next milestone.',
 } as const;
 
 export type TranslationKey = keyof typeof en;
