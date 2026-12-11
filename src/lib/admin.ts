@@ -1,6 +1,8 @@
 // Data functions for the admin area only (signed-in admins see every row, published or not).
 // The public site uses ./api.ts instead.
-import type { ResourceType } from '../types';
+import type { CourseColor } from '../config';
+import type { ResourceType, Stage } from '../types';
+import type { CourseInput } from './courseForm';
 import { ApiError } from './errors';
 import { supabase } from './supabase';
 
@@ -104,4 +106,186 @@ export async function getDashboard(): Promise<Dashboard> {
       createdAt: s.created_at,
     })),
   };
+}
+
+// ---------------------------------------------------------------------------
+// Courses (D2-06)
+// ---------------------------------------------------------------------------
+
+export interface AdminCourse {
+  id: string;
+  slug: string;
+  code: string | null;
+  title: string;
+  stage: Stage;
+  semester: 1 | 2;
+  description: string;
+  instructor: string | null;
+  color: CourseColor;
+  sortOrder: number;
+  isPublished: boolean;
+  /** Every resource of the course, published or not. */
+  counts: { video: number; pdf: number; link: number; total: number };
+}
+
+interface AdminCourseRow {
+  id: string;
+  slug: string;
+  code: string | null;
+  title: string;
+  stage: number;
+  semester: number;
+  description: string;
+  instructor: string | null;
+  color: string;
+  sort_order: number;
+  is_published: boolean;
+  resources: { type: ResourceType }[] | null;
+}
+
+const ADMIN_COURSE_COLUMNS =
+  'id, slug, code, title, stage, semester, description, instructor, color, sort_order, is_published, resources(type)';
+
+function toAdminCourse(row: AdminCourseRow): AdminCourse {
+  const counts = { video: 0, pdf: 0, link: 0, total: 0 };
+  for (const r of row.resources ?? []) {
+    counts[r.type] += 1;
+    counts.total += 1;
+  }
+  return {
+    id: row.id,
+    slug: row.slug,
+    code: row.code,
+    title: row.title,
+    stage: row.stage as Stage,
+    semester: row.semester as 1 | 2,
+    description: row.description,
+    instructor: row.instructor,
+    color: row.color as CourseColor,
+    sortOrder: row.sort_order,
+    isPublished: row.is_published,
+    counts,
+  };
+}
+
+/** Turns a database error into a message an admin can act on. */
+function adminError(error: { message: string; code?: string }): ApiError {
+  if (error.code === '23505')
+    return new ApiError('errors.invalid', 'That slug is already used by another course.');
+  if (error.code === '23503')
+    return new ApiError(
+      'errors.invalid',
+      'This course still has resources. Move or delete them first, or unpublish the course.',
+    );
+  if (error.code === '23514')
+    return new ApiError('errors.invalid', 'A value is not allowed: check the form.');
+  if (error.code === '42501')
+    return new ApiError('errors.generic', 'Not allowed: are you still signed in as an admin?');
+  if (!error.code && /fetch|network/i.test(error.message))
+    return new ApiError('errors.network', 'Could not reach the server. Check your connection.');
+  return new ApiError('errors.generic', error.message);
+}
+
+/** Row Level Security hides rows instead of failing: nothing changed means no access (or gone). */
+function notChanged(): ApiError {
+  return new ApiError(
+    'errors.generic',
+    'Nothing was changed: the course is gone, or you are no longer signed in as an admin.',
+  );
+}
+
+/** Every course, published or not, by stage, semester and order. */
+export async function listCourses(): Promise<AdminCourse[]> {
+  const { data, error } = await db()
+    .from('courses')
+    .select(ADMIN_COURSE_COLUMNS)
+    .order('stage')
+    .order('semester')
+    .order('sort_order')
+    .order('title');
+  if (error) throw adminError(error);
+  return (data as unknown as AdminCourseRow[]).map(toAdminCourse);
+}
+
+/** True when another course already uses this slug. */
+export async function isSlugTaken(slug: string, exceptId?: string): Promise<boolean> {
+  let query = db().from('courses').select('id').eq('slug', slug);
+  if (exceptId) query = query.neq('id', exceptId);
+  const { data, error } = await query.limit(1);
+  if (error) throw adminError(error);
+  return data.length > 0;
+}
+
+function toCourseRow(input: CourseInput) {
+  const orNull = (s: string) => (s.trim() ? s.trim() : null);
+  return {
+    title: input.title.trim(),
+    slug: input.slug,
+    code: orNull(input.code),
+    stage: input.stage,
+    semester: input.semester,
+    description: input.description.trim(),
+    instructor: orNull(input.instructor),
+    color: input.color,
+    is_published: input.isPublished,
+  };
+}
+
+/** Adds a course at `sortOrder` (the page puts new courses last in their semester). */
+export async function createCourse(input: CourseInput, sortOrder: number): Promise<void> {
+  const { error } = await db()
+    .from('courses')
+    .insert({ ...toCourseRow(input), sort_order: sortOrder });
+  if (error) throw adminError(error);
+}
+
+/** Saves the form; `sortOrder` is given when the course moves to another stage or semester. */
+export async function updateCourse(
+  id: string,
+  input: CourseInput,
+  sortOrder?: number,
+): Promise<void> {
+  const row =
+    sortOrder === undefined ? toCourseRow(input) : { ...toCourseRow(input), sort_order: sortOrder };
+  const { data, error } = await db().from('courses').update(row).eq('id', id).select('id');
+  if (error) throw adminError(error);
+  if (!data.length) throw notChanged();
+}
+
+export async function setCoursePublished(id: string, isPublished: boolean): Promise<void> {
+  const { data, error } = await db()
+    .from('courses')
+    .update({ is_published: isPublished })
+    .eq('id', id)
+    .select('id');
+  if (error) throw adminError(error);
+  if (!data.length) throw notChanged();
+}
+
+/** Saves the order of one semester's courses: the first id gets sort_order 1, and so on. */
+export async function reorderCourses(ids: string[]): Promise<void> {
+  const client = db();
+  const results = await Promise.all(
+    ids.map((id, i) =>
+      client
+        .from('courses')
+        .update({ sort_order: i + 1 })
+        .eq('id', id),
+    ),
+  );
+  for (const r of results) if (r.error) throw adminError(r.error);
+}
+
+/** Deletes a course that has no resources (the database refuses otherwise). */
+export async function deleteCourse(id: string): Promise<void> {
+  const client = db();
+  const { count, error: countError } = await client
+    .from('resources')
+    .select('id', { count: 'exact', head: true })
+    .eq('course_id', id);
+  if (countError) throw adminError(countError);
+  if (count) throw adminError({ message: 'has resources', code: '23503' });
+  const { data, error } = await client.from('courses').delete().eq('id', id).select('id');
+  if (error) throw adminError(error);
+  if (!data.length) throw notChanged();
 }
