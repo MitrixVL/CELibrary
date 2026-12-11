@@ -262,6 +262,32 @@ export const en = {
   'viewer.downloadPdf': 'Download',
   'viewer.openNewTab': 'Open in new tab',
   'viewer.linkReady': 'External link resource — opens safely in a new tab.',
+
+  'searchPage.pageTitle': 'Search',
+  'searchPage.title': 'Search library',
+  'searchPage.subtitle': 'Find courses, lecture videos, textbooks, lab sheets and past exams.',
+  'searchPage.typeFilterLabel': 'Filter by resource type',
+  'searchPage.stageFilterLabel': 'Filter by stage',
+  'searchPage.allStages': 'All stages',
+  'searchPage.coursesHeading': 'Courses',
+  'searchPage.resourcesHeading': 'Resources',
+  'searchPage.summary': '{{courses}} courses · {{resources}} resources',
+  'searchPage.startTitle': 'Start typing to search',
+  'searchPage.startDescription':
+    'Enter at least 2 characters or choose a type or stage filter above.',
+  'searchPage.emptyTitle': 'No results found',
+  'searchPage.emptyDescription': 'We couldn’t find any courses or resources matching your search.',
+  'searchPage.tipsHeading': 'Search tips',
+  'searchPage.tip1': 'Try shorter or simpler keywords (for example, "trees" or "verilog").',
+  'searchPage.tip2': 'Check spelling or search by course title, code, or topic.',
+  'searchPage.tip3': 'Clear type or stage filters to broaden your results.',
+  'searchPage.clearFilters': 'Clear filters',
+
+  'searchDropdown.listboxLabel': 'Quick search suggestions',
+  'searchDropdown.courseLabel': 'Course',
+  'searchDropdown.seeAll': 'See all results for "{{query}}"',
+  'searchDropdown.noMatches': 'No quick matches — press Enter to search all',
+  'searchDropdown.shortcutHint': 'Press / to search',
 } as const;
 
 export type TranslationKey = keyof typeof en;

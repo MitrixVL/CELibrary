@@ -1,4 +1,4 @@
-import { useId, type InputHTMLAttributes } from 'react';
+import { useId, type InputHTMLAttributes, type RefObject } from 'react';
 import { Search, X } from 'lucide-react';
 import { t } from '../../i18n';
 
@@ -10,6 +10,8 @@ export interface SearchInputProps extends Omit<
   onValueChange: (value: string) => void;
   label?: string;
   onClear?: () => void;
+  inputRef?: RefObject<HTMLInputElement | null>;
+  shortcutHint?: string;
 }
 
 export function SearchInput({
@@ -18,6 +20,8 @@ export function SearchInput({
   label,
   placeholder,
   onClear,
+  inputRef,
+  shortcutHint,
   id,
   className = '',
   ...rest
@@ -38,6 +42,7 @@ export function SearchInput({
           aria-hidden="true"
         />
         <input
+          ref={inputRef}
           id={inputId}
           type="search"
           value={value}
@@ -56,7 +61,7 @@ export function SearchInput({
             .join(' ')}
           {...rest}
         />
-        {value.length > 0 && (
+        {value.length > 0 ? (
           <button
             type="button"
             onClick={() => {
@@ -68,6 +73,15 @@ export function SearchInput({
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
+        ) : (
+          shortcutHint && (
+            <kbd
+              aria-hidden="true"
+              className="pointer-events-none absolute end-2.5 hidden h-6 min-w-6 items-center justify-center rounded border border-slate-200 bg-slate-50 px-1.5 font-mono text-xs text-slate-500 lg:inline-flex dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400"
+            >
+              {shortcutHint}
+            </kbd>
+          )
         )}
       </div>
     </div>

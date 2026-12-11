@@ -5,6 +5,7 @@ import { t } from '../../i18n';
 import type { Resource } from '../../types';
 import { Badge, Card, TypeBadge } from '../ui';
 import { ToastContext } from '../ui/toastContext';
+import { HighlightText } from '../search';
 import {
   copyResourceLink,
   fireTrackOpen,
@@ -15,6 +16,7 @@ import {
 export interface ResourceCardProps {
   resource: Resource;
   showCourse?: boolean;
+  highlightQuery?: string;
   onOpen?: (resource: Resource) => void;
   className?: string;
 }
@@ -32,6 +34,7 @@ function formatDate(iso: string): string {
 export function ResourceCard({
   resource,
   showCourse = true,
+  highlightQuery,
   onOpen,
   className = '',
 }: ResourceCardProps) {
@@ -64,7 +67,7 @@ export function ResourceCard({
       <div className="space-y-1.5">
         <div className="flex items-start justify-between gap-2">
           <h3 className="line-clamp-2 text-base font-semibold leading-snug text-slate-900 transition-colors group-hover:text-blue-700 dark:text-slate-100 dark:group-hover:text-blue-400">
-            {resource.title}
+            <HighlightText text={resource.title} query={highlightQuery} />
           </h3>
           {isExternalLink && (
             <ExternalLink
@@ -77,7 +80,12 @@ export function ResourceCard({
         {showCourse && (
           <p className="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-400">
             <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span className="truncate">{resource.courseTitle ?? t('resource.generalLibrary')}</span>
+            <span className="truncate">
+              <HighlightText
+                text={resource.courseTitle ?? t('resource.generalLibrary')}
+                query={highlightQuery}
+              />
+            </span>
           </p>
         )}
       </div>
@@ -115,7 +123,11 @@ export function ResourceCard({
 
       <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5 text-xs text-slate-500 dark:border-slate-800/80 dark:text-slate-400">
         <div className="flex min-w-0 items-center gap-2.5">
-          {resource.source && <span className="truncate">{resource.source}</span>}
+          {resource.source && (
+            <span className="truncate">
+              <HighlightText text={resource.source} query={highlightQuery} />
+            </span>
+          )}
           {formattedDate && (
             <time dateTime={resource.createdAt} className="inline-flex shrink-0 items-center gap-1">
               <Calendar className="h-3.5 w-3.5" aria-hidden="true" />

@@ -4,9 +4,11 @@ import { COURSE_COLORS, type CourseColor } from '../../config';
 import { t } from '../../i18n';
 import type { Course } from '../../types';
 import { Badge, Card } from '../ui';
+import { HighlightText } from '../search';
 
 export interface CourseCardProps {
   course: Course;
+  highlightQuery?: string;
   className?: string;
 }
 
@@ -14,7 +16,7 @@ function resolveCourseColor(color: string): CourseColor {
   return (COURSE_COLORS as readonly string[]).includes(color) ? (color as CourseColor) : 'blue';
 }
 
-export function CourseCard({ course, className = '' }: CourseCardProps) {
+export function CourseCard({ course, highlightQuery, className = '' }: CourseCardProps) {
   const accentColor = resolveCourseColor(course.color);
 
   return (
@@ -32,26 +34,28 @@ export function CourseCard({ course, className = '' }: CourseCardProps) {
             <Badge tone="neutral">{t(`semesters.${course.semester}`)}</Badge>
             {course.code && (
               <Badge tone={accentColor} className="font-mono">
-                {course.code}
+                <HighlightText text={course.code} query={highlightQuery} />
               </Badge>
             )}
           </div>
 
           <div className="space-y-1.5">
             <h3 className="text-base font-semibold leading-snug text-slate-900 transition-colors group-hover:text-blue-700 dark:text-slate-100 dark:group-hover:text-blue-400">
-              {course.title}
+              <HighlightText text={course.title} query={highlightQuery} />
             </h3>
 
             {course.instructor && (
               <p className="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-400">
                 <User className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span className="truncate">{course.instructor}</span>
+                <span className="truncate">
+                  <HighlightText text={course.instructor} query={highlightQuery} />
+                </span>
               </p>
             )}
 
             {course.description && (
               <p className="line-clamp-2 text-sm text-slate-600 dark:text-slate-400">
-                {course.description}
+                <HighlightText text={course.description} query={highlightQuery} />
               </p>
             )}
           </div>

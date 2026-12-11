@@ -1,26 +1,16 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router';
 import { ChevronDown, Menu, Moon, Sun } from 'lucide-react';
 import { STAGES } from '../../config';
 import { t } from '../../i18n';
 import { useTheme } from '../../styles/theme';
-import { SearchInput } from '../ui';
+import { HeaderSearch } from './HeaderSearch';
 import { Logo } from './Logo';
 import { MobileMenu } from './MobileMenu';
 
 export function Header() {
-  const { pathname, search } = useLocation();
-  const navigate = useNavigate();
+  const { pathname } = useLocation();
   const { resolvedTheme, toggleTheme } = useTheme();
-
-  const urlQuery = pathname === '/search' ? (new URLSearchParams(search).get('q') ?? '') : '';
-  const [prevUrlQuery, setPrevUrlQuery] = useState(urlQuery);
-  const [query, setQuery] = useState(urlQuery);
-
-  if (urlQuery !== prevUrlQuery) {
-    setPrevUrlQuery(urlQuery);
-    setQuery(urlQuery);
-  }
 
   const [stagesOpen, setStagesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -48,12 +38,6 @@ export function Header() {
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [stagesOpen]);
-
-  const handleSearchSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const trimmed = query.trim();
-    navigate(trimmed ? `/search?q=${encodeURIComponent(trimmed)}` : '/search');
-  };
 
   const navLinkClass = (active: boolean) =>
     [
@@ -146,13 +130,7 @@ export function Header() {
           </div>
 
           <div className="flex items-center gap-2">
-            <form
-              onSubmit={handleSearchSubmit}
-              role="search"
-              className="hidden md:block md:w-52 lg:w-64"
-            >
-              <SearchInput value={query} onValueChange={setQuery} />
-            </form>
+            <HeaderSearch />
 
             <button
               type="button"
