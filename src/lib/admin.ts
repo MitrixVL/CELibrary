@@ -483,3 +483,115 @@ export async function fetchYouTubeInfo(
     return null;
   }
 }
+
+// ---------------------------------------------------------------------------
+// Bulk import and suggestions (D2-08)
+// ---------------------------------------------------------------------------
+
+/** The links among `urls` that a resource already uses (compared without case). */
+export async function findExistingUrls(urls: string[]): Promise<Set<string>> {
+  const found = new Set<string>();
+  const unique = [...new Set(urls.filter(Boolean))];
+  for (let i = 0; i < unique.length; i += 100) {
+    const { data, error } = await db()
+      .from('resources')
+      .select('url')
+      .in('url', unique.slice(i, i + 100));
+    if (error) throw adminError(error);
+    for (const row of data as { url: string | null }[])
+      if (row.url) found.add(row.url.toLowerCase());
+  }
+  return found;
+}
+
+/** Inserts many resources, 100 per request. Returns how many were added. */
+export async function createResources(inputs: ResourceInput[]): Promise<number> {
+  let added = 0;
+  for (let i = 0; i < inputs.length; i += 100) {
+    const { data, error } = await db()
+      .from('resources')
+      .insert(inputs.slice(i, i + 100).map(toResourceRow))
+      .select('id');
+    if (error) {
+      const message = added ? ` ${added} were added before the error.` : '';
+      throw new ApiError('errors.generic', `${adminError(error).message}${message}`);
+    }
+    added += data.length;
+  }
+  return added;
+}
+
+export type SuggestionStatus = 'new' | 'added' | 'rejected';
+export const SUGGESTION_STATUSES: SuggestionStatus[] = ['new', 'added', 'rejected'];
+export const SUGGESTIONS_PAGE_SIZE = 20;
+
+export interface InboxSuggestion {
+  id: string;
+  name: string | null;
+  courseId: string | null;
+  courseTitle: string | null;
+  courseText: string | null;
+  title: string;
+  url: string;
+  note: string | null;
+  status: SuggestionStatus;
+  createdAt: string;
+}
+
+interface SuggestionRow {
+  id: string;
+  name: string | null;
+  course_id: string | null;
+  course_text: string | null;
+  title: string;
+  url: string;
+  note: string | null;
+  status: SuggestionStatus;
+  created_at: string;
+  course: { title: string } | null;
+}
+
+/** Suggestions newest first; `status` '' means every status. */
+export async function listSuggestions(
+  status: SuggestionStatus | '',
+  page: number,
+): Promise<{ items: InboxSuggestion[]; total: number }> {
+  const from = (page - 1) * SUGGESTIONS_PAGE_SIZE;
+  let query = db()
+    .from('suggestions')
+    .select(
+      'id, name, course_id, course_text, title, url, note, status, created_at, course:courses(title)',
+      { count: 'exact' },
+    )
+    .order('created_at', { ascending: false })
+    .order('id')
+    .range(from, from + SUGGESTIONS_PAGE_SIZE - 1);
+  if (status) query = query.eq('status', status);
+  const { data, error, count } = await query;
+  if (error) throw adminError(error);
+  return {
+    total: count ?? 0,
+    items: (data as unknown as SuggestionRow[]).map((s) => ({
+      id: s.id,
+      name: s.name,
+      courseId: s.course_id,
+      courseTitle: s.course?.title ?? null,
+      courseText: s.course_text,
+      title: s.title,
+      url: s.url,
+      note: s.note,
+      status: s.status,
+      createdAt: s.created_at,
+    })),
+  };
+}
+
+export async function setSuggestionStatus(id: string, status: SuggestionStatus): Promise<void> {
+  const { data, error } = await db()
+    .from('suggestions')
+    .update({ status })
+    .eq('id', id)
+    .select('id');
+  if (error) throw adminError(error);
+  if (!data.length) throw notChanged('suggestion');
+}

@@ -49,6 +49,8 @@ export const en = {
   'errors.invalid': 'Please check the entered details and try again.',
   'errors.notFound': 'The requested item could not be found.',
   'errors.generic': 'Something went wrong. Please try again.',
+  'errors.rateLimit':
+    'You have sent 5 suggestions in the last hour. Thank you! Please try again a little later.',
 
   'search.placeholder': 'Search courses, lectures, books...',
   'search.label': 'Search library',

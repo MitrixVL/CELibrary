@@ -12,6 +12,7 @@ import type {
   Stats,
 } from '../types';
 import { ApiError } from './errors';
+import { canSendSuggestion, recordSuggestion } from './suggestionLimit';
 import {
   COURSE_COLUMNS,
   RESOURCE_COLUMNS,
@@ -275,8 +276,13 @@ export async function getStats(): Promise<Stats> {
 const blankToNull = (s?: string) => (s?.trim() ? s.trim() : null);
 
 export async function submitSuggestion(s: NewSuggestion): Promise<void> {
-  if (!supabase) return mock.submitSuggestion(s);
-  if (s.website) return; // honeypot filled: a bot. Pretend it worked.
+  if (s.website) return; // honeypot filled: a bot. Pretend it worked and store nothing.
+  if (!canSendSuggestion()) throw new ApiError('errors.rateLimit');
+  if (!supabase) {
+    await mock.submitSuggestion(s);
+    recordSuggestion();
+    return;
+  }
   const title = s.title.trim();
   const url = s.url.trim();
   if (title.length < 3 || title.length > 150 || !/^https?:\/\/\S+$/i.test(url)) {
@@ -292,6 +298,7 @@ export async function submitSuggestion(s: NewSuggestion): Promise<void> {
   });
   if (error?.code === '23514') throw new ApiError('errors.invalid', error.message); // a check failed
   if (error) fail(error);
+  recordSuggestion();
 }
 
 export async function trackOpen(resourceId: string): Promise<void> {

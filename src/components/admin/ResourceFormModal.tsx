@@ -42,6 +42,8 @@ interface Props {
   courses: AdminCourse[];
   /** Starting values for a new resource (e.g. from a suggestion). */
   initial?: Partial<ResourceInput>;
+  /** Hide "Save and add another" (e.g. when adding one suggestion). */
+  single?: boolean;
   onClose: () => void;
   /** Called after every save; the form stays open after "Save and add another". */
   onSaved: (message: string) => void;
@@ -66,7 +68,14 @@ function fromResource(r: AdminResource): ResourceInput {
 const FORM_ID = 'resource-form';
 const URL_FIELD_ID = 'resource-url';
 
-export default function ResourceFormModal({ resource, courses, initial, onClose, onSaved }: Props) {
+export default function ResourceFormModal({
+  resource,
+  courses,
+  initial,
+  single,
+  onClose,
+  onSaved,
+}: Props) {
   const originalFile = resource?.filePath ?? null;
   const [values, setValues] = useState<ResourceInput>(() =>
     resource ? fromResource(resource) : { ...emptyResource(), ...initial },
@@ -295,7 +304,7 @@ export default function ResourceFormModal({ resource, courses, initial, onClose,
             >
               Preview
             </Button>
-            {!resource && (
+            {!resource && !single && (
               <Button variant="secondary" onClick={() => void submit(true)} disabled={busy}>
                 Save and add another
               </Button>
