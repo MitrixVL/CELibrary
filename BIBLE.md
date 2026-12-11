@@ -195,7 +195,13 @@ Requirements that hold whatever the design:
 - The admin area is English only and reuses Dev 1's `src/components/ui` and theme.
 
 Design decisions (Dev 1 records them here, so both agents and the admin area follow them):
-- Not decided yet.
+- Fonts: `Inter` for Latin text and `Noto Sans Arabic` for Kurdish/Arabic (`[dir="rtl"]` uses `--font-arabic`).
+- Accent colour: `blue-700` (hover `blue-800`, white text) in light mode; `blue-400` (hover `blue-300`, `slate-950` text) in dark mode.
+- Greys: light uses `slate-50` background, `white` surface, `slate-900`/`slate-600` text, `slate-200` 1 px borders; dark uses `slate-950` background, `slate-900` surface, `slate-100`/`slate-400` text, `slate-800` 1 px borders (no gradients, shadows only on hover).
+- Corner radius: `rounded-xl` (`0.75rem`) for cards and modals; `rounded-lg` (`0.5rem`) for buttons, inputs, badges and chips.
+- Light and dark mode: Tailwind v4 class strategy (`.dark` on `<html>`), follows system preference by default, toggleable (`light`/`dark`/`system`), saved in `localStorage` (`ce-library-theme`) with a no-flash inline script in `index.html`.
+- Resource types: `TypeBadge` pairs a Lucide icon and colour — `video` red (`red-600`/`dark:red-400`, `PlayCircle`), `pdf` amber (`amber-600`/`dark:amber-400`, `FileText`), `link` emerald (`emerald-600`/`dark:emerald-400`, `Link2`).
+- `COURSE_COLORS` keys: 4 px left border on `Card` and matching tinted `Badge` — `blue` (`blue-700`/`dark:blue-400`), `teal` (`teal-600`/`dark:teal-400`), `violet` (`violet-600`/`dark:violet-400`), `amber` (`amber-600`/`dark:amber-400`), `rose` (`rose-600`/`dark:rose-400`), `slate` (`slate-600`/`dark:slate-400`).
 
 ## 8. Admin panel
 
