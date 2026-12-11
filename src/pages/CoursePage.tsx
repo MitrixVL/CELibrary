@@ -1,28 +1,13 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
-import {
-  AlertCircle,
-  BookOpen,
-  ChevronRight,
-  FileText,
-  FilterX,
-  Link2,
-  PlayCircle,
-  Plus,
-  User,
-} from 'lucide-react';
-import { CATEGORIES, COURSE_COLORS, RESOURCE_TYPES, type CourseColor } from '../config';
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router';
+import { AlertCircle, FileText, Link2, PlayCircle, User } from 'lucide-react';
+import { COURSE_COLORS, type CourseColor } from '../config';
 import { t } from '../i18n';
 import { ApiError, getCourse, getResources } from '../lib/api';
-import type { Category, Course, Resource, ResourceType } from '../types';
-import { Layout } from '../components/layout';
-import {
-  fireTrackOpen,
-  ResourceCard,
-  ResourceCardSkeleton,
-  ResourceViewerModal,
-} from '../components/resource';
-import { Badge, Button, Card, Chip, EmptyState, Skeleton } from '../components/ui';
+import type { Course, Resource } from '../types';
+import { Breadcrumb, Layout } from '../components/layout';
+import { ResourceBrowser, ResourceCardSkeleton } from '../components/resource';
+import { Badge, Button, Card, Skeleton } from '../components/ui';
 import NotFoundPage from './NotFoundPage';
 
 interface CourseLoadState {
@@ -48,13 +33,9 @@ function resolveCourseColor(color: string): CourseColor {
 }
 
 function CourseContent({ slug }: { slug: string }) {
-  const navigate = useNavigate();
-  const [searchParams, setSearchParams] = useSearchParams();
-
   const [courseAttempt, setCourseAttempt] = useState(0);
   const [resourcesAttempt, setResourcesAttempt] = useState(0);
   const [loadedSlug, setLoadedSlug] = useState(slug);
-  const lastTrackedRef = useRef<string | null>(null);
 
   const [courseState, setCourseState] = useState<CourseLoadState>({
     data: null,
@@ -115,76 +96,9 @@ function CourseContent({ slug }: { slug: string }) {
   const course = courseState.data;
   const allResources = resourcesState.data ?? [];
 
-  const openId = searchParams.get('open');
-  const openedResource = openId ? (allResources.find((r) => r.id === openId) ?? null) : null;
-
-  useEffect(() => {
-    if (!openedResource) {
-      lastTrackedRef.current = null;
-      return;
-    }
-    if (lastTrackedRef.current !== openedResource.id) {
-      lastTrackedRef.current = openedResource.id;
-      fireTrackOpen(openedResource.id);
-    }
-  }, [openedResource]);
-
   if (courseState.notFound) {
     return <NotFoundPage />;
   }
-
-  const handleOpenResource = (resource: Resource) => {
-    const nextParams = new URLSearchParams(searchParams);
-    nextParams.set('open', resource.id);
-    setSearchParams(nextParams, { replace: true });
-  };
-
-  const handleCloseModal = () => {
-    const nextParams = new URLSearchParams(searchParams);
-    nextParams.delete('open');
-    setSearchParams(nextParams, { replace: true });
-  };
-
-  const rawType = searchParams.get('type');
-  const activeType: ResourceType | 'all' = (RESOURCE_TYPES as readonly string[]).includes(
-    rawType ?? '',
-  )
-    ? (rawType as ResourceType)
-    : 'all';
-
-  const rawCategory = searchParams.get('category');
-  const activeCategory: Category | 'all' = (CATEGORIES as readonly string[]).includes(
-    rawCategory ?? '',
-  )
-    ? (rawCategory as Category)
-    : 'all';
-
-  const setTypeFilter = (next: ResourceType | 'all') => {
-    const nextParams = new URLSearchParams(searchParams);
-    if (next === 'all') {
-      nextParams.delete('type');
-    } else {
-      nextParams.set('type', next);
-    }
-    setSearchParams(nextParams, { replace: true });
-  };
-
-  const setCategoryFilter = (next: Category | 'all') => {
-    const nextParams = new URLSearchParams(searchParams);
-    if (next === 'all') {
-      nextParams.delete('category');
-    } else {
-      nextParams.set('category', next);
-    }
-    setSearchParams(nextParams, { replace: true });
-  };
-
-  const clearFilters = () => {
-    const nextParams = new URLSearchParams(searchParams);
-    nextParams.delete('type');
-    nextParams.delete('category');
-    setSearchParams(nextParams, { replace: true });
-  };
 
   const retryCourse = () => {
     setCourseState({ data: null, loading: true, notFound: false, error: null });
@@ -195,35 +109,6 @@ function CourseContent({ slug }: { slug: string }) {
     setResourcesState({ data: null, loading: true, error: null });
     setResourcesAttempt((n) => n + 1);
   };
-
-  const availableCategories = CATEGORIES.filter((category) =>
-    allResources.some((r) => r.category === category),
-  );
-
-  const typeCounts: Record<ResourceType, number> = {
-    video: allResources.filter((r) => r.type === 'video').length,
-    pdf: allResources.filter((r) => r.type === 'pdf').length,
-    link: allResources.filter((r) => r.type === 'link').length,
-  };
-
-  const typeIcons: Record<ResourceType, ReactNode> = {
-    video: <PlayCircle className="h-4 w-4 text-[#9F2D40] dark:text-[#FDA4AF]" />,
-    pdf: <FileText className="h-4 w-4 text-[#8F5512] dark:text-[#FCD34D]" />,
-    link: <Link2 className="h-4 w-4 text-[#145B43] dark:text-[#6EE7B7]" />,
-  };
-
-  const filteredResources = allResources.filter((resource) => {
-    if (activeType !== 'all' && resource.type !== activeType) return false;
-    if (activeCategory !== 'all' && resource.category !== activeCategory) return false;
-    return true;
-  });
-
-  const groupedResources = CATEGORIES.map((category) => {
-    const items = filteredResources
-      .filter((r) => r.category === category)
-      .sort((a, b) => a.sortOrder - b.sortOrder || b.createdAt.localeCompare(a.createdAt));
-    return { category, items };
-  }).filter((group) => group.items.length > 0);
 
   return (
     <Layout title={course?.title}>
@@ -264,32 +149,13 @@ function CourseContent({ slug }: { slug: string }) {
 
         {!courseState.loading && !courseState.error && course && (
           <>
-            {/* Breadcrumb */}
-            <nav
-              aria-label={t('stage.breadcrumbLabel')}
-              className="flex flex-wrap items-center gap-1.5 text-sm text-[#6C6560] dark:text-[#A8A099]"
-            >
-              <Link
-                to="/"
-                className="inline-flex min-h-11 items-center rounded-full px-1.5 font-medium transition-colors hover:text-[#111111] dark:hover:text-[#F7F4F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5EFEA]"
-              >
-                {t('nav.home')}
-              </Link>
-              <ChevronRight className="h-4 w-4 text-[#9D958E] rtl:rotate-180" aria-hidden="true" />
-              <Link
-                to={`/stage/${course.stage}`}
-                className="inline-flex min-h-11 items-center rounded-full px-1.5 font-medium transition-colors hover:text-[#111111] dark:hover:text-[#F7F4F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5EFEA]"
-              >
-                {t(`stages.${course.stage}`)}
-              </Link>
-              <ChevronRight className="h-4 w-4 text-[#9D958E] rtl:rotate-180" aria-hidden="true" />
-              <span
-                aria-current="page"
-                className="font-semibold text-[#111111] dark:text-[#F7F4F1]"
-              >
-                {course.title}
-              </span>
-            </nav>
+            <Breadcrumb
+              items={[
+                { label: t('nav.home'), to: '/' },
+                { label: t(`stages.${course.stage}`), to: `/stage/${course.stage}` },
+                { label: course.title },
+              ]}
+            />
 
             {/* Course Header */}
             {(() => {
@@ -378,125 +244,17 @@ function CourseContent({ slug }: { slug: string }) {
               </Card>
             )}
 
-            {!resourcesState.loading && !resourcesState.error && allResources.length === 0 && (
-              <EmptyState
-                icon={<BookOpen className="h-5 w-5" />}
-                title={t('coursePage.emptyTitle')}
-                description={t('coursePage.emptyDescription')}
-                action={
-                  <Button
-                    variant="primary"
-                    leftIcon={<Plus className="h-4 w-4" />}
-                    onClick={() => navigate('/suggest')}
-                  >
-                    {t('coursePage.emptySuggestCta')}
-                  </Button>
-                }
+            {!resourcesState.loading && !resourcesState.error && (
+              <ResourceBrowser
+                resources={allResources}
+                emptyTitle={t('coursePage.emptyTitle')}
+                emptyDescription={t('coursePage.emptyDescription')}
+                suggestHref={`/suggest?course=${encodeURIComponent(course.slug)}`}
               />
-            )}
-
-            {!resourcesState.loading && !resourcesState.error && allResources.length > 0 && (
-              <div className="space-y-8">
-                {/* URL-synced Filter Chips */}
-                <div className="space-y-3">
-                  <div
-                    role="group"
-                    aria-label={t('coursePage.typeFiltersLabel')}
-                    className="flex flex-wrap gap-2"
-                  >
-                    <Chip
-                      selected={activeType === 'all'}
-                      count={allResources.length}
-                      onClick={() => setTypeFilter('all')}
-                    >
-                      {t('coursePage.filterAll')}
-                    </Chip>
-                    {RESOURCE_TYPES.map((type) => (
-                      <Chip
-                        key={type}
-                        selected={activeType === type}
-                        count={typeCounts[type]}
-                        icon={typeIcons[type]}
-                        onClick={() => setTypeFilter(activeType === type ? 'all' : type)}
-                      >
-                        {t(`coursePage.typePlural.${type}`)}
-                      </Chip>
-                    ))}
-                  </div>
-
-                  {availableCategories.length > 0 && (
-                    <div
-                      role="group"
-                      aria-label={t('coursePage.categoryFiltersLabel')}
-                      className="flex flex-wrap gap-2"
-                    >
-                      {availableCategories.map((category) => {
-                        const countInCategory = allResources.filter(
-                          (r) =>
-                            r.category === category &&
-                            (activeType === 'all' || r.type === activeType),
-                        ).length;
-                        const isSelected = activeCategory === category;
-
-                        return (
-                          <Chip
-                            key={category}
-                            selected={isSelected}
-                            count={countInCategory}
-                            onClick={() => setCategoryFilter(isSelected ? 'all' : category)}
-                          >
-                            {t(`coursePage.categoryPlural.${category}`)}
-                          </Chip>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-
-                {/* Grouped Resource Sections */}
-                {groupedResources.length === 0 ? (
-                  <EmptyState
-                    icon={<FilterX className="h-5 w-5" />}
-                    title={t('coursePage.filteredEmptyTitle')}
-                    description={t('coursePage.filteredEmptyDescription')}
-                    action={
-                      <Button variant="secondary" onClick={clearFilters}>
-                        {t('coursePage.clearFilters')}
-                      </Button>
-                    }
-                  />
-                ) : (
-                  <div className="space-y-8">
-                    {groupedResources.map(({ category, items }) => (
-                      <section key={category} className="space-y-3">
-                        <div className="flex items-center gap-2">
-                          <h2 className="text-lg font-semibold text-[#111111] dark:text-[#F7F4F1]">
-                            {t(`coursePage.categoryPlural.${category}`)}
-                          </h2>
-                          <Badge tone="slate">{items.length}</Badge>
-                        </div>
-
-                        <div className="grid gap-4 md:grid-cols-2">
-                          {items.map((resource) => (
-                            <ResourceCard
-                              key={resource.id}
-                              resource={resource}
-                              showCourse={false}
-                              onOpen={handleOpenResource}
-                            />
-                          ))}
-                        </div>
-                      </section>
-                    ))}
-                  </div>
-                )}
-              </div>
             )}
           </>
         )}
       </div>
-
-      <ResourceViewerModal resource={openedResource} onClose={handleCloseModal} />
     </Layout>
   );
 }

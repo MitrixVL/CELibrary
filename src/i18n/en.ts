@@ -176,8 +176,6 @@ export const en = {
   'notFound.backHome': 'Back to home',
   'notFound.browseGeneral': 'Browse General library',
 
-  'placeholder.subtitle': 'This page is coming up in the next milestone.',
-
   'languages.en': 'English',
   'languages.ku': 'Kurdish',
   'languages.ar': 'Arabic',
@@ -244,7 +242,7 @@ export const en = {
   'coursePage.emptySuggestCta': 'Suggest a resource',
   'coursePage.filteredEmptyTitle': 'No matching resources',
   'coursePage.filteredEmptyDescription':
-    'Try switching or clearing your active filters to see all resources in this course.',
+    'Try switching or clearing your active filters to see every resource here.',
   'coursePage.clearFilters': 'Clear filters',
 
   'resource.copyLink': 'Copy link',
@@ -288,6 +286,68 @@ export const en = {
   'searchDropdown.seeAll': 'See all results for "{{query}}"',
   'searchDropdown.noMatches': 'No quick matches — press Enter to search all',
   'searchDropdown.shortcutHint': 'Press / to search',
+  'general.pageTitle': 'General library',
+  'general.title': 'General library',
+  'general.subtitle':
+    'Books, tutorials, tools and guides that help across many courses and every stage.',
+  'general.emptyTitle': 'The General library is empty for now',
+  'general.emptyDescription':
+    'Resources that are not tied to one course will appear here. Know something every CE student should have?',
+
+  'suggest.pageTitle': 'Suggest a resource',
+  'suggest.title': 'Suggest a resource',
+  'suggest.subtitle':
+    'Found a great lecture, book, past exam or tool? Send us the link. An admin checks every suggestion before it appears in the library.',
+  'suggest.formLabel': 'Suggestion form',
+  'suggest.nameLabel': 'Your name',
+  'suggest.nameHint': 'Optional, so we can thank you.',
+  'suggest.courseLabel': 'Course',
+  'suggest.courseNone': 'Not sure / several courses',
+  'suggest.courseOther': 'Other (not listed)',
+  'suggest.courseHint': 'Optional. Which course is it for?',
+  'suggest.courseTextLabel': 'Which course?',
+  'suggest.courseTextPlaceholder': 'e.g. Signals and Systems',
+  'suggest.titleLabel': 'Title',
+  'suggest.titlePlaceholder': 'e.g. MIT 6.006 lecture notes',
+  'suggest.urlLabel': 'Link',
+  'suggest.urlHint': 'A YouTube video or playlist, a Google Drive or PDF link, or a website.',
+  'suggest.noteLabel': 'Note',
+  'suggest.noteHint': 'Optional. What it covers, which chapters, or why it helps.',
+  'suggest.noteCount': '{{count}} / {{max}}',
+  'suggest.honeypotLabel': 'Leave this field empty',
+  'suggest.copyrightNote':
+    'Only suggest material that is free to share: open textbooks, public lectures, or past exams the department released.',
+  'suggest.submit': 'Send suggestion',
+  'suggest.errorTitle': 'Use 3 to 150 characters.',
+  'suggest.errorUrlMissing': 'Paste the link to the resource.',
+  'suggest.errorUrl': 'Use a full link that starts with http:// or https://.',
+  'suggest.errorNote': 'Keep the note under 500 characters.',
+  'suggest.errorName': 'Keep your name under 80 characters.',
+  'suggest.errorCourseText': 'Keep the course name under 150 characters.',
+  'suggest.errorFix': 'Please fix the highlighted fields.',
+  'suggest.successTitle': 'Thanks! Your suggestion was sent.',
+  'suggest.successDescription':
+    'An admin will review it. If it is a good fit, it will appear in the library soon.',
+  'suggest.another': 'Suggest another',
+  'suggest.backHome': 'Back to home',
+
+  'about.pageTitle': 'About',
+  'about.title': 'About CE Library',
+  'about.intro':
+    'CE Library is a free study library for Computer Engineering students at the University of Sulaimani. It gathers lecture videos, PDFs, past exams and useful links for every course, organised by stage and semester, so you can find what you need in a few clicks.',
+  'about.whoTitle': 'Who runs it',
+  'about.whoText':
+    'The library is built and looked after by Computer Engineering students. Admins review every resource before it is published, and suggestions from students keep it growing.',
+  'about.suggestTitle': 'How to suggest material',
+  'about.suggestStep1': 'Find a lecture, book, past exam or tool that helped you.',
+  'about.suggestStep2': 'Send the link with the Suggest form. Your name is optional.',
+  'about.suggestStep3': 'An admin checks it and adds it to the right course.',
+  'about.suggestCta': 'Suggest a resource',
+  'about.copyrightTitle': 'Copyright',
+  'about.copyrightText':
+    'Every resource belongs to its authors and is shared here for study only. CE Library links to free sources, or hosts material that may be shared, such as open textbooks, instructors’ notes and past exams released by the department. If you own something listed here and want it removed, email us and we will take it down.',
+  'about.contactTitle': 'Contact',
+  'about.contactText': 'Questions, corrections or removal requests:',
 } as const;
 
 export type TranslationKey = keyof typeof en;
