@@ -99,26 +99,26 @@ function StageContent({ stage }: { stage: Stage }) {
         {/* Breadcrumb */}
         <nav
           aria-label={t('stage.breadcrumbLabel')}
-          className="flex items-center gap-1.5 text-sm text-slate-600 dark:text-slate-400"
+          className="flex items-center gap-1.5 text-sm text-[#6C6560] dark:text-[#A8A099]"
         >
           <Link
             to="/"
-            className="inline-flex min-h-11 items-center rounded px-1 font-medium transition-colors hover:text-blue-700 dark:hover:text-blue-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400"
+            className="inline-flex min-h-11 items-center rounded-full px-1.5 font-medium transition-colors hover:text-[#111111] dark:hover:text-[#F7F4F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5EFEA]"
           >
             {t('nav.home')}
           </Link>
-          <ChevronRight className="h-4 w-4 text-slate-400 rtl:rotate-180" aria-hidden="true" />
-          <span aria-current="page" className="font-medium text-slate-900 dark:text-slate-100">
+          <ChevronRight className="h-4 w-4 text-[#9D958E] rtl:rotate-180" aria-hidden="true" />
+          <span aria-current="page" className="font-semibold text-[#111111] dark:text-[#F7F4F1]">
             {stageLabel}
           </span>
         </nav>
 
         {/* Title */}
         <header className="space-y-1.5">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
+          <h1 className="text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl dark:text-[#F7F4F1]">
             {stageLabel}
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-[#6C6560] dark:text-[#A8A099]">
             {t('stage.subtitle', { stage: stageLabel })}
           </p>
         </header>
@@ -144,10 +144,10 @@ function StageContent({ stage }: { stage: Stage }) {
           <Card className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
             <div className="flex items-start gap-3">
               <AlertCircle
-                className="mt-0.5 h-5 w-5 shrink-0 text-red-600 dark:text-red-400"
+                className="mt-0.5 h-5 w-5 shrink-0 text-[#9F2D40] dark:text-[#FDA4AF]"
                 aria-hidden="true"
               />
-              <p className="text-sm text-slate-700 dark:text-slate-300">{coursesState.error}</p>
+              <p className="text-sm text-[#1D1B1A] dark:text-[#D6CFC8]">{coursesState.error}</p>
             </div>
             <Button variant="secondary" size="sm" onClick={retry}>
               {t('common.retry')}

@@ -11,18 +11,18 @@ export interface TypeBadgeProps {
 const TYPE_STYLES: Record<ResourceType, { wrapper: string; icon: string }> = {
   video: {
     wrapper:
-      'bg-red-50 text-red-700 border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-900',
-    icon: 'text-red-600 dark:text-red-400',
+      'bg-[#F6CFD4]/85 text-[#7E2937] border-[#EBBBC1] dark:bg-[#3A2228] dark:text-[#FDA4AF] dark:border-[#5D353E]',
+    icon: 'text-[#9F2D40] dark:text-[#FDA4AF]',
   },
   pdf: {
     wrapper:
-      'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-900',
-    icon: 'text-amber-600 dark:text-amber-400',
+      'bg-[#FBE0BC]/90 text-[#7D4A11] border-[#EFCE9F] dark:bg-[#3A2B1C] dark:text-[#FCD34D] dark:border-[#5D442B]',
+    icon: 'text-[#8F5512] dark:text-[#FCD34D]',
   },
   link: {
     wrapper:
-      'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-900',
-    icon: 'text-emerald-600 dark:text-emerald-400',
+      'bg-[#C7F2E2]/90 text-[#145B43] border-[#ADE6D0] dark:bg-[#1B332B] dark:text-[#6EE7B7] dark:border-[#2E5749]',
+    icon: 'text-[#145B43] dark:text-[#6EE7B7]',
   },
 };
 
@@ -44,7 +44,7 @@ export function TypeBadge({ type, showLabel = true, className = '' }: TypeBadgeP
   return (
     <span
       className={[
-        'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-0.5 text-xs font-medium',
+        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold',
         styles.wrapper,
         className,
       ]

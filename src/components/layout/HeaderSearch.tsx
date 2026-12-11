@@ -56,7 +56,6 @@ export function HeaderSearch() {
     setActiveIndex(-1);
   }
 
-  // Global "/" shortcut to focus the desktop search input
   useEffect(() => {
     const handleGlobalKeyDown = (event: globalThis.KeyboardEvent) => {
       if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
@@ -79,7 +78,6 @@ export function HeaderSearch() {
     return () => document.removeEventListener('keydown', handleGlobalKeyDown);
   }, []);
 
-  // Close on outside click
   useEffect(() => {
     if (!dropdownOpen) return;
 
@@ -94,7 +92,6 @@ export function HeaderSearch() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [dropdownOpen]);
 
-  // Debounced 250ms live search
   useEffect(() => {
     const trimmed = query.trim();
     if (!dropdownOpen || trimmed.length < 2) return;
@@ -122,7 +119,7 @@ export function HeaderSearch() {
 
   const trimmed = query.trim();
   const showPanel = dropdownOpen && trimmed.length >= 2;
-  const totalOptions = matches.length + 1; // matches + "See all results"
+  const totalOptions = matches.length + 1;
 
   const goToAllResults = () => {
     navigate(trimmed ? `/search?q=${encodeURIComponent(trimmed)}` : '/search');
@@ -233,26 +230,26 @@ export function HeaderSearch() {
           id={listboxId}
           role="listbox"
           aria-label={t('searchDropdown.listboxLabel')}
-          className="absolute end-0 top-full z-50 mt-2 w-80 sm:w-96 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md dark:border-slate-800 dark:bg-slate-900"
+          className="absolute end-0 top-full z-50 mt-2 w-80 overflow-hidden rounded-[22px] border border-[#EAE2DC] bg-white shadow-[0_18px_40px_rgba(17,17,17,0.12)] sm:w-96 dark:border-[#332F2C] dark:bg-[#1E1C1A]"
         >
           {loading ? (
-            <div className="flex items-center justify-center gap-2 px-4 py-6 text-sm text-slate-600 dark:text-slate-400">
+            <div className="flex items-center justify-center gap-2 px-4 py-6 text-sm text-[#6C6560] dark:text-[#A8A099]">
               <Spinner size="sm" />
               <span>{t('common.loading')}</span>
             </div>
           ) : matches.length === 0 ? (
-            <div className="px-4 py-4 text-sm text-slate-600 dark:text-slate-400">
+            <div className="px-4 py-4 text-sm text-[#6C6560] dark:text-[#A8A099]">
               {t('searchDropdown.noMatches')}
             </div>
           ) : (
-            <ul className="divide-y divide-slate-100 dark:divide-slate-800/80">
+            <ul className="divide-y divide-[#EFE8E2] dark:divide-[#2E2A27]">
               {matches.map((item, idx) => {
                 const isSelected = idx === activeIndex;
                 const optionClass = [
-                  'flex w-full items-start justify-between gap-3 px-3.5 py-2.5 text-start transition-colors cursor-pointer',
+                  'flex w-full items-start justify-between gap-3 px-4 py-3 text-start transition-colors cursor-pointer',
                   isSelected
-                    ? 'bg-blue-50 dark:bg-blue-950/60'
-                    : 'hover:bg-slate-50 dark:hover:bg-slate-800/70',
+                    ? 'bg-[#F5EFEA] dark:bg-[#2B2724]'
+                    : 'hover:bg-[#F5EFEA]/70 dark:hover:bg-[#262320]',
                 ].join(' ');
 
                 if (item.kind === 'course') {
@@ -274,19 +271,19 @@ export function HeaderSearch() {
                         <div className="min-w-0 space-y-0.5">
                           <div className="flex items-center gap-1.5">
                             <BookOpen
-                              className="h-3.5 w-3.5 shrink-0 text-blue-700 dark:text-blue-400"
+                              className="h-3.5 w-3.5 shrink-0 text-[#111111] dark:text-[#F5EFEA]"
                               aria-hidden="true"
                             />
-                            <span className="text-xs font-medium text-blue-700 dark:text-blue-400">
+                            <span className="text-xs font-semibold text-[#57514C] dark:text-[#D6CFC8]">
                               {t('searchDropdown.courseLabel')}
                             </span>
                             {item.course.code && (
-                              <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
+                              <span className="font-mono text-xs text-[#6C6560] dark:text-[#A8A099]">
                                 {item.course.code}
                               </span>
                             )}
                           </div>
-                          <p className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">
+                          <p className="truncate text-sm font-semibold text-[#111111] dark:text-[#F7F4F1]">
                             <HighlightText text={item.course.title} query={trimmed} />
                           </p>
                         </div>
@@ -303,10 +300,10 @@ export function HeaderSearch() {
                 const inner = (
                   <>
                     <div className="min-w-0 space-y-0.5">
-                      <p className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">
+                      <p className="truncate text-sm font-semibold text-[#111111] dark:text-[#F7F4F1]">
                         <HighlightText text={item.resource.title} query={trimmed} />
                       </p>
-                      <p className="truncate text-xs text-slate-500 dark:text-slate-400">
+                      <p className="truncate text-xs text-[#6C6560] dark:text-[#A8A099]">
                         {item.resource.courseTitle ?? t('resource.generalLibrary')}
                       </p>
                     </div>
@@ -357,16 +354,16 @@ export function HeaderSearch() {
             id={`${listboxId}-see-all`}
             role="option"
             aria-selected={activeIndex === matches.length}
-            className="border-t border-slate-200 dark:border-slate-800"
+            className="border-t border-[#EFE8E2] dark:border-[#2E2A27]"
           >
             <button
               type="button"
               onClick={goToAllResults}
               className={[
-                'flex min-h-11 w-full items-center justify-between gap-2 px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer',
+                'flex min-h-11 w-full items-center justify-between gap-2 px-4 py-2 text-sm font-semibold transition-colors cursor-pointer',
                 activeIndex === matches.length
-                  ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-400'
-                  : 'text-blue-700 hover:bg-slate-50 dark:text-blue-400 dark:hover:bg-slate-800/70',
+                  ? 'bg-[#111111] text-white dark:bg-[#F5EFEA] dark:text-[#111111]'
+                  : 'text-[#111111] hover:bg-[#F5EFEA] dark:text-[#F7F4F1] dark:hover:bg-[#262320]',
               ].join(' ')}
             >
               <span className="truncate">{t('searchDropdown.seeAll', { query: trimmed })}</span>

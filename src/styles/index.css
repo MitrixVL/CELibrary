@@ -3,15 +3,25 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: 'Inter', 'Noto Sans Arabic', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-arabic: 'Noto Sans Arabic', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    'Plus Jakarta Sans', 'Noto Sans Arabic', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-arabic: 'Noto Sans Arabic', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
 
-  --radius-card: 0.75rem;
-  --radius-control: 0.5rem;
+  --radius-card: 1.5rem;
+  --radius-control: 9999px;
 
-  --color-accent: var(--color-blue-700);
-  --color-accent-hover: var(--color-blue-800);
-  --color-accent-dark: var(--color-blue-400);
+  --color-canvas: #ffffff;
+  --color-stone-panel: #f5efea;
+  --color-stone-hover: #ece3db;
+  --color-ink: #111111;
+  --color-ink-muted: #6c6560;
+
+  --color-pastel-rose: #f6cfd4;
+  --color-pastel-amber: #fbe0bc;
+  --color-pastel-violet: #dcd8ff;
+  --color-pastel-teal: #c7f2e2;
+  --color-pastel-blue: #d4e8ff;
+  --color-pastel-slate: #f5efea;
 }
 
 @layer base {
@@ -25,15 +35,15 @@
   }
 
   body {
-    background-color: var(--color-slate-50);
-    color: var(--color-slate-900);
+    background-color: #ffffff;
+    color: #111111;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   html.dark body {
-    background-color: var(--color-slate-950);
-    color: var(--color-slate-100);
+    background-color: #141312;
+    color: #f7f4f1;
   }
 
   [dir='rtl'] {

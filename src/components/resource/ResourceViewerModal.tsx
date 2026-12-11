@@ -36,10 +36,10 @@ function CopyLinkButton({ resource }: { resource: Resource }) {
     <button
       type="button"
       onClick={handleCopy}
-      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-900 transition-colors hover:border-slate-300 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-700 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400 cursor-pointer"
+      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#E7DDD5] bg-[#F5EFEA] px-4 py-2 text-sm font-medium text-[#111111] transition-colors hover:bg-[#ECE3DB] dark:border-[#38332F] dark:bg-[#262320] dark:text-[#F7F4F1] dark:hover:bg-[#322E2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5EFEA] cursor-pointer"
     >
       {copied ? (
-        <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+        <Check className="h-4 w-4 text-[#145B43] dark:text-[#6EE7B7]" aria-hidden="true" />
       ) : (
         <Copy className="h-4 w-4" aria-hidden="true" />
       )}
@@ -57,7 +57,7 @@ function VideoViewerBody({ resource }: { resource: Resource }) {
   return (
     <div className="space-y-4">
       {embedUrl ? (
-        <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-950 dark:border-slate-800">
+        <div className="relative aspect-video w-full overflow-hidden rounded-[20px] border border-[#EAE2DC] bg-[#141312] dark:border-[#2E2A27]">
           {playing ? (
             <iframe
               src={buildAutoplayYouTubeUrl(embedUrl)}
@@ -71,7 +71,7 @@ function VideoViewerBody({ resource }: { resource: Resource }) {
               type="button"
               onClick={() => setPlaying(true)}
               aria-label={t('viewer.playVideo')}
-              className="group relative flex h-full w-full items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-inset dark:focus-visible:ring-blue-400"
+              className="group relative flex h-full w-full items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-inset dark:focus-visible:ring-[#F5EFEA]"
             >
               {thumbnail ? (
                 <img
@@ -81,20 +81,20 @@ function VideoViewerBody({ resource }: { resource: Resource }) {
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-slate-900 px-6 text-center text-slate-200">
-                  <ListVideo className="h-10 w-10 text-slate-400" aria-hidden="true" />
-                  <p className="max-w-md text-sm text-slate-300">{t('viewer.playlistReady')}</p>
+                <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-[#1E1C1A] px-6 text-center text-[#F5EFEA]">
+                  <ListVideo className="h-10 w-10 text-[#C4BCB5]" aria-hidden="true" />
+                  <p className="max-w-md text-sm text-[#D6CFC8]">{t('viewer.playlistReady')}</p>
                 </div>
               )}
-              <span className="absolute inset-0 bg-slate-950/30 transition-colors group-hover:bg-slate-950/40" />
-              <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-blue-700 text-white shadow-md transition-transform group-hover:scale-105 dark:bg-blue-400 dark:text-slate-950">
+              <span className="absolute inset-0 bg-[#111111]/30 transition-colors group-hover:bg-[#111111]/40" />
+              <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-[#111111] text-white shadow-md transition-transform group-hover:scale-105 dark:bg-[#F5EFEA] dark:text-[#111111]">
                 <Play className="ms-0.5 h-7 w-7 fill-current" aria-hidden="true" />
               </span>
             </button>
           )}
         </div>
       ) : (
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
+        <div className="rounded-[20px] border border-[#EAE2DC] bg-[#F5EFEA] p-5 text-sm text-[#111111] dark:border-[#2E2A27] dark:bg-[#262320] dark:text-[#D6CFC8]">
           {t('viewer.cannotEmbedVideo')}
         </div>
       )}
@@ -102,21 +102,21 @@ function VideoViewerBody({ resource }: { resource: Resource }) {
       <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <TypeBadge type={resource.type} />
-          <Badge tone="neutral">{t(`categories.${resource.category}`)}</Badge>
+          <Badge tone="slate">{t(`categories.${resource.category}`)}</Badge>
           <Badge tone="slate">{t(`languages.${resource.language}`)}</Badge>
           {resource.source && (
-            <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
+            <span className="text-xs font-medium text-[#6C6560] dark:text-[#A8A099]">
               {resource.source}
             </span>
           )}
         </div>
 
-        <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+        <h3 className="text-base font-semibold text-[#111111] dark:text-[#F7F4F1]">
           {resource.title}
         </h3>
 
         {resource.description && (
-          <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          <p className="text-sm leading-relaxed text-[#57514C] dark:text-[#B5AEA8]">
             {resource.description}
           </p>
         )}
@@ -128,7 +128,7 @@ function VideoViewerBody({ resource }: { resource: Resource }) {
               href={rawUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-800 dark:bg-blue-400 dark:text-slate-950 dark:hover:bg-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#111111] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#2a2725] dark:bg-[#F5EFEA] dark:text-[#111111] dark:hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5EFEA]"
             >
               <span>{t('viewer.openOnYouTube')}</span>
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -150,12 +150,12 @@ function PdfViewerBody({ resource }: { resource: Resource }) {
         <iframe
           src={embedUrl}
           title={resource.title}
-          className="h-[62vh] w-full rounded-xl border border-slate-200 bg-slate-50 sm:h-[68vh] dark:border-slate-800 dark:bg-slate-950"
+          className="h-[62vh] w-full rounded-[20px] border border-[#EAE2DC] bg-[#F5EFEA] sm:h-[68vh] dark:border-[#2E2A27] dark:bg-[#141312]"
         />
       ) : (
-        <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
+        <div className="flex items-start gap-3 rounded-[20px] border border-[#EAE2DC] bg-[#F5EFEA] p-5 text-sm text-[#111111] dark:border-[#2E2A27] dark:bg-[#262320] dark:text-[#D6CFC8]">
           <FileText
-            className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400"
+            className="mt-0.5 h-5 w-5 shrink-0 text-[#8F5512] dark:text-[#FCD34D]"
             aria-hidden="true"
           />
           <p>{t('viewer.cannotEmbedPdf')}</p>
@@ -163,7 +163,7 @@ function PdfViewerBody({ resource }: { resource: Resource }) {
       )}
 
       {resource.description && (
-        <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+        <p className="text-sm leading-relaxed text-[#57514C] dark:text-[#B5AEA8]">
           {resource.description}
         </p>
       )}
@@ -171,10 +171,10 @@ function PdfViewerBody({ resource }: { resource: Resource }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <TypeBadge type={resource.type} />
-          <Badge tone="neutral">{t(`categories.${resource.category}`)}</Badge>
+          <Badge tone="slate">{t(`categories.${resource.category}`)}</Badge>
           <Badge tone="slate">{t(`languages.${resource.language}`)}</Badge>
           {resource.source && (
-            <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
+            <span className="text-xs font-medium text-[#6C6560] dark:text-[#A8A099]">
               {resource.source}
             </span>
           )}
@@ -189,7 +189,7 @@ function PdfViewerBody({ resource }: { resource: Resource }) {
                 download
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-900 transition-colors hover:border-slate-300 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-700 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#E7DDD5] bg-[#F5EFEA] px-4 py-2 text-sm font-medium text-[#111111] transition-colors hover:bg-[#ECE3DB] dark:border-[#38332F] dark:bg-[#262320] dark:text-[#F7F4F1] dark:hover:bg-[#322E2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5EFEA]"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 <span>{t('viewer.downloadPdf')}</span>
@@ -198,7 +198,7 @@ function PdfViewerBody({ resource }: { resource: Resource }) {
                 href={rawHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-800 dark:bg-blue-400 dark:text-slate-950 dark:hover:bg-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#111111] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#2a2725] dark:bg-[#F5EFEA] dark:text-[#111111] dark:hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5EFEA]"
               >
                 <span>{t('viewer.openNewTab')}</span>
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -218,16 +218,16 @@ function LinkViewerBody({ resource }: { resource: Resource }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         <TypeBadge type={resource.type} />
-        <Badge tone="neutral">{t(`categories.${resource.category}`)}</Badge>
+        <Badge tone="slate">{t(`categories.${resource.category}`)}</Badge>
         <Badge tone="slate">{t(`languages.${resource.language}`)}</Badge>
         {resource.source && (
-          <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
+          <span className="text-xs font-medium text-[#6C6560] dark:text-[#A8A099]">
             {resource.source}
           </span>
         )}
       </div>
 
-      <p className="text-sm text-slate-600 dark:text-slate-400">
+      <p className="text-sm text-[#57514C] dark:text-[#B5AEA8]">
         {resource.description ?? t('viewer.linkReady')}
       </p>
 
@@ -238,7 +238,7 @@ function LinkViewerBody({ resource }: { resource: Resource }) {
             href={rawHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-800 dark:bg-blue-400 dark:text-slate-950 dark:hover:bg-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#111111] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#2a2725] dark:bg-[#F5EFEA] dark:text-[#111111] dark:hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5EFEA]"
           >
             <span>{t('viewer.openNewTab')}</span>
             <ExternalLink className="h-4 w-4" aria-hidden="true" />

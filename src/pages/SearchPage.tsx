@@ -29,9 +29,9 @@ function formatError(err: unknown): string {
 function SearchTips({ className = '' }: { className?: string }) {
   return (
     <div
-      className={`space-y-1.5 text-start text-xs text-slate-600 dark:text-slate-400 ${className}`.trim()}
+      className={`space-y-1.5 text-start text-xs text-[#6C6560] dark:text-[#A8A099] ${className}`.trim()}
     >
-      <p className="font-semibold text-slate-800 dark:text-slate-200">
+      <p className="font-semibold text-[#111111] dark:text-[#F7F4F1]">
         {t('searchPage.tipsHeading')}
       </p>
       <ul className="list-disc space-y-1 ps-5">
@@ -189,9 +189,9 @@ export default function SearchPage() {
   };
 
   const typeIcons: Record<ResourceType, ReactNode> = {
-    video: <PlayCircle className="h-4 w-4 text-red-600 dark:text-red-400" />,
-    pdf: <FileText className="h-4 w-4 text-amber-600 dark:text-amber-400" />,
-    link: <Link2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />,
+    video: <PlayCircle className="h-4 w-4 text-[#9F2D40] dark:text-[#FDA4AF]" />,
+    pdf: <FileText className="h-4 w-4 text-[#8F5512] dark:text-[#FCD34D]" />,
+    link: <Link2 className="h-4 w-4 text-[#145B43] dark:text-[#6EE7B7]" />,
   };
 
   const { courses, resources } = state.data;
@@ -203,10 +203,10 @@ export default function SearchPage() {
     <Layout title={pageTitle}>
       <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:py-10">
         <header className="space-y-2">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
+          <h1 className="text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl dark:text-[#F7F4F1]">
             {t('searchPage.title')}
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">{t('searchPage.subtitle')}</p>
+          <p className="text-sm text-[#6C6560] dark:text-[#A8A099]">{t('searchPage.subtitle')}</p>
         </header>
 
         {/* Search form + Filter Chips */}
@@ -245,7 +245,7 @@ export default function SearchPage() {
                 <Chip
                   key={type}
                   selected={activeType === type}
-                  icon={activeType === type ? undefined : typeIcons[type]}
+                  icon={typeIcons[type]}
                   onClick={() => setTypeFilter(activeType === type ? undefined : type)}
                 >
                   {t(`coursePage.typePlural.${type}`)}
@@ -289,7 +289,7 @@ export default function SearchPage() {
             title={t('searchPage.startTitle')}
             description={t('searchPage.startDescription')}
             action={
-              <SearchTips className="mx-auto max-w-md rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950" />
+              <SearchTips className="mx-auto max-w-md rounded-2xl border border-[#EAE2DC] bg-white p-4 dark:border-[#2E2A27] dark:bg-[#141312]" />
             }
           />
         )}
@@ -315,10 +315,10 @@ export default function SearchPage() {
           <Card className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
             <div className="flex items-start gap-3">
               <AlertCircle
-                className="mt-0.5 h-5 w-5 shrink-0 text-red-600 dark:text-red-400"
+                className="mt-0.5 h-5 w-5 shrink-0 text-[#9F2D40] dark:text-[#FDA4AF]"
                 aria-hidden="true"
               />
-              <p className="text-sm text-slate-700 dark:text-slate-300">{state.error}</p>
+              <p className="text-sm text-[#1D1B1A] dark:text-[#D6CFC8]">{state.error}</p>
             </div>
             <Button variant="secondary" size="sm" onClick={() => setAttempt((n) => n + 1)}>
               {t('common.retry')}
@@ -338,7 +338,7 @@ export default function SearchPage() {
               description={t('searchPage.emptyDescription')}
               action={
                 <div className="space-y-4">
-                  <SearchTips className="mx-auto max-w-md rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950" />
+                  <SearchTips className="mx-auto max-w-md rounded-2xl border border-[#EAE2DC] bg-white p-4 dark:border-[#2E2A27] dark:bg-[#141312]" />
                   <div className="flex flex-wrap items-center justify-center gap-2.5">
                     {hasFilters && (
                       <Button variant="secondary" onClick={clearAllFilters}>
@@ -364,7 +364,7 @@ export default function SearchPage() {
           !state.error &&
           (courses.length > 0 || resources.length > 0) && (
             <div className="space-y-8">
-              <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
+              <p className="text-sm font-medium text-[#6C6560] dark:text-[#A8A099]">
                 {t('searchPage.summary', {
                   courses: courses.length,
                   resources: resources.length,
@@ -374,10 +374,10 @@ export default function SearchPage() {
               {courses.length > 0 && (
                 <section className="space-y-3">
                   <div className="flex items-center gap-2">
-                    <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+                    <h2 className="text-lg font-semibold text-[#111111] dark:text-[#F7F4F1]">
                       {t('searchPage.coursesHeading')}
                     </h2>
-                    <Badge tone="neutral">{courses.length}</Badge>
+                    <Badge tone="slate">{courses.length}</Badge>
                   </div>
 
                   <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -391,10 +391,10 @@ export default function SearchPage() {
               {resources.length > 0 && (
                 <section className="space-y-3">
                   <div className="flex items-center gap-2">
-                    <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+                    <h2 className="text-lg font-semibold text-[#111111] dark:text-[#F7F4F1]">
                       {t('searchPage.resourcesHeading')}
                     </h2>
-                    <Badge tone="neutral">{resources.length}</Badge>
+                    <Badge tone="slate">{resources.length}</Badge>
                   </div>
 
                   <div className="grid gap-4 md:grid-cols-2">

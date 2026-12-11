@@ -24,7 +24,7 @@ export function Spinner({ size = 'md', label, className = '' }: SpinnerProps) {
       className={['inline-flex items-center justify-center', className].filter(Boolean).join(' ')}
     >
       <Loader2
-        className={`animate-spin text-blue-700 dark:text-blue-400 ${SIZE_CLASSES[size]}`}
+        className={`animate-spin text-[#111111] dark:text-[#F5EFEA] ${SIZE_CLASSES[size]}`}
         aria-hidden="true"
       />
       <span className="sr-only">{resolvedLabel}</span>

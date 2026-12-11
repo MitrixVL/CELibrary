@@ -10,26 +10,26 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
   neutral:
-    'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700',
-  blue: 'bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800',
-  teal: 'bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800',
+    'bg-white/90 text-[#111111] border-[#E7DDD5] dark:bg-[#141312]/80 dark:text-[#F7F4F1] dark:border-[#38332F]',
+  blue: 'bg-[#D4E8FF] text-[#173B66] border-[#BBD9FA] dark:bg-[#1D2B3D] dark:text-[#93C5FD] dark:border-[#314A68]',
+  teal: 'bg-[#C7F2E2] text-[#145B43] border-[#ADE6D0] dark:bg-[#1A312A] dark:text-[#6EE7B7] dark:border-[#2D5448]',
   violet:
-    'bg-violet-50 text-violet-800 border-violet-200 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-800',
+    'bg-[#DCD8FF] text-[#372A85] border-[#C9C3FA] dark:bg-[#27243B] dark:text-[#C4B5FD] dark:border-[#433E66]',
   amber:
-    'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800',
-  rose: 'bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800',
+    'bg-[#FBE0BC] text-[#7D4A11] border-[#EFCE9F] dark:bg-[#362A1D] dark:text-[#FCD34D] dark:border-[#59442D]',
+  rose: 'bg-[#F6CFD4] text-[#7E2937] border-[#EBBBC1] dark:bg-[#362126] dark:text-[#FDA4AF] dark:border-[#56343C]',
   slate:
-    'bg-slate-100 text-slate-800 border-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700',
-  red: 'bg-red-50 text-red-700 border-red-200 dark:bg-red-950/60 dark:text-red-300 dark:border-red-800',
+    'bg-[#F5EFEA] text-[#4B4540] border-[#E2D6CC] dark:bg-[#262320] dark:text-[#D6CFC8] dark:border-[#38332F]',
+  red: 'bg-[#F6CFD4] text-[#7E2937] border-[#EBBBC1] dark:bg-[#3A2228] dark:text-[#FDA4AF] dark:border-[#5D353E]',
   emerald:
-    'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
+    'bg-[#C7F2E2] text-[#145B43] border-[#ADE6D0] dark:bg-[#1B332B] dark:text-[#6EE7B7] dark:border-[#2E5749]',
 };
 
 export function Badge({ tone = 'neutral', className = '', children, ...rest }: BadgeProps) {
   return (
     <span
       className={[
-        'inline-flex items-center gap-1 rounded-lg border px-2.5 py-0.5 text-xs font-medium',
+        'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold',
         TONE_CLASSES[tone],
         className,
       ]

@@ -39,7 +39,7 @@ export function HighlightText({ text, query }: HighlightTextProps) {
         return (
           <mark
             key={idx}
-            className="rounded bg-blue-100 px-0.5 text-slate-900 dark:bg-blue-900/70 dark:text-slate-100"
+            className="rounded-md bg-[#FBE0BC] px-1 text-[#111111] dark:bg-[#59442D] dark:text-[#F7F4F1]"
           >
             {part}
           </mark>

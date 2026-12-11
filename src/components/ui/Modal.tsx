@@ -112,7 +112,7 @@ export function Modal({
       <div
         aria-hidden="true"
         onClick={onClose}
-        className="fixed inset-0 bg-slate-950/50 backdrop-blur-[1px]"
+        className="fixed inset-0 bg-[#111111]/45 backdrop-blur-[2px]"
       />
 
       <div
@@ -123,20 +123,20 @@ export function Modal({
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
         className={[
-          'relative z-10 flex h-full w-full flex-col bg-white text-slate-900',
-          'dark:bg-slate-900 dark:text-slate-100',
-          'sm:h-auto sm:max-h-[85vh] sm:rounded-xl sm:border sm:border-slate-200 dark:sm:border-slate-800',
+          'relative z-10 flex h-full w-full flex-col bg-white text-[#111111]',
+          'dark:bg-[#1E1C1A] dark:text-[#F7F4F1]',
+          'sm:h-auto sm:max-h-[85vh] sm:rounded-[28px] sm:border sm:border-[#EAE2DC] sm:shadow-[0_24px_80px_rgba(17,17,17,0.18)] dark:sm:border-[#332F2C]',
           'focus:outline-none',
           sizeClass,
         ].join(' ')}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+        <div className="flex items-start justify-between gap-4 border-b border-[#EFE8E2] px-6 py-4 dark:border-[#2E2A27]">
           <div className="min-w-0">
-            <h2 id={titleId} className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+            <h2 id={titleId} className="text-lg font-semibold text-[#111111] dark:text-[#F7F4F1]">
               {title}
             </h2>
             {description && (
-              <p id={descriptionId} className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              <p id={descriptionId} className="mt-1 text-sm text-[#6C6560] dark:text-[#A8A099]">
                 {description}
               </p>
             )}
@@ -146,16 +146,16 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label={t('modal.closeLabel')}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400 cursor-pointer"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F5EFEA] text-[#111111] hover:bg-[#ECE3DB] dark:bg-[#262320] dark:text-[#F7F4F1] dark:hover:bg-[#322E2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5EFEA] cursor-pointer"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-5 py-4">{children}</div>
+        <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
 
         {footer && (
-          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-200 px-5 py-4 dark:border-slate-800">
+          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[#EFE8E2] px-6 py-4 dark:border-[#2E2A27]">
             {footer}
           </div>
         )}

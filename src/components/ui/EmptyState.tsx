@@ -17,24 +17,24 @@ export function EmptyState({ icon, title, description, action, className = '' }:
   return (
     <div
       className={[
-        'flex flex-col items-center justify-center rounded-xl border border-slate-200 bg-white px-6 py-10 text-center',
-        'dark:border-slate-800 dark:bg-slate-900',
+        'flex flex-col items-center justify-center rounded-[24px] border border-[#EAE2DC] bg-[#F5EFEA]/70 px-6 py-10 text-center',
+        'dark:border-[#2E2A27] dark:bg-[#1E1C1A]',
         className,
       ]
         .filter(Boolean)
         .join(' ')}
     >
       <div
-        className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-800 dark:bg-slate-800 dark:text-slate-300"
+        className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#111111] shadow-[0_2px_8px_rgba(17,17,17,0.04)] dark:bg-[#262320] dark:text-[#F7F4F1]"
         aria-hidden="true"
       >
         {icon ?? <Inbox className="h-5 w-5" />}
       </div>
-      <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+      <h3 className="text-base font-semibold text-[#111111] dark:text-[#F7F4F1]">
         {resolvedTitle}
       </h3>
       {resolvedDescription && (
-        <p className="mt-1 max-w-md text-sm text-slate-600 dark:text-slate-400">
+        <p className="mt-1 max-w-md text-sm text-[#6C6560] dark:text-[#A8A099]">
           {resolvedDescription}
         </p>
       )}

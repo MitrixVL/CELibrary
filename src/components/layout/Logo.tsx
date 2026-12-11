@@ -12,17 +12,17 @@ export function Logo({ onClick, className = '' }: LogoProps) {
       to="/"
       onClick={onClick}
       className={[
-        'inline-flex min-h-11 items-center gap-2.5 rounded-lg px-1.5 py-1 text-slate-900 transition-colors',
-        'hover:text-blue-700 dark:text-slate-100 dark:hover:text-blue-400',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:ring-offset-white',
-        'dark:focus-visible:ring-blue-400 dark:focus-visible:ring-offset-slate-950',
+        'inline-flex min-h-11 items-center gap-2.5 rounded-full px-1.5 py-1 text-[#111111] transition-colors',
+        'hover:opacity-80 dark:text-[#F7F4F1]',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 focus-visible:ring-offset-white',
+        'dark:focus-visible:ring-[#F5EFEA] dark:focus-visible:ring-offset-[#141312]',
         className,
       ]
         .filter(Boolean)
         .join(' ')}
     >
       <span
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-700 text-white dark:bg-blue-400 dark:text-slate-950"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#111111] text-white dark:bg-[#F5EFEA] dark:text-[#111111]"
         aria-hidden="true"
       >
         <svg viewBox="0 0 24 24" className="h-4.5 w-4.5 fill-none stroke-current" strokeWidth="2">

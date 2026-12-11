@@ -107,11 +107,11 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
 
   const navLinkClass = (active: boolean) =>
     [
-      'flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400',
+      'flex min-h-11 items-center rounded-full px-4 py-2 text-sm font-medium transition-colors',
+      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5EFEA]',
       active
-        ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-400'
-        : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100',
+        ? 'bg-[#111111] text-white dark:bg-[#F5EFEA] dark:text-[#111111]'
+        : 'text-[#111111] hover:bg-white dark:text-[#D6CFC8] dark:hover:bg-[#262320]',
     ].join(' ');
 
   const themeOptions: { id: ThemeMode; label: string; icon: ReactNode }[] = [
@@ -125,7 +125,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
       <div
         aria-hidden="true"
         onClick={onClose}
-        className="fixed inset-0 bg-slate-950/50 backdrop-blur-[1px]"
+        className="fixed inset-0 bg-[#111111]/45 backdrop-blur-[2px]"
       />
 
       <div
@@ -134,23 +134,27 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
         aria-modal="true"
         aria-label={t('nav.mobileMenuLabel')}
         tabIndex={-1}
-        className="relative z-10 flex h-full w-80 max-w-[85vw] flex-col border-e border-slate-200 bg-white text-slate-900 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 focus:outline-none"
+        className="relative z-10 flex h-full w-80 max-w-[85vw] flex-col border-e border-[#EAE2DC] bg-[#F5EFEA] text-[#111111] dark:border-[#2E2A27] dark:bg-[#1E1C1A] dark:text-[#F7F4F1] focus:outline-none"
       >
-        <div className="flex h-16 items-center justify-between border-b border-slate-200 px-4 dark:border-slate-800">
+        <div className="flex h-16 items-center justify-between border-b border-[#EAE2DC] px-4 dark:border-[#2E2A27]">
           <Logo onClick={onClose} />
           <button
             type="button"
             onClick={onClose}
             aria-label={t('nav.closeMenu')}
-            className="flex h-11 w-11 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400 cursor-pointer"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#111111] shadow-[0_2px_8px_rgba(17,17,17,0.05)] hover:bg-[#ECE3DB] dark:bg-[#262320] dark:text-[#F7F4F1] dark:hover:bg-[#322E2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5EFEA] cursor-pointer"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-4 py-4 space-y-6">
+        <div className="flex-1 space-y-6 overflow-y-auto px-4 py-4">
           <form onSubmit={handleSearchSubmit} role="search">
-            <SearchInput value={query} onValueChange={setQuery} />
+            <SearchInput
+              value={query}
+              onValueChange={setQuery}
+              className="bg-white dark:bg-[#141312]"
+            />
           </form>
 
           <nav aria-label={t('nav.primaryLabel')} className="space-y-1">
@@ -159,7 +163,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
             </Link>
 
             <div className="pt-3 pb-1">
-              <p className="px-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <p className="px-4 text-xs font-semibold uppercase tracking-wider text-[#6C6560] dark:text-[#A8A099]">
                 {t('nav.stages')}
               </p>
             </div>
@@ -177,7 +181,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
               );
             })}
 
-            <div className="my-2 border-t border-slate-200 dark:border-slate-800" />
+            <div className="my-2 border-t border-[#EAE2DC] dark:border-[#2E2A27]" />
 
             <Link to="/general" onClick={onClose} className={navLinkClass(pathname === '/general')}>
               {t('nav.general')}
@@ -191,8 +195,8 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           </nav>
         </div>
 
-        <div className="border-t border-slate-200 p-4 space-y-2.5 dark:border-slate-800">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <div className="space-y-2.5 border-t border-[#EAE2DC] p-4 dark:border-[#2E2A27]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#6C6560] dark:text-[#A8A099]">
             {t('theme.label')}
           </p>
           <div className="flex flex-wrap gap-2">
