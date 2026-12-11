@@ -22,7 +22,7 @@ Only the two admins may have accounts.
    - `VITE_SUPABASE_ANON_KEY`: the **publishable** key (`sb_publishable_...`) or the legacy **anon** key.
      Both are safe in a browser.
 3. Never put the **secret** / **service_role** key in `.env`, the repo, the site or a chat.
-4. Send the URL and the publishable key to your partner privately so their `.env` matches.
+4. Anyone else who runs the site locally needs the same two values; send them privately.
 
 ## 4. Create the tables and security rules
 

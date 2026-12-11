@@ -1,6 +1,6 @@
 # CE Library — Project Bible
 
-The spec both AI agents read (Claude Code for Dev 2, Google Antigravity for Dev 1). Prompts name the sections they need; read only those.
+The project spec. Claude Code builds every remaining prompt (Dev 1, using Google Antigravity, built the design and the first public pages). Prompts name the sections they need; read only those.
 If you change this file, change the Bible tab in the shared doc too (and the other way round).
 
 ## 1. Vision
@@ -28,18 +28,21 @@ Free-plan limits: Supabase gives 500 MB database, 1 GB file storage, 50 MB per f
 project pauses after 7 days without traffic (D2-10 adds a keep-alive). Large books go in as a
 Google Drive link ("Anyone with the link") instead of an upload.
 
-## 3. Team and file ownership
+## 3. How the code is split
 
-| Area | Owner | Files |
-| --- | --- | --- |
-| Public website: design, pages, components, languages | Dev 1 | `src/components/` (not `admin/`), `src/pages/` (not `admin/`), `src/styles/`, `src/i18n/`, `public/`, `index.html`, Tailwind config |
-| Data, Supabase, admin page, deploy, scripts | Dev 2 | `src/lib/`, `src/pages/admin/`, `src/components/admin/`, `supabase/`, `scripts/`, `.github/`, `vercel.json`, `.env.example` |
-| Shared contract (message your partner first, small separate PR) | Both | `src/types.ts`, `src/config.ts`, `src/App.tsx`, `package.json`, `AGENTS.md`, `CLAUDE.md`, `BIBLE.md` |
+One developer builds the rest with Claude Code (from 11 December 2026). Prompt ids keep their
+`D1-xx` (public website) and `D2-xx` (data, admin, deployment) names.
+
+| Area | Files |
+| --- | --- |
+| Public website: pages, components, design, languages | `src/components/` (not `admin/`), `src/pages/` (not `admin/`), `src/styles/`, `src/i18n/`, `public/`, `index.html` |
+| Data, Supabase, admin area, deploy, scripts | `src/lib/`, `src/pages/admin/`, `src/components/admin/`, `supabase/`, `scripts/`, `.github/`, `vercel.json`, `.env.example` |
+| Shared contract | `src/types.ts`, `src/config.ts`, `src/App.tsx`, `package.json` |
 
 Rules:
 - Public UI never imports Supabase. It only calls functions from `src/lib/api.ts` and `src/lib/media.ts`.
-- Admin pages may reuse `src/components/ui/*` but never edit them.
-- One branch per prompt, named `<prompt-id>-<short-name>` (e.g. `d1-03-home`).
+- The admin area reuses `src/components/ui`; a change there must keep the public site working.
+- One branch per prompt, named `<prompt-id>-<short-name>` (e.g. `d1-08-pages`).
 - Every prompt ends with: `npm run build` passes, commit, push, pull request.
 
 ## 4. Content model (Supabase)
@@ -134,7 +137,7 @@ export interface Stats { courses: number; video: number; pdf: number; link: numb
 export interface SearchResult { courses: Course[]; resources: Resource[] }
 ```
 
-`src/lib/api.ts` (Dev 2 implements, Dev 1 only calls; returns mock data until D2-03)
+`src/lib/api.ts` (the only data access for the public pages; falls back to `src/lib/mock.ts` without Supabase keys)
 ```ts
 getCourses(stage?: Stage): Promise<Course[]>
 getCourse(slug: string): Promise<Course | null>
@@ -149,7 +152,7 @@ trackOpen(resourceId: string): Promise<void>                 // fire and forget
 ```
 Errors: functions throw `ApiError` with a `key` (an i18n key such as `errors.network`).
 
-`src/lib/media.ts` (Dev 2, pure functions, in the starter project)
+`src/lib/media.ts` (pure functions)
 ```ts
 getYouTubeId(url: string): string | null
 getYouTubeEmbedUrl(url: string): string | null   // videos and playlists, youtube-nocookie.com
@@ -163,24 +166,23 @@ names, category list, type list, course colour palette keys, `MAX_PDF_MB = 50`.
 
 ## 6. Pages and routes
 
-| Route | Page | Owner |
-| --- | --- | --- |
-| `/` | Home: search, quick links, 4 stages, Recently added, Most opened, site stats | Dev 1 |
-| `/stage/:n` | Courses of one stage, semester tabs, course cards | Dev 1 |
-| `/course/:slug` | Course header, type and category filters in the URL, resources grouped by category; `?open=<id>` opens one resource | Dev 1 |
-| `/general` | Resources not tied to a course | Dev 1 |
-| `/search?q=&type=&stage=` | Results grouped into Courses and Resources | Dev 1 |
-| `/suggest` | Form for students to suggest a resource | Dev 1 |
-| `/about` | About the library | Dev 1 |
-| `/styleguide` | Every UI component, development builds only | Dev 1 |
-| `/admin/*` | Admin area, routed to `src/pages/admin/index.tsx` | Dev 2 |
-| `*` | 404 | Dev 1 |
+| Route | Page |
+| --- | --- |
+| `/` | Home: search, quick links, 4 stages, Recently added, Most opened, site stats |
+| `/stage/:n` | Courses of one stage, semester tabs, course cards |
+| `/course/:slug` | Course header, type and category filters in the URL, resources grouped by category; `?open=<id>` opens one resource |
+| `/general` | Resources not tied to a course |
+| `/search?q=&type=&stage=` | Results grouped into Courses and Resources |
+| `/suggest` | Form for students to suggest a resource |
+| `/about` | About the library |
+| `/styleguide` | Every UI component, development builds only |
+| `/admin/*` | Admin area, routed to `src/pages/admin/index.tsx` |
+| `*` | 404 |
 
-## 7. Design (owned by Dev 1)
+## 7. Design
 
-The look of the site belongs to Dev 1: colours, fonts, layout, logo, imagery, dark mode or not,
-and the tone of the wording. Agents never invent a style on their own: they ask Dev 1, or follow
-the decisions recorded at the end of this section.
+Dev 1 designed the look (warm stone and soft pastels) and it is now settled. Follow the decisions
+below; change the look only when the user asks, and update this section when you do.
 
 Requirements that hold whatever the design:
 - Mobile first: works from 375 px wide; touch targets at least 44 px.
@@ -192,16 +194,19 @@ Requirements that hold whatever the design:
 - `course.color` holds one of the keys in `COURSE_COLORS` in `src/config.ts` (`blue`, `teal`,
   `violet`, `amber`, `rose`, `slate`; the database only accepts these). The design decides what
   each key looks like.
-- The admin area is English only and reuses Dev 1's `src/components/ui` and theme.
+- The admin area is English only and reuses `src/components/ui` and the same theme.
 
-Design decisions (Dev 1 records them here, so both agents and the admin area follow them):
-- Fonts: `Inter` for Latin text and `Noto Sans Arabic` for Kurdish/Arabic (`[dir="rtl"]` uses `--font-arabic`).
-- Accent colour: `blue-700` (hover `blue-800`, white text) in light mode; `blue-400` (hover `blue-300`, `slate-950` text) in dark mode.
-- Greys: light uses `slate-50` background, `white` surface, `slate-900`/`slate-600` text, `slate-200` 1 px borders; dark uses `slate-950` background, `slate-900` surface, `slate-100`/`slate-400` text, `slate-800` 1 px borders (no gradients, shadows only on hover).
-- Corner radius: `rounded-xl` (`0.75rem`) for cards and modals; `rounded-lg` (`0.5rem`) for buttons, inputs, badges and chips.
-- Light and dark mode: Tailwind v4 class strategy (`.dark` on `<html>`), follows system preference by default, toggleable (`light`/`dark`/`system`), saved in `localStorage` (`ce-library-theme`) with a no-flash inline script in `index.html`.
-- Resource types: `TypeBadge` pairs a Lucide icon and colour — `video` red (`red-600`/`dark:red-400`, `PlayCircle`), `pdf` amber (`amber-600`/`dark:amber-400`, `FileText`), `link` emerald (`emerald-600`/`dark:emerald-400`, `Link2`).
-- `COURSE_COLORS` keys: 4 px left border on `Card` and matching tinted `Badge` — `blue` (`blue-700`/`dark:blue-400`), `teal` (`teal-600`/`dark:teal-400`), `violet` (`violet-600`/`dark:violet-400`), `amber` (`amber-600`/`dark:amber-400`), `rose` (`rose-600`/`dark:rose-400`), `slate` (`slate-600`/`dark:slate-400`).
+Design decisions (read from `src/styles/index.css` and `src/components/ui`):
+- Fonts: `Plus Jakarta Sans` for Latin text and `Noto Sans Arabic` for Kurdish/Arabic (`[dir="rtl"]` uses `--font-arabic`).
+- Light theme: white canvas (`#FFFFFF`), stone panels (`#F5EFEA`, hover `#ECE3DB`), warm borders (`#ECE4DD`, `#E7DDD5`), ink text (`#111111`), muted text (`#6C6560`; `#57514C` on ghost buttons).
+- Dark theme: page `#141312`, surfaces `#1E1C1A`, panels `#262320`, borders `#2E2A27` / `#38332F`, text `#F7F4F1`, muted `#B5AEA8`.
+- Accent: there is no blue. Primary buttons are ink (`#111111`, hover `#2A2725`, white text); in dark mode stone (`#F5EFEA`, ink text). Secondary buttons are stone panels; ghost buttons are transparent with a stone hover. Focus rings are ink (stone in dark mode).
+- Shapes: cards `rounded-[24px]`, modals `rounded-[28px]`; buttons, badges and chips fully rounded (`rounded-full`); inputs `rounded-2xl` on a stone fill, no border until hover.
+- Pastels (`--color-pastel-*` tokens): rose `#F6CFD4`, amber `#FBE0BC`, violet `#DCD8FF`, teal `#C7F2E2`, blue `#D4E8FF`, slate `#F5EFEA`, each with a darker tint in dark mode.
+- `COURSE_COLORS` keys: `Card accent` fills the whole card with that key's pastel (border one shade darker); `Badge` uses the same tint.
+- Resource types: `TypeBadge` pairs a Lucide icon with a pastel: `video` rose (`PlayCircle`), `pdf` amber (`FileText`), `link` mint/teal (`Link2`).
+- Light and dark mode: `.dark` class on `<html>`, follows the system by default, toggle in the header, saved in `localStorage` (`ce-library-theme`), no-flash script in `index.html`.
+- Many colours are written as hex values inside the components; reuse the values above (or the `@theme` tokens) for anything new.
 
 ## 8. Admin panel
 
@@ -241,5 +246,4 @@ Design decisions (Dev 1 records them here, so both agents and the admin area fol
 
 - `npm run build` passes with no TypeScript errors.
 - Works at 375 px and 1280 px wide, in every theme the site has.
-- Only files you own were changed (or shared files your partner agreed to).
 - Committed on its own branch, pushed, pull request opened, and ticked in the shared doc.
