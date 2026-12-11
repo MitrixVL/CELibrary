@@ -1,5 +1,474 @@
-// Placeholder from D2-00. Dev 1 builds this page in D1-05.
-import PlaceholderPage from './PlaceholderPage';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
+import {
+  AlertCircle,
+  BookOpen,
+  ChevronRight,
+  FileText,
+  FilterX,
+  Link2,
+  PlayCircle,
+  Plus,
+  User,
+} from 'lucide-react';
+import { CATEGORIES, COURSE_COLORS, RESOURCE_TYPES, type CourseColor } from '../config';
+import { t } from '../i18n';
+import { ApiError, getCourse, getResources } from '../lib/api';
+import type { Category, Course, Resource, ResourceType } from '../types';
+import { Layout } from '../components/layout';
+import { ResourceCard, ResourceCardSkeleton } from '../components/resource';
+import { Badge, Button, Card, Chip, EmptyState, Skeleton } from '../components/ui';
+import NotFoundPage from './NotFoundPage';
+
+interface CourseLoadState {
+  data: Course | null;
+  loading: boolean;
+  notFound: boolean;
+  error: string | null;
+}
+
+interface ResourcesLoadState {
+  data: Resource[] | null;
+  loading: boolean;
+  error: string | null;
+}
+
+function formatError(err: unknown): string {
+  if (err instanceof ApiError) return t(err.key);
+  return t('errors.generic');
+}
+
+function resolveCourseColor(color: string): CourseColor {
+  return (COURSE_COLORS as readonly string[]).includes(color) ? (color as CourseColor) : 'blue';
+}
+
+function CourseContent({ slug }: { slug: string }) {
+  const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const [courseAttempt, setCourseAttempt] = useState(0);
+  const [resourcesAttempt, setResourcesAttempt] = useState(0);
+  const [loadedSlug, setLoadedSlug] = useState(slug);
+
+  const [courseState, setCourseState] = useState<CourseLoadState>({
+    data: null,
+    loading: true,
+    notFound: false,
+    error: null,
+  });
+  const [resourcesState, setResourcesState] = useState<ResourcesLoadState>({
+    data: null,
+    loading: true,
+    error: null,
+  });
+
+  if (loadedSlug !== slug) {
+    setLoadedSlug(slug);
+    setCourseState({ data: null, loading: true, notFound: false, error: null });
+    setResourcesState({ data: null, loading: true, error: null });
+  }
+
+  useEffect(() => {
+    let active = true;
+    getCourse(slug)
+      .then((course) => {
+        if (!active) return;
+        if (!course) {
+          setCourseState({ data: null, loading: false, notFound: true, error: null });
+        } else {
+          setCourseState({ data: course, loading: false, notFound: false, error: null });
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setCourseState({ data: null, loading: false, notFound: false, error: formatError(err) });
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [slug, courseAttempt]);
+
+  const courseId = courseState.data?.id ?? null;
+
+  useEffect(() => {
+    if (!courseId) return;
+    let active = true;
+    getResources({ courseId })
+      .then((resources) => {
+        if (active) setResourcesState({ data: resources, loading: false, error: null });
+      })
+      .catch((err) => {
+        if (active) setResourcesState({ data: null, loading: false, error: formatError(err) });
+      });
+    return () => {
+      active = false;
+    };
+  }, [courseId, resourcesAttempt]);
+
+  if (courseState.notFound) {
+    return <NotFoundPage />;
+  }
+
+  const rawType = searchParams.get('type');
+  const activeType: ResourceType | 'all' = (RESOURCE_TYPES as readonly string[]).includes(
+    rawType ?? '',
+  )
+    ? (rawType as ResourceType)
+    : 'all';
+
+  const rawCategory = searchParams.get('category');
+  const activeCategory: Category | 'all' = (CATEGORIES as readonly string[]).includes(
+    rawCategory ?? '',
+  )
+    ? (rawCategory as Category)
+    : 'all';
+
+  const setTypeFilter = (next: ResourceType | 'all') => {
+    const nextParams = new URLSearchParams(searchParams);
+    if (next === 'all') {
+      nextParams.delete('type');
+    } else {
+      nextParams.set('type', next);
+    }
+    setSearchParams(nextParams, { replace: true });
+  };
+
+  const setCategoryFilter = (next: Category | 'all') => {
+    const nextParams = new URLSearchParams(searchParams);
+    if (next === 'all') {
+      nextParams.delete('category');
+    } else {
+      nextParams.set('category', next);
+    }
+    setSearchParams(nextParams, { replace: true });
+  };
+
+  const clearFilters = () => {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete('type');
+    nextParams.delete('category');
+    setSearchParams(nextParams, { replace: true });
+  };
+
+  const retryCourse = () => {
+    setCourseState({ data: null, loading: true, notFound: false, error: null });
+    setCourseAttempt((n) => n + 1);
+  };
+
+  const retryResources = () => {
+    setResourcesState({ data: null, loading: true, error: null });
+    setResourcesAttempt((n) => n + 1);
+  };
+
+  const course = courseState.data;
+  const allResources = resourcesState.data ?? [];
+
+  const availableCategories = CATEGORIES.filter((category) =>
+    allResources.some((r) => r.category === category),
+  );
+
+  const typeCounts: Record<ResourceType, number> = {
+    video: allResources.filter((r) => r.type === 'video').length,
+    pdf: allResources.filter((r) => r.type === 'pdf').length,
+    link: allResources.filter((r) => r.type === 'link').length,
+  };
+
+  const typeIcons: Record<ResourceType, ReactNode> = {
+    video: <PlayCircle className="h-4 w-4 text-red-600 dark:text-red-400" />,
+    pdf: <FileText className="h-4 w-4 text-amber-600 dark:text-amber-400" />,
+    link: <Link2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />,
+  };
+
+  const filteredResources = allResources.filter((resource) => {
+    if (activeType !== 'all' && resource.type !== activeType) return false;
+    if (activeCategory !== 'all' && resource.category !== activeCategory) return false;
+    return true;
+  });
+
+  const groupedResources = CATEGORIES.map((category) => {
+    const items = filteredResources
+      .filter((r) => r.category === category)
+      .sort((a, b) => a.sortOrder - b.sortOrder || b.createdAt.localeCompare(a.createdAt));
+    return { category, items };
+  }).filter((group) => group.items.length > 0);
+
+  return (
+    <Layout title={course?.title}>
+      <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:py-10">
+        {courseState.loading && (
+          <div className="space-y-6">
+            <Skeleton className="h-4 w-56 rounded" />
+            <Card className="space-y-4">
+              <div className="flex gap-2">
+                <Skeleton className="h-5 w-16 rounded-lg" />
+                <Skeleton className="h-5 w-20 rounded-lg" />
+              </div>
+              <Skeleton className="h-8 w-2/3 rounded" />
+              <Skeleton variant="text" lines={2} />
+            </Card>
+            <div className="grid gap-4 md:grid-cols-2">
+              {Array.from({ length: 4 }).map((_, idx) => (
+                <ResourceCardSkeleton key={idx} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {!courseState.loading && courseState.error && (
+          <Card className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="flex items-start gap-3">
+              <AlertCircle
+                className="mt-0.5 h-5 w-5 shrink-0 text-red-600 dark:text-red-400"
+                aria-hidden="true"
+              />
+              <p className="text-sm text-slate-700 dark:text-slate-300">{courseState.error}</p>
+            </div>
+            <Button variant="secondary" size="sm" onClick={retryCourse}>
+              {t('common.retry')}
+            </Button>
+          </Card>
+        )}
+
+        {!courseState.loading && !courseState.error && course && (
+          <>
+            {/* Breadcrumb */}
+            <nav
+              aria-label={t('stage.breadcrumbLabel')}
+              className="flex flex-wrap items-center gap-1.5 text-sm text-slate-600 dark:text-slate-400"
+            >
+              <Link
+                to="/"
+                className="inline-flex min-h-11 items-center rounded px-1 font-medium transition-colors hover:text-blue-700 dark:hover:text-blue-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400"
+              >
+                {t('nav.home')}
+              </Link>
+              <ChevronRight className="h-4 w-4 text-slate-400 rtl:rotate-180" aria-hidden="true" />
+              <Link
+                to={`/stage/${course.stage}`}
+                className="inline-flex min-h-11 items-center rounded px-1 font-medium transition-colors hover:text-blue-700 dark:hover:text-blue-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400"
+              >
+                {t(`stages.${course.stage}`)}
+              </Link>
+              <ChevronRight className="h-4 w-4 text-slate-400 rtl:rotate-180" aria-hidden="true" />
+              <span aria-current="page" className="font-medium text-slate-900 dark:text-slate-100">
+                {course.title}
+              </span>
+            </nav>
+
+            {/* Course Header */}
+            {(() => {
+              const accentColor = resolveCourseColor(course.color);
+              return (
+                <Card accent={accentColor} className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge tone="neutral">{t(`stages.${course.stage}`)}</Badge>
+                    <Badge tone="neutral">{t(`semesters.${course.semester}`)}</Badge>
+                    {course.code && (
+                      <Badge tone={accentColor} className="font-mono">
+                        {course.code}
+                      </Badge>
+                    )}
+                  </div>
+
+                  <div className="space-y-2">
+                    <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
+                      {course.title}
+                    </h1>
+
+                    {course.instructor && (
+                      <p className="flex items-center gap-1.5 text-sm font-medium text-slate-700 dark:text-slate-300">
+                        <User className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
+                        <span>{course.instructor}</span>
+                      </p>
+                    )}
+
+                    {course.description && (
+                      <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                        {course.description}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-5 border-t border-slate-100 pt-3 text-sm font-medium tabular-nums text-slate-700 dark:border-slate-800/80 dark:text-slate-300">
+                    <span className="inline-flex items-center gap-1.5">
+                      <PlayCircle
+                        className="h-4 w-4 text-red-600 dark:text-red-400"
+                        aria-hidden="true"
+                      />
+                      <span>{t('course.videosCount', { count: course.counts.video })}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <FileText
+                        className="h-4 w-4 text-amber-600 dark:text-amber-400"
+                        aria-hidden="true"
+                      />
+                      <span>{t('course.pdfsCount', { count: course.counts.pdf })}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Link2
+                        className="h-4 w-4 text-emerald-600 dark:text-emerald-400"
+                        aria-hidden="true"
+                      />
+                      <span>{t('course.linksCount', { count: course.counts.link })}</span>
+                    </span>
+                  </div>
+                </Card>
+              );
+            })()}
+
+            {/* Resources Loading / Error / Filters & Groups */}
+            {resourcesState.loading && (
+              <div className="grid gap-4 md:grid-cols-2">
+                {Array.from({ length: 4 }).map((_, idx) => (
+                  <ResourceCardSkeleton key={idx} />
+                ))}
+              </div>
+            )}
+
+            {!resourcesState.loading && resourcesState.error && (
+              <Card className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+                <div className="flex items-start gap-3">
+                  <AlertCircle
+                    className="mt-0.5 h-5 w-5 shrink-0 text-red-600 dark:text-red-400"
+                    aria-hidden="true"
+                  />
+                  <p className="text-sm text-slate-700 dark:text-slate-300">
+                    {resourcesState.error}
+                  </p>
+                </div>
+                <Button variant="secondary" size="sm" onClick={retryResources}>
+                  {t('common.retry')}
+                </Button>
+              </Card>
+            )}
+
+            {!resourcesState.loading && !resourcesState.error && allResources.length === 0 && (
+              <EmptyState
+                icon={<BookOpen className="h-5 w-5" />}
+                title={t('coursePage.emptyTitle')}
+                description={t('coursePage.emptyDescription')}
+                action={
+                  <Button
+                    variant="primary"
+                    leftIcon={<Plus className="h-4 w-4" />}
+                    onClick={() => navigate('/suggest')}
+                  >
+                    {t('coursePage.emptySuggestCta')}
+                  </Button>
+                }
+              />
+            )}
+
+            {!resourcesState.loading && !resourcesState.error && allResources.length > 0 && (
+              <div className="space-y-8">
+                {/* URL-synced Filter Chips */}
+                <div className="space-y-3">
+                  <div
+                    role="group"
+                    aria-label={t('coursePage.typeFiltersLabel')}
+                    className="flex flex-wrap gap-2"
+                  >
+                    <Chip
+                      selected={activeType === 'all'}
+                      count={allResources.length}
+                      onClick={() => setTypeFilter('all')}
+                    >
+                      {t('coursePage.filterAll')}
+                    </Chip>
+                    {RESOURCE_TYPES.map((type) => (
+                      <Chip
+                        key={type}
+                        selected={activeType === type}
+                        count={typeCounts[type]}
+                        icon={activeType === type ? undefined : typeIcons[type]}
+                        onClick={() => setTypeFilter(activeType === type ? 'all' : type)}
+                      >
+                        {t(`coursePage.typePlural.${type}`)}
+                      </Chip>
+                    ))}
+                  </div>
+
+                  {availableCategories.length > 0 && (
+                    <div
+                      role="group"
+                      aria-label={t('coursePage.categoryFiltersLabel')}
+                      className="flex flex-wrap gap-2"
+                    >
+                      {availableCategories.map((category) => {
+                        const countInCategory = allResources.filter(
+                          (r) =>
+                            r.category === category &&
+                            (activeType === 'all' || r.type === activeType),
+                        ).length;
+                        const isSelected = activeCategory === category;
+
+                        return (
+                          <Chip
+                            key={category}
+                            selected={isSelected}
+                            count={countInCategory}
+                            onClick={() => setCategoryFilter(isSelected ? 'all' : category)}
+                          >
+                            {t(`coursePage.categoryPlural.${category}`)}
+                          </Chip>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+
+                {/* Grouped Resource Sections */}
+                {groupedResources.length === 0 ? (
+                  <EmptyState
+                    icon={<FilterX className="h-5 w-5" />}
+                    title={t('coursePage.filteredEmptyTitle')}
+                    description={t('coursePage.filteredEmptyDescription')}
+                    action={
+                      <Button variant="secondary" onClick={clearFilters}>
+                        {t('coursePage.clearFilters')}
+                      </Button>
+                    }
+                  />
+                ) : (
+                  <div className="space-y-8">
+                    {groupedResources.map(({ category, items }) => (
+                      <section key={category} className="space-y-3">
+                        <div className="flex items-center gap-2">
+                          <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+                            {t(`coursePage.categoryPlural.${category}`)}
+                          </h2>
+                          <Badge tone="neutral">{items.length}</Badge>
+                        </div>
+
+                        <div className="grid gap-4 md:grid-cols-2">
+                          {items.map((resource) => (
+                            <ResourceCard
+                              key={resource.id}
+                              resource={resource}
+                              showCourse={false}
+                            />
+                          ))}
+                        </div>
+                      </section>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </>
+        )}
+      </div>
+    </Layout>
+  );
+}
+
 export default function CoursePage() {
-  return <PlaceholderPage name="Course" />;
+  const { slug } = useParams<{ slug: string }>();
+
+  if (!slug) {
+    return <NotFoundPage />;
+  }
+
+  return <CourseContent slug={slug} />;
 }
