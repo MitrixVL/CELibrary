@@ -32,7 +32,8 @@ Project Settings > API Keys; never commit `.env`).
 
 ## Deploy
 
-The site is hosted on [Vercel](https://vercel.com) (free plan), connected to this GitHub repo:
+The live site is **https://ce-library.vercel.app**, hosted on [Vercel](https://vercel.com) (free
+plan, project `ce-library`) and connected to this GitHub repo:
 
 - Every push to `main` (a merged pull request) updates the live site.
 - Every pull request gets its own preview link, posted on the pull request by the Vercel bot.
