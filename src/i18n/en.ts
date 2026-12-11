@@ -177,6 +177,40 @@ export const en = {
   'notFound.browseGeneral': 'Browse General library',
 
   'placeholder.subtitle': 'This page is coming up in the next milestone.',
+
+  'languages.en': 'English',
+  'languages.ku': 'Kurdish',
+  'languages.ar': 'Arabic',
+
+  'resource.generalLibrary': 'General library',
+  'resource.sourceLabel': 'Source',
+
+  'home.pageTitle': 'Home',
+  'home.heroTitle': 'Computer Engineering Study Library',
+  'home.heroSubtitle':
+    'Free lecture videos, PDFs, past exams and lab sheets for every stage and semester.',
+  'home.quickLinksLabel': 'Quick filters',
+  'home.quick.videos': 'Videos',
+  'home.quick.pdfs': 'PDFs',
+  'home.quick.exams': 'Past exams',
+  'home.quick.labs': 'Labs',
+  'home.stagesHeading': 'Browse by stage',
+  'home.stagesSubheading': 'Choose your academic year to explore courses and materials.',
+  'home.courseCount': '{{count}} courses',
+  'home.courseCountOne': '1 course',
+  'home.resourceCount': '{{count}} resources',
+  'home.resourceCountOne': '1 resource',
+  'home.recentHeading': 'Recently added',
+  'home.recentSubheading': 'The latest study materials added to the library.',
+  'home.viewAllSearch': 'Search all',
+  'home.recentEmptyTitle': 'No resources yet',
+  'home.recentEmptyDescription':
+    'New videos, PDFs and links will appear here as soon as they are published.',
+  'home.statsHeading': 'Library overview',
+  'home.stats.courses': 'Courses',
+  'home.stats.videos': 'Videos',
+  'home.stats.pdfs': 'PDFs',
+  'home.stats.links': 'Links',
 } as const;
 
 export type TranslationKey = keyof typeof en;
