@@ -211,6 +211,19 @@ export const en = {
   'home.stats.videos': 'Videos',
   'home.stats.pdfs': 'PDFs',
   'home.stats.links': 'Links',
+
+  'stage.breadcrumbLabel': 'Breadcrumb',
+  'stage.subtitle': 'Courses and study resources for {{stage}}.',
+  'stage.tabsAriaLabel': 'Filter courses by semester',
+  'stage.tabAll': 'All',
+  'stage.emptyTitle': 'No courses in this semester yet',
+  'stage.emptyDescription':
+    'No published courses match this semester. Know a course or resource we should add?',
+  'stage.emptySuggestCta': 'Suggest a resource',
+
+  'course.videosCount': '{{count}} videos',
+  'course.pdfsCount': '{{count}} PDFs',
+  'course.linksCount': '{{count}} links',
 } as const;
 
 export type TranslationKey = keyof typeof en;
