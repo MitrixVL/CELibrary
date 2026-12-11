@@ -3,6 +3,7 @@ export { Badge, type BadgeProps, type BadgeTone } from './Badge';
 export { TypeBadge, type TypeBadgeProps } from './TypeBadge';
 export { Card, type CardPadding, type CardProps } from './Card';
 export { Input, type InputProps } from './Input';
+export { Select, Textarea, type SelectProps, type TextareaProps } from './Field';
 export { SearchInput, type SearchInputProps } from './SearchInput';
 export { Chip, type ChipProps } from './Chip';
 export { Tabs, type TabItem, type TabsProps } from './Tabs';

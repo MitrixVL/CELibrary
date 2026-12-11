@@ -1,3 +1,4 @@
+export { Breadcrumb, type BreadcrumbItem } from './Breadcrumb';
 export { Footer } from './Footer';
 export { Header } from './Header';
 export { Layout, type LayoutProps } from './Layout';

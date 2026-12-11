@@ -6,6 +6,9 @@ export const SITE_NAME = 'CE Library';
 export const UNIVERSITY = 'University of Sulaimani';
 export const DEPARTMENT = 'Computer Engineering';
 
+/** Shown on the About page. A placeholder: replace it with the library's real address. */
+export const CONTACT_EMAIL = 'celibrary@example.com';
+
 export const STAGES: { value: Stage; name: string }[] = [
   { value: 1, name: 'Stage 1' },
   { value: 2, name: 'Stage 2' },
