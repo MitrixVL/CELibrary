@@ -1,7 +1,7 @@
 import { useContext, useState } from 'react';
 import { Link } from 'react-router';
 import { BookOpen, Calendar, Check, Copy, ExternalLink } from 'lucide-react';
-import { t } from '../../i18n';
+import { formatDate, t } from '../../i18n';
 import type { Resource } from '../../types';
 import { Badge, Card, TypeBadge } from '../ui';
 import { ToastContext } from '../ui/toastContext';
@@ -19,16 +19,6 @@ export interface ResourceCardProps {
   highlightQuery?: string;
   onOpen?: (resource: Resource) => void;
   className?: string;
-}
-
-function formatDate(iso: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return '';
-  return new Intl.DateTimeFormat('en', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  }).format(date);
 }
 
 export function ResourceCard({

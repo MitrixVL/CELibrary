@@ -10,7 +10,7 @@ import {
   Link2,
   PlayCircle,
 } from 'lucide-react';
-import { DEPARTMENT, STAGES, UNIVERSITY, type CourseColor } from '../config';
+import { STAGES, type CourseColor } from '../config';
 import { t } from '../i18n';
 import { ApiError, getCourses, getRecentResources, getStats } from '../lib/api';
 import type { Course, Resource, Stats } from '../types';
@@ -197,7 +197,7 @@ export default function HomePage() {
         {/* 1. Opening Section */}
         <section className="rounded-[28px] border border-[#EAE2DC] bg-[#F5EFEA] p-6 sm:p-8 dark:border-[#2E2A27] dark:bg-[#1E1C1A]">
           <p className="inline-flex items-center gap-2 rounded-full bg-[#C7F2E2] px-3 py-1 text-xs font-semibold text-[#145B43] dark:bg-[#1A312A] dark:text-[#6EE7B7]">
-            {UNIVERSITY} · {DEPARTMENT}
+            {t('site.affiliation')}
           </p>
           <h1 className="mt-3 max-w-2xl text-3xl font-bold tracking-[-0.03em] text-[#111111] sm:text-4xl dark:text-[#F7F4F1]">
             {t('home.heroTitle')}
@@ -294,7 +294,7 @@ export default function HomePage() {
                         <h3 className="text-lg font-semibold text-[#111111] dark:text-[#F7F4F1]">
                           {t(`stages.${stage.value}`)}
                         </h3>
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/90 text-[#111111] shadow-[0_1px_4px_rgba(0,0,0,0.06)] transition-transform group-hover:translate-x-0.5 dark:bg-[#141312]/80 dark:text-[#F7F4F1]">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/90 text-[#111111] shadow-[0_1px_4px_rgba(0,0,0,0.06)] transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 dark:bg-[#141312]/80 dark:text-[#F7F4F1]">
                           <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                         </span>
                       </div>

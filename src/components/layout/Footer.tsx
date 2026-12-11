@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { DEPARTMENT, STAGES, UNIVERSITY } from '../../config';
+import { STAGES } from '../../config';
 import { t } from '../../i18n';
 import { Logo } from './Logo';
 
@@ -17,7 +17,7 @@ export function Footer() {
               {t('footer.aboutLine')}
             </p>
             <p className="text-xs font-semibold text-[#6C6560] dark:text-[#9D958E]">
-              {UNIVERSITY} · {DEPARTMENT}
+              {t('site.affiliation')}
             </p>
           </div>
 

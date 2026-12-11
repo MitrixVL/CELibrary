@@ -166,7 +166,7 @@ function CourseContent({ slug }: { slug: string }) {
                     <Badge tone="neutral">{t(`stages.${course.stage}`)}</Badge>
                     <Badge tone="neutral">{t(`semesters.${course.semester}`)}</Badge>
                     {course.code && (
-                      <Badge tone="neutral" className="font-mono">
+                      <Badge tone="neutral" className="font-mono" dir="ltr">
                         {course.code}
                       </Badge>
                     )}
@@ -174,18 +174,21 @@ function CourseContent({ slug }: { slug: string }) {
 
                   <div className="space-y-2">
                     <h1 className="text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl dark:text-[#F7F4F1]">
-                      {course.title}
+                      <bdi>{course.title}</bdi>
                     </h1>
 
                     {course.instructor && (
                       <p className="flex items-center gap-1.5 text-sm font-medium text-[#1D1B1A]/85 dark:text-[#D6CFC8]">
                         <User className="h-4 w-4 shrink-0" aria-hidden="true" />
-                        <span>{course.instructor}</span>
+                        <bdi>{course.instructor}</bdi>
                       </p>
                     )}
 
                     {course.description && (
-                      <p className="max-w-3xl text-sm leading-relaxed text-[#1D1B1A]/80 dark:text-[#C4BCB5]">
+                      <p
+                        dir="auto"
+                        className="max-w-3xl text-sm leading-relaxed text-[#1D1B1A]/80 dark:text-[#C4BCB5]"
+                      >
                         {course.description}
                       </p>
                     )}

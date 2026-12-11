@@ -6,6 +6,7 @@ import { STAGES } from '../../config';
 import { t } from '../../i18n';
 import { useTheme, type ThemeMode } from '../../styles/theme';
 import { Chip, SearchInput } from '../ui';
+import { LanguageChips } from './LanguageSwitch';
 import { Logo } from './Logo';
 
 export interface MobileMenuProps {
@@ -193,6 +194,10 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
               {t('nav.about')}
             </Link>
           </nav>
+        </div>
+
+        <div className="border-t border-[#EAE2DC] p-4 dark:border-[#2E2A27]">
+          <LanguageChips />
         </div>
 
         <div className="space-y-2.5 border-t border-[#EAE2DC] p-4 dark:border-[#2E2A27]">
