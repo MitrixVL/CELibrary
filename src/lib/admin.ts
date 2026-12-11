@@ -1,10 +1,12 @@
 // Data functions for the admin area only (signed-in admins see every row, published or not).
 // The public site uses ./api.ts instead.
 import type { CourseColor } from '../config';
-import type { ResourceType, Stage } from '../types';
+import type { Category, Resource, ResourceType, Stage } from '../types';
 import type { CourseInput } from './courseForm';
 import { ApiError } from './errors';
-import { supabase } from './supabase';
+import { RESOURCE_COLUMNS, isUuid, toLikePattern, toResource, type ResourceRow } from './mappers';
+import { parseOEmbed, type ResourceInput } from './resourceForm';
+import { PDF_BUCKET, SUPABASE_ANON_KEY, SUPABASE_URL, supabase } from './supabase';
 
 export interface AdminRecentResource {
   id: string;
@@ -187,10 +189,10 @@ function adminError(error: { message: string; code?: string }): ApiError {
 }
 
 /** Row Level Security hides rows instead of failing: nothing changed means no access (or gone). */
-function notChanged(): ApiError {
+function notChanged(what = 'course'): ApiError {
   return new ApiError(
     'errors.generic',
-    'Nothing was changed: the course is gone, or you are no longer signed in as an admin.',
+    `Nothing was changed: the ${what} is gone, or you are no longer signed in as an admin.`,
   );
 }
 
@@ -288,4 +290,196 @@ export async function deleteCourse(id: string): Promise<void> {
   const { data, error } = await client.from('courses').delete().eq('id', id).select('id');
   if (error) throw adminError(error);
   if (!data.length) throw notChanged();
+}
+
+// ---------------------------------------------------------------------------
+// Resources (D2-07)
+// ---------------------------------------------------------------------------
+
+/** A resource as the admin sees it: any resource, plus where its uploaded file lives. */
+export interface AdminResource extends Resource {
+  filePath: string | null;
+}
+
+export const RESOURCES_PAGE_SIZE = 25;
+
+export interface AdminResourceQuery {
+  q?: string;
+  /** '' = every course, 'general' = the General library, otherwise a course id. */
+  course?: string;
+  type?: ResourceType | '';
+  category?: Category | '';
+  /** '' = all, 'yes' = published only, 'no' = unpublished only. */
+  published?: '' | 'yes' | 'no';
+  /** 1-based. */
+  page?: number;
+}
+
+/** Public URL of a file in the pdfs bucket. */
+export function pdfUrl(path: string): string {
+  return db().storage.from(PDF_BUCKET).getPublicUrl(path).data.publicUrl;
+}
+
+function toAdminResource(row: ResourceRow): AdminResource {
+  return { ...toResource(row, pdfUrl), filePath: row.file_path };
+}
+
+/** One page of resources, newest first, with the total that match the filters. */
+export async function listResources(
+  query: AdminResourceQuery,
+): Promise<{ rows: AdminResource[]; total: number }> {
+  const page = Math.max(1, query.page ?? 1);
+  const from = (page - 1) * RESOURCES_PAGE_SIZE;
+  let request = db().from('resources').select(RESOURCE_COLUMNS, { count: 'exact' });
+  if (query.course === 'general') request = request.is('course_id', null);
+  else if (query.course && isUuid(query.course)) request = request.eq('course_id', query.course);
+  if (query.type) request = request.eq('type', query.type);
+  if (query.category) request = request.eq('category', query.category);
+  if (query.published) request = request.eq('is_published', query.published === 'yes');
+  const pattern = toLikePattern(query.q ?? '');
+  if (pattern)
+    request = request.or(
+      `title.ilike.${pattern},source.ilike.${pattern},description.ilike.${pattern},url.ilike.${pattern}`,
+    );
+  const { data, error, count } = await request
+    .order('created_at', { ascending: false })
+    .order('id')
+    .range(from, from + RESOURCES_PAGE_SIZE - 1);
+  if (error) throw adminError(error);
+  return { rows: (data as unknown as ResourceRow[]).map(toAdminResource), total: count ?? 0 };
+}
+
+function toResourceRow(input: ResourceInput) {
+  const orNull = (s: string) => (s.trim() ? s.trim() : null);
+  return {
+    course_id: input.courseId,
+    title: input.title.trim(),
+    url: input.filePath ? null : input.url.trim(),
+    file_path: input.filePath,
+    type: input.filePath ? 'pdf' : input.type,
+    category: input.category,
+    language: input.language,
+    tags: input.tags,
+    source: orNull(input.source),
+    description: orNull(input.description),
+    is_published: input.isPublished,
+  };
+}
+
+export async function createResource(input: ResourceInput): Promise<string> {
+  const { data, error } = await db()
+    .from('resources')
+    .insert(toResourceRow(input))
+    .select('id')
+    .single();
+  if (error) throw adminError(error);
+  return (data as { id: string }).id;
+}
+
+export async function updateResource(id: string, input: ResourceInput): Promise<void> {
+  const { data, error } = await db()
+    .from('resources')
+    .update(toResourceRow(input))
+    .eq('id', id)
+    .select('id');
+  if (error) throw adminError(error);
+  if (!data.length) throw notChanged('resource');
+}
+
+export async function setResourcePublished(id: string, isPublished: boolean): Promise<void> {
+  const { data, error } = await db()
+    .from('resources')
+    .update({ is_published: isPublished })
+    .eq('id', id)
+    .select('id');
+  if (error) throw adminError(error);
+  if (!data.length) throw notChanged('resource');
+}
+
+/** Removes uploaded files; a file that is already gone is not an error. */
+export async function removePdfs(paths: string[]): Promise<void> {
+  if (!paths.length) return;
+  const { error } = await db().storage.from(PDF_BUCKET).remove(paths);
+  if (error) throw adminError(error);
+}
+
+/**
+ * Deletes a resource, then its uploaded file. Resolves to false when the row is gone but the
+ * file could not be removed (it then only takes up space; nothing links to it).
+ */
+export async function deleteResource(resource: AdminResource): Promise<boolean> {
+  const { data, error } = await db().from('resources').delete().eq('id', resource.id).select('id');
+  if (error) throw adminError(error);
+  if (!data.length) throw notChanged('resource');
+  if (!resource.filePath) return true;
+  try {
+    await removePdfs([resource.filePath]);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export interface Upload {
+  promise: Promise<void>;
+  cancel: () => void;
+}
+
+/**
+ * Uploads a PDF to `path` in the pdfs bucket, reporting progress from 0 to 1. Uses Storage's
+ * REST endpoint directly because supabase-js has no upload progress.
+ */
+export function uploadPdf(file: File, path: string, onProgress: (share: number) => void): Upload {
+  const xhr = new XMLHttpRequest();
+  const promise = (async () => {
+    const { data } = await db().auth.getSession();
+    const token = data.session?.access_token;
+    if (!token) throw notChanged('file');
+    await new Promise<void>((resolve, reject) => {
+      xhr.open('POST', `${SUPABASE_URL}/storage/v1/object/${PDF_BUCKET}/${path}`);
+      xhr.setRequestHeader('authorization', `Bearer ${token}`);
+      xhr.setRequestHeader('apikey', SUPABASE_ANON_KEY);
+      xhr.setRequestHeader('content-type', 'application/pdf');
+      xhr.setRequestHeader('cache-control', 'max-age=3600');
+      xhr.setRequestHeader('x-upsert', 'false');
+      xhr.upload.onprogress = (e) => {
+        if (e.lengthComputable) onProgress(e.loaded / e.total);
+      };
+      xhr.onload = () => {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          onProgress(1);
+          resolve();
+          return;
+        }
+        let message = `Upload failed (${xhr.status}).`;
+        try {
+          const body = JSON.parse(xhr.responseText) as { message?: string; error?: string };
+          message = `Upload failed: ${body.message ?? body.error ?? xhr.status}.`;
+        } catch {
+          // keep the status-only message
+        }
+        reject(new ApiError('errors.generic', message));
+      };
+      xhr.onerror = () =>
+        reject(new ApiError('errors.network', 'Upload failed: could not reach the server.'));
+      xhr.onabort = () => reject(new ApiError('errors.generic', 'Upload cancelled.'));
+      xhr.send(file);
+    });
+  })();
+  return { promise, cancel: () => xhr.abort() };
+}
+
+/** Title and channel of a YouTube video or playlist, or null when YouTube does not say. */
+export async function fetchYouTubeInfo(
+  url: string,
+): Promise<{ title: string; source: string } | null> {
+  try {
+    const response = await fetch(
+      `https://www.youtube.com/oembed?url=${encodeURIComponent(url)}&format=json`,
+    );
+    if (!response.ok) return null;
+    return parseOEmbed(await response.json());
+  } catch {
+    return null;
+  }
 }

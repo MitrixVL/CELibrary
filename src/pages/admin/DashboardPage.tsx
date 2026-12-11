@@ -12,7 +12,7 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
 });
 const formatDate = (iso: string) => dateFormat.format(new Date(iso));
 
-const MUTED = 'text-slate-600 dark:text-slate-400';
+const MUTED = 'text-[#6C6560] dark:text-[#B5AEA8]';
 
 type State =
   | { status: 'loading' }
@@ -44,7 +44,7 @@ export default function DashboardPage() {
   if (state.status === 'error') {
     return (
       <div className="space-y-3" role="alert">
-        <p className="text-sm text-red-600 dark:text-red-400">
+        <p className="text-sm text-rose-700 dark:text-rose-400">
           Could not load the dashboard: {state.message}
         </p>
         <Button
@@ -78,7 +78,7 @@ export default function DashboardPage() {
           <li key={t.label}>
             <Link
               to={t.to}
-              className="block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400"
+              className="block rounded-[24px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5EFEA]"
             >
               <Card interactive padding="sm">
                 <span className="block text-2xl font-semibold tabular-nums">{t.value}</span>
@@ -94,7 +94,7 @@ export default function DashboardPage() {
           {recent.length === 0 ? (
             <p className={`text-sm ${MUTED}`}>No resources yet.</p>
           ) : (
-            <ul className="divide-y divide-slate-200 dark:divide-slate-800">
+            <ul className="divide-y divide-[#ECE4DD] dark:divide-[#2E2A27]">
               {recent.map((r) => (
                 <li key={r.id} className="flex items-start gap-3 py-2.5 text-sm">
                   <TypeBadge type={r.type} className="w-20 shrink-0 justify-center" />
@@ -115,7 +115,7 @@ export default function DashboardPage() {
           {newSuggestions.length === 0 ? (
             <p className={`text-sm ${MUTED}`}>No new suggestions.</p>
           ) : (
-            <ul className="divide-y divide-slate-200 dark:divide-slate-800">
+            <ul className="divide-y divide-[#ECE4DD] dark:divide-[#2E2A27]">
               {newSuggestions.map((s) => (
                 <li key={s.id} className="py-2.5 text-sm">
                   <span className="block truncate font-medium">{s.title}</span>

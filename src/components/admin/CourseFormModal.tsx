@@ -222,7 +222,7 @@ export default function CourseFormModal({
         {formError && (
           <p
             role="alert"
-            className="text-sm font-medium text-red-600 sm:col-span-2 dark:text-red-400"
+            className="text-sm font-medium text-rose-700 sm:col-span-2 dark:text-rose-400"
           >
             {formError}
           </p>
