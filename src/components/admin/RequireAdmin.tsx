@@ -13,7 +13,7 @@ export default function RequireAdmin({ children }: { children: ReactNode }) {
     return (
       <AdminMessage>
         <h1 className="text-lg font-semibold">Admin is not set up</h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-sm text-[#6C6560] dark:text-[#B5AEA8]">
           VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY are missing from .env.
         </p>
       </AdminMessage>
@@ -34,7 +34,7 @@ export default function RequireAdmin({ children }: { children: ReactNode }) {
     return (
       <AdminMessage>
         <h1 className="text-lg font-semibold">Not an admin</h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-sm text-[#6C6560] dark:text-[#B5AEA8]">
           {user.email} is signed in but is not in the admins list.
         </p>
         <div className="flex justify-center gap-2">
@@ -43,7 +43,7 @@ export default function RequireAdmin({ children }: { children: ReactNode }) {
           </Button>
           <Link
             to="/"
-            className="inline-flex min-h-11 items-center rounded-lg px-4 text-sm font-medium text-blue-700 hover:underline dark:text-blue-400"
+            className="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-[#111111] underline-offset-4 hover:underline dark:text-[#F7F4F1]"
           >
             Go to the site
           </Link>

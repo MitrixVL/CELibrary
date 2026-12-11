@@ -1,5 +1,5 @@
 // The frame around every admin page: a sidebar on wide screens, a menu on phones.
-// Colours, light/dark mode and components follow Dev 1's design (BIBLE.md section 7).
+// Colours, light/dark mode and components follow the site's design (BIBLE.md section 7).
 import { useState } from 'react';
 import { NavLink, Outlet } from 'react-router';
 import {
@@ -27,13 +27,13 @@ const NAV = [
 ];
 
 const FOCUS =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400';
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] dark:focus-visible:ring-[#F5EFEA]';
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
-  `flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors ${FOCUS} ${
+  `flex min-h-11 items-center gap-3 rounded-full px-4 text-sm font-medium transition-colors ${FOCUS} ${
     isActive
-      ? 'bg-blue-50 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300'
-      : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100'
+      ? 'bg-[#111111] text-white dark:bg-[#F5EFEA] dark:text-[#111111]'
+      : 'text-[#57514C] hover:bg-[#F5EFEA] hover:text-[#111111] dark:text-[#B5AEA8] dark:hover:bg-[#262320] dark:hover:text-[#F7F4F1]'
   }`;
 
 function Nav({ onNavigate }: { onNavigate?: () => void }) {
@@ -53,7 +53,7 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-const iconButton = `inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer ${FOCUS}`;
+const iconButton = `inline-flex h-11 w-11 items-center justify-center rounded-full text-[#111111] hover:bg-[#F5EFEA] dark:text-[#F7F4F1] dark:hover:bg-[#262320] cursor-pointer ${FOCUS}`;
 
 export default function AdminLayout() {
   const { user, signOut } = useAuth();
@@ -62,7 +62,7 @@ export default function AdminLayout() {
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-20 flex h-16 items-center gap-2 border-b border-slate-200 bg-white px-3 md:px-4 dark:border-slate-800 dark:bg-slate-900">
+      <header className="sticky top-0 z-20 flex h-16 items-center gap-2 border-b border-[#ECE4DD] bg-white/95 px-3 backdrop-blur md:px-4 dark:border-[#2E2A27] dark:bg-[#141312]/95">
         <button
           type="button"
           className={`${iconButton} md:hidden`}
@@ -77,10 +77,10 @@ export default function AdminLayout() {
             <Menu className="h-5 w-5" aria-hidden="true" />
           )}
         </button>
-        <span className="whitespace-nowrap font-semibold text-slate-900 dark:text-slate-100">
+        <span className="whitespace-nowrap font-semibold text-[#111111] dark:text-[#F7F4F1]">
           {SITE_NAME} admin
         </span>
-        <span className="ms-auto hidden truncate text-sm text-slate-600 sm:block dark:text-slate-400">
+        <span className="ms-auto hidden truncate text-sm text-[#6C6560] sm:block dark:text-[#B5AEA8]">
           {user?.email}
         </span>
         <button
@@ -107,9 +107,9 @@ export default function AdminLayout() {
       {menuOpen && (
         <div
           id="admin-menu"
-          className="border-b border-slate-200 bg-white p-3 md:hidden dark:border-slate-800 dark:bg-slate-900"
+          className="border-b border-[#ECE4DD] bg-white p-3 md:hidden dark:border-[#2E2A27] dark:bg-[#141312]"
         >
-          <p className="mb-2 truncate px-3 text-sm text-slate-600 sm:hidden dark:text-slate-400">
+          <p className="mb-2 truncate px-3 text-sm text-[#6C6560] sm:hidden dark:text-[#B5AEA8]">
             {user?.email}
           </p>
           <Nav onNavigate={() => setMenuOpen(false)} />
@@ -117,7 +117,7 @@ export default function AdminLayout() {
       )}
 
       <div className="mx-auto flex max-w-7xl">
-        <aside className="hidden w-56 shrink-0 border-e border-slate-200 bg-white p-3 md:block md:min-h-[calc(100vh-4rem)] dark:border-slate-800 dark:bg-slate-900">
+        <aside className="hidden w-56 shrink-0 border-e border-[#ECE4DD] bg-white p-3 md:block md:min-h-[calc(100vh-4rem)] dark:border-[#2E2A27] dark:bg-[#141312]">
           <Nav />
         </aside>
         <main className="min-w-0 flex-1 p-4 md:p-6">

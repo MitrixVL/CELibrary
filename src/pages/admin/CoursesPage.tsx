@@ -14,7 +14,7 @@ import {
 } from '../../lib/admin';
 import type { Stage } from '../../types';
 
-const MUTED = 'text-slate-600 dark:text-slate-400';
+const MUTED = 'text-[#6C6560] dark:text-[#B5AEA8]';
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
@@ -94,7 +94,7 @@ export default function CoursesPage() {
   if (loadError) {
     return (
       <div className="space-y-3" role="alert">
-        <p className="text-sm text-red-600 dark:text-red-400">
+        <p className="text-sm text-rose-700 dark:text-rose-400">
           Could not load the courses: {loadError}
         </p>
         <Button variant="secondary" onClick={load}>

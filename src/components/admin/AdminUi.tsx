@@ -1,6 +1,6 @@
-// Admin-only form pieces that Dev 1's src/components/ui does not have (select, textarea,
-// checkbox), styled exactly like Dev 1's Input (BIBLE.md section 7). Everything else in the
-// admin area uses src/components/ui directly.
+// Admin-only pieces that src/components/ui does not have (select, textarea, checkbox, course
+// picker), styled exactly like its Input (BIBLE.md section 7). Everything else in the admin area
+// uses src/components/ui directly.
 import {
   useId,
   type InputHTMLAttributes,
@@ -8,21 +8,12 @@ import {
   type SelectHTMLAttributes,
   type TextareaHTMLAttributes,
 } from 'react';
+import { SEMESTERS, STAGES } from '../../config';
+import type { AdminCourse } from '../../lib/admin';
 import { Card } from '../ui';
+import { FIELD_CLASSES, INK, MUTED, borderFor, describedBy } from './adminStyles';
 
-const FIELD_CLASSES = [
-  'w-full min-h-11 rounded-lg border bg-white px-3.5 py-2 text-sm text-slate-900 transition-colors',
-  'dark:bg-slate-900 dark:text-slate-100',
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:ring-offset-white',
-  'dark:focus-visible:ring-blue-400 dark:focus-visible:ring-offset-slate-950',
-].join(' ');
-
-const borderFor = (error?: string) =>
-  error
-    ? 'border-red-600 dark:border-red-400'
-    : 'border-slate-200 hover:border-slate-300 dark:border-slate-800 dark:hover:border-slate-700';
-
-function FieldFrame({
+export function FieldFrame({
   id,
   label,
   error,
@@ -33,16 +24,16 @@ function FieldFrame({
   id: string;
   label: string;
   error?: string;
-  hint?: string;
+  hint?: ReactNode;
   required?: boolean;
   children: ReactNode;
 }) {
   return (
     <div className="w-full space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-medium text-slate-900 dark:text-slate-100">
+      <label htmlFor={id} className={`block text-sm font-medium ${INK}`}>
         {label}
         {required && (
-          <span className="ms-1 text-red-600 dark:text-red-400" aria-hidden="true">
+          <span className="ms-1 text-rose-600 dark:text-rose-400" aria-hidden="true">
             *
           </span>
         )}
@@ -52,13 +43,13 @@ function FieldFrame({
         <p
           id={`${id}-error`}
           role="alert"
-          className="text-xs font-medium text-red-600 dark:text-red-400"
+          className="text-xs font-medium text-rose-700 dark:text-rose-400"
         >
           {error}
         </p>
       ) : (
         hint && (
-          <p id={`${id}-hint`} className="text-xs text-slate-600 dark:text-slate-400">
+          <p id={`${id}-hint`} className="text-xs text-[#6C6560] dark:text-[#A8A099]">
             {hint}
           </p>
         )
@@ -66,9 +57,6 @@ function FieldFrame({
     </div>
   );
 }
-
-const describedBy = (id: string, error?: string, hint?: string) =>
-  error ? `${id}-error` : hint ? `${id}-hint` : undefined;
 
 type SelectProps = SelectHTMLAttributes<HTMLSelectElement> & {
   label: string;
@@ -111,7 +99,7 @@ export function AdminTextarea({ label, error, hint, id, required, ...rest }: Tex
         required={required}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(areaId, error, hint)}
-        className={`${FIELD_CLASSES} ${borderFor(error)} min-h-24 placeholder:text-slate-400 dark:placeholder:text-slate-500`}
+        className={`${FIELD_CLASSES} ${borderFor(error)} min-h-24`}
         {...rest}
       />
     </FieldFrame>
@@ -132,23 +120,47 @@ export function AdminCheckbox({ label, hint, id, ...rest }: CheckboxProps) {
         id={boxId}
         type="checkbox"
         aria-describedby={hint ? `${boxId}-hint` : undefined}
-        className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded accent-blue-700 dark:accent-blue-400"
+        className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded accent-[#111111] dark:accent-[#F5EFEA]"
         {...rest}
       />
       <div>
-        <label
-          htmlFor={boxId}
-          className="cursor-pointer text-sm font-medium text-slate-900 dark:text-slate-100"
-        >
+        <label htmlFor={boxId} className={`cursor-pointer text-sm font-medium ${INK}`}>
           {label}
         </label>
         {hint && (
-          <p id={`${boxId}-hint`} className="text-xs text-slate-600 dark:text-slate-400">
+          <p id={`${boxId}-hint`} className={`text-xs ${MUTED}`}>
             {hint}
           </p>
         )}
       </div>
     </div>
+  );
+}
+
+/** <option>s for every course, grouped by stage and semester (unpublished ones marked). */
+export function CourseOptions({ courses }: { courses: AdminCourse[] }) {
+  return (
+    <>
+      {STAGES.flatMap((stage) =>
+        SEMESTERS.map((semester) => {
+          const group = courses.filter((c) => c.stage === stage.value && c.semester === semester);
+          if (!group.length) return null;
+          return (
+            <optgroup
+              key={`${stage.value}-${semester}`}
+              label={`${stage.name} · Semester ${semester}`}
+            >
+              {group.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.title}
+                  {c.isPublished ? '' : ' (unpublished)'}
+                </option>
+              ))}
+            </optgroup>
+          );
+        }),
+      )}
+    </>
   );
 }
 
@@ -164,10 +176,21 @@ export function AdminMessage({ children }: { children: ReactNode }) {
 }
 
 /** Page title with optional actions on the right. */
-export function AdminPageHeader({ title, actions }: { title: string; actions?: ReactNode }) {
+export function AdminPageHeader({
+  title,
+  description,
+  actions,
+}: {
+  title: string;
+  description?: ReactNode;
+  actions?: ReactNode;
+}) {
   return (
     <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-      <h1 className="text-xl font-semibold text-slate-900 dark:text-slate-100">{title}</h1>
+      <div>
+        <h1 className={`text-xl font-semibold ${INK}`}>{title}</h1>
+        {description && <p className={`mt-1 text-sm ${MUTED}`}>{description}</p>}
+      </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </div>
   );

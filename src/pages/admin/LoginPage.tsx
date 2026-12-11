@@ -31,7 +31,7 @@ export default function LoginPage() {
     <AdminMessage>
       <h1 className="text-lg font-semibold">{SITE_NAME} admin</h1>
       {!configured ? (
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-sm text-[#6C6560] dark:text-[#B5AEA8]">
           VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY are missing from .env.
         </p>
       ) : (
@@ -55,7 +55,7 @@ export default function LoginPage() {
             onChange={(e) => setPassword(e.target.value)}
           />
           {error && (
-            <p role="alert" className="text-sm font-medium text-red-600 dark:text-red-400">
+            <p role="alert" className="text-sm font-medium text-rose-700 dark:text-rose-400">
               {error}
             </p>
           )}
