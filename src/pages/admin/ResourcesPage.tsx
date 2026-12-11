@@ -1,11 +1,20 @@
 // /admin/resources: every resource, searchable and filtered, 25 per page. Add, edit, preview,
 // publish and delete. Filters live in the URL so a filtered list survives a reload.
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router';
-import { ChevronLeft, ChevronRight, Eye, FileText, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+  FileText,
+  Pencil,
+  Plus,
+  Trash2,
+  Upload,
+} from 'lucide-react';
 import { CATEGORIES, RESOURCE_TYPES } from '../../config';
 import { AdminPageHeader, AdminSelect, CourseOptions } from '../../components/admin/AdminUi';
-import { INK, MUTED } from '../../components/admin/adminStyles';
+import { FOCUS_RING, INK, MUTED } from '../../components/admin/adminStyles';
 import ResourceFormModal from '../../components/admin/ResourceFormModal';
 import { ResourceViewerModal } from '../../components/resource';
 import {
@@ -221,12 +230,21 @@ export default function ResourcesPage() {
             : `${total} ${total === 1 ? 'resource' : 'resources'}${hasFilters ? ' match the filters' : ''}.`
         }
         actions={
-          <Button
-            leftIcon={<Plus className="h-4 w-4" />}
-            onClick={() => setEditing({ resource: null })}
-          >
-            Add resource
-          </Button>
+          <>
+            <Link
+              to="/admin/resources/bulk"
+              className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-[#E7DDD5] bg-[#F5EFEA] px-4 text-sm font-medium transition-colors hover:bg-[#ECE3DB] dark:border-[#38332F] dark:bg-[#262320] dark:hover:bg-[#322E2A] ${INK} ${FOCUS_RING}`}
+            >
+              <Upload className="h-4 w-4" aria-hidden="true" />
+              Bulk import
+            </Link>
+            <Button
+              leftIcon={<Plus className="h-4 w-4" />}
+              onClick={() => setEditing({ resource: null })}
+            >
+              Add resource
+            </Button>
+          </>
         }
       />
 
