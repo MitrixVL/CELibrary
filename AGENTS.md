@@ -23,6 +23,8 @@ whether it is for Dev 1 or Dev 2 (prompt ids `D1-xx` and `D2-xx`).
   their partner first.
 - The public UI never imports Supabase. It only calls `src/lib/api.ts` and `src/lib/media.ts`.
 - Admin pages may reuse `src/components/ui/*` but never edit them.
+- The visual design belongs to Dev 1 (BIBLE.md section 7). Never invent colours, fonts or
+  layout style: ask Dev 1, or follow the decisions recorded in section 7.
 - Every `/admin/*` route lives in `src/pages/admin/index.tsx`, never in `App.tsx`.
 - No numbers or labels hard-coded where `src/config.ts` already has them.
 - Read only the `BIBLE.md` sections a prompt names.

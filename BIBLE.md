@@ -57,7 +57,7 @@ Stages are fixed (1 to 4) and live in `src/config.ts`, not in a table.
 | semester | int | 1 or 2 |
 | description | text | default `''` |
 | instructor | text null | |
-| color | text | a key from the palette in §7 |
+| color | text | a key from `COURSE_COLORS` in `src/config.ts` |
 | sort_order | int | default 0 |
 | is_published | bool | default true |
 | created_at, updated_at | timestamptz | |
@@ -165,7 +165,7 @@ names, category list, type list, course colour palette keys, `MAX_PDF_MB = 50`.
 
 | Route | Page | Owner |
 | --- | --- | --- |
-| `/` | Home: hero with search, quick chips, 4 stage cards, Recently added, Most opened, stats strip | Dev 1 |
+| `/` | Home: search, quick links, 4 stages, Recently added, Most opened, site stats | Dev 1 |
 | `/stage/:n` | Courses of one stage, semester tabs, course cards | Dev 1 |
 | `/course/:slug` | Course header, type and category filters in the URL, resources grouped by category; `?open=<id>` opens one resource | Dev 1 |
 | `/general` | Resources not tied to a course | Dev 1 |
@@ -176,21 +176,26 @@ names, category list, type list, course colour palette keys, `MAX_PDF_MB = 50`.
 | `/admin/*` | Admin area, routed to `src/pages/admin/index.tsx` | Dev 2 |
 | `*` | 404 | Dev 1 |
 
-## 7. Design system
+## 7. Design (owned by Dev 1)
 
-- Feel: clean and calm, like a good documentation site. Lots of white space, one accent colour,
-  no stock photos, no gradients, shadows only on hover.
-- Colours: accent deep blue (Tailwind `blue-700`, hover `blue-800`); background white and
-  `slate-50`; text `slate-900` and `slate-600`; borders `slate-200`. Dark mode: `slate-950`
-  background, `slate-900` cards, `slate-800` borders, accent `blue-400`.
-- Type colours, used on icons and badges only: video `red-600`, pdf `amber-600`, link `emerald-600`.
-- Course palette keys (for `course.color`): `blue`, `teal`, `violet`, `amber`, `rose`, `slate`.
-- Fonts: Inter for English; Noto Sans Arabic for Kurdish and Arabic text.
-- Shape: cards `rounded-xl`, buttons and inputs `rounded-lg`, 1 px borders.
-- Layout: content max width `max-w-6xl`, 16 px side padding on phones, mobile first, touch targets 44 px.
-- Languages: English first; Kurdish Sorani (`ckb`, right to left) added in D1-09. All UI text
-  goes through `t('key')` from `src/i18n` from the start. The admin area is English only.
-- Accessibility: visible focus rings, labels on every input, alt text, AA contrast in both themes.
+The look of the site belongs to Dev 1: colours, fonts, layout, logo, imagery, dark mode or not,
+and the tone of the wording. Agents never invent a style on their own: they ask Dev 1, or follow
+the decisions recorded at the end of this section.
+
+Requirements that hold whatever the design:
+- Mobile first: works from 375 px wide; touch targets at least 44 px.
+- Accessible: visible focus, labels on every input, alt text, AA colour contrast.
+- Kurdish-ready: all UI text goes through `t('key')` from `src/i18n`; layouts work right to left
+  (Kurdish Sorani, `ckb`, arrives in D1-09); the fonts cover Arabic script.
+- Video, PDF and link resources are easy to tell apart at a glance.
+- Fast on a phone with mobile data: no heavy images or large font files.
+- `course.color` holds one of the keys in `COURSE_COLORS` in `src/config.ts` (`blue`, `teal`,
+  `violet`, `amber`, `rose`, `slate`; the database only accepts these). The design decides what
+  each key looks like.
+- The admin area is English only and reuses Dev 1's `src/components/ui` and theme.
+
+Design decisions (Dev 1 records them here, so both agents and the admin area follow them):
+- Not decided yet.
 
 ## 8. Admin panel
 
@@ -229,6 +234,6 @@ names, category list, type list, course colour palette keys, `MAX_PDF_MB = 50`.
 ## 11. Definition of done (every prompt)
 
 - `npm run build` passes with no TypeScript errors.
-- Works at 375 px and 1280 px wide, in light and dark mode.
+- Works at 375 px and 1280 px wide, in every theme the site has.
 - Only files you own were changed (or shared files your partner agreed to).
 - Committed on its own branch, pushed, pull request opened, and ticked in the shared doc.
