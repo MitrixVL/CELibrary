@@ -32,8 +32,9 @@ Project Settings > API Keys; never commit `.env`).
 
 ## Deploy
 
-The live site is **https://ce-library.vercel.app**, hosted on [Vercel](https://vercel.com) (free
-plan, project `ce-library`) and connected to this GitHub repo:
+The live site is **https://uosce.vercel.app**, hosted on [Vercel](https://vercel.com) (free plan,
+project `ce-library`, which also answers at `ce-library.vercel.app`) and connected to this GitHub
+repo:
 
 - Every push to `main` (a merged pull request) updates the live site.
 - Every pull request gets its own preview link, posted on the pull request by the Vercel bot.
@@ -47,8 +48,9 @@ for **Production** and **Preview** (the same values as `.env`). These two are sa
 the Supabase `service_role` key never goes in Vercel, the repo or the site. After changing a
 variable, redeploy (Deployments > the latest > Redeploy) so the build picks it up.
 
-In Supabase > Authentication > URL Configuration, **Site URL** is the Vercel address, so admin
-sign-in works on the live site.
+In Supabase > Authentication > URL Configuration, **Site URL** is `https://uosce.vercel.app`. To
+change the address, add the new one under Vercel > Project > Settings > Domains and update the
+Site URL to match.
 
 Adding courses and resources happens in `/admin` and never needs a redeploy.
 
