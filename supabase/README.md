@@ -64,5 +64,7 @@ content or read suggestions and admins.
 ## Free plan notes
 
 - 500 MB database, 1 GB file storage, 50 MB per file.
-- A free project pauses after 7 days without visitors. Open the dashboard and click **Restore**;
-  D2-10 adds an automatic keep-alive.
+- A free project pauses after 7 days without visitors. The keep-alive workflow prevents that (see
+  the main README); if it ever pauses anyway, open the dashboard and click **Restore**.
+- `003_stats.sql` adds `track_open`, which counts how often each resource is opened (for
+  "popular"), and keeps `updated_at` unchanged when only that count changes.

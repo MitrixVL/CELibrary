@@ -96,5 +96,6 @@ export async function submitSuggestion(s: NewSuggestion): Promise<void> {
 }
 
 export async function trackOpen(resourceId: string): Promise<void> {
-  void resourceId; // real counter arrives in D2-10
+  const resource = mockResources.find((r) => r.id === resourceId);
+  if (resource) resource.openCount += 1; // sample data only; resets on reload
 }

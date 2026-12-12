@@ -25,8 +25,8 @@ Goal: a student finds the material for any course in 3 clicks or one search, on 
 | Code | One GitHub repo, one branch per prompt, pull requests into `main` |
 
 Free-plan limits: Supabase gives 500 MB database, 1 GB file storage, 50 MB per file. A free
-project pauses after 7 days without traffic (D2-10 adds a keep-alive). Large books go in as a
-Google Drive link ("Anyone with the link") instead of an upload.
+project pauses after 7 days without traffic; a GitHub Actions keep-alive reads it every 3 days.
+Large books go in as a Google Drive link ("Anyone with the link") instead of an upload.
 
 ## 3. How the code is split
 

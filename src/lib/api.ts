@@ -12,6 +12,7 @@ import type {
   Stats,
 } from '../types';
 import { ApiError } from './errors';
+import { shouldCountOpen } from './openTracker';
 import { canSendSuggestion, recordSuggestion } from './suggestionLimit';
 import {
   COURSE_COLUMNS,
@@ -301,6 +302,13 @@ export async function submitSuggestion(s: NewSuggestion): Promise<void> {
   recordSuggestion();
 }
 
+/**
+ * Adds 1 to a resource's open count (feeds getPopularResources), once per resource per visit.
+ * Uses the track_open function from supabase/migrations/003_stats.sql.
+ */
 export async function trackOpen(resourceId: string): Promise<void> {
-  void resourceId; // the real counter arrives in D2-10
+  if (!supabase) return mock.trackOpen(resourceId);
+  if (!isUuid(resourceId) || !shouldCountOpen(resourceId)) return;
+  const { error } = await supabase.rpc('track_open', { resource_id: resourceId });
+  if (error) fail(error);
 }
