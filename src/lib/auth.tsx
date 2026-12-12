@@ -1,7 +1,8 @@
-// Admin sign-in with Supabase email and password. Wraps the admin routes only, so the public
+// Admin sign-in with a username (or email) and password through Supabase Auth. Wraps the admin routes only, so the public
 // site never loads it. Read the state with useAuth() from ./authContext.
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { User } from '@supabase/supabase-js';
+import { toLoginEmail } from './adminLogin';
 import { AuthContext, type AuthState } from './authContext';
 import { supabase } from './supabase';
 
@@ -49,11 +50,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, [userId]);
 
-  const signIn = useCallback(async (email: string, password: string) => {
+  const signIn = useCallback(async (username: string, password: string) => {
     if (!supabase) return 'Supabase is not configured: add the keys to .env.';
-    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    const { error } = await supabase.auth.signInWithPassword({
+      email: toLoginEmail(username),
+      password,
+    });
     if (!error) return null;
-    if (/invalid login credentials/i.test(error.message)) return 'Wrong email or password.';
+    if (/invalid login credentials/i.test(error.message)) return 'Wrong username or password.';
     if (/fetch|network/i.test(error.message))
       return 'Could not reach the server. Check your connection.';
     return error.message;

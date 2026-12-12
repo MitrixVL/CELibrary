@@ -4,6 +4,7 @@ import { Link, Navigate, useLocation } from 'react-router';
 import { useAuth } from '../../lib/authContext';
 import { Button, Spinner } from '../ui';
 import { AdminMessage } from './AdminUi';
+import { toAdminName } from '../../lib/adminLogin';
 
 export default function RequireAdmin({ children }: { children: ReactNode }) {
   const { configured, loading, user, isAdmin, signOut } = useAuth();
@@ -35,7 +36,7 @@ export default function RequireAdmin({ children }: { children: ReactNode }) {
       <AdminMessage>
         <h1 className="text-lg font-semibold">Not an admin</h1>
         <p className="text-sm text-[#6C6560] dark:text-[#B5AEA8]">
-          {user.email} is signed in but is not in the admins list.
+          {toAdminName(user.email)} is signed in but is not in the admins list.
         </p>
         <div className="flex justify-center gap-2">
           <Button variant="secondary" onClick={() => void signOut()}>

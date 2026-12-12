@@ -11,7 +11,7 @@ export interface AuthState {
   /** The signed-in user is in the admins table. */
   isAdmin: boolean;
   /** Resolves with an error message for the form, or null when signed in. */
-  signIn: (email: string, password: string) => Promise<string | null>;
+  signIn: (username: string, password: string) => Promise<string | null>;
   signOut: () => Promise<void>;
 }
 
