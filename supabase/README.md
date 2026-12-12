@@ -36,19 +36,57 @@ Run each migration file only once. Later files (`002_...`, `003_...`) are run th
 
 ## 5. Make the two admins
 
-1. **Authentication → Users → Add user → Create new user.** Enter the email and a strong password
-   and tick **Auto Confirm User**. Do this for both of you.
-2. In the **SQL Editor**, run (with your two real emails):
+Admins sign in at `/admin/login` with a **username**. Supabase only signs in by email, so the
+site sends the username as `<username>@uosce.admin` (lower case). That address never gets mail, so
+a forgotten password is reset here in the dashboard, not by email.
+
+1. **Authentication → Users → Add user → Create new user.** Enter `<username>@uosce.admin` (for
+   example `hkmssh@uosce.admin`) and a strong password, and tick **Auto Confirm User**. Do this for
+   both of you.
+2. In the **SQL Editor**, run (with your two usernames):
 
    ```sql
    insert into public.admins (user_id, email)
    select id, email from auth.users
-   where email in ('first-admin@example.com', 'second-admin@example.com');
+   where email in ('first@uosce.admin', 'second@uosce.admin');
 
    select * from public.admins;  -- should list both
    ```
 
 To remove an admin later: `delete from public.admins where email = '...';`
+
+### Give an existing admin a username and a new random password
+
+Replace both `new@uosce.admin` and `old@example.com`, then run this in the **SQL Editor**. The
+result shows the new password once: save it in a password manager.
+
+```sql
+with pw as (
+  select translate(encode(extensions.gen_random_bytes(24), 'base64'), '+/', '-_') as p
+),
+u as (
+  update auth.users
+  set email = 'new@uosce.admin',
+      encrypted_password = extensions.crypt((select p from pw), extensions.gen_salt('bf')),
+      email_confirmed_at = coalesce(email_confirmed_at, now()),
+      updated_at = now()
+  where email = 'old@example.com'
+  returning id
+),
+i as (
+  update auth.identities
+  set identity_data = identity_data || jsonb_build_object('email', 'new@uosce.admin'),
+      updated_at = now()
+  where user_id in (select id from u) and provider = 'email'
+  returning user_id
+),
+a as (
+  update public.admins set email = 'new@uosce.admin'
+  where user_id in (select id from u)
+  returning user_id
+)
+select (select count(*) from u) as accounts_changed, (select p from pw) as new_password;
+```
 
 ## 6. Check it
 

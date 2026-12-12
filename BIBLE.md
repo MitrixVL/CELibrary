@@ -219,8 +219,10 @@ Design decisions (read from `src/styles/index.css` and `src/components/ui`):
 
 ## 8. Admin panel
 
-- `/admin/login`: email and password (Supabase Auth). Public sign-up is turned off; the two
-  admins are created in the Supabase dashboard and added to the `admins` table.
+- `/admin/login`: username and password (Supabase Auth). Supabase signs in by email, so a
+  username is sent as `<username>@uosce.admin` (`ADMIN_LOGIN_DOMAIN` in `src/config.ts`, an address
+  that never gets mail); a full email still works. Public sign-up is turned off; the two admins
+  are created in the Supabase dashboard and added to the `admins` table.
 - `/admin`: counts and the last 10 resources added, new suggestions.
 - `/admin/courses`: list by stage and semester, add, edit, reorder, publish/unpublish, delete
   (refused while a course still has resources).

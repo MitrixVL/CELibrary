@@ -1,4 +1,5 @@
-// /admin/login: email and password. Accounts are created in the Supabase dashboard only.
+// /admin/login: username and password. Accounts are created in the Supabase dashboard only
+// (see supabase/README.md); a full email also works.
 import { useState, type FormEvent } from 'react';
 import { Navigate, useLocation } from 'react-router';
 import { SITE_NAME } from '../../config';
@@ -9,7 +10,7 @@ import { useAuth } from '../../lib/authContext';
 export default function LoginPage() {
   const { configured, loading, user, signIn } = useAuth();
   const location = useLocation();
-  const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -23,7 +24,7 @@ export default function LoginPage() {
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setBusy(true);
-    setError(await signIn(email, password));
+    setError(await signIn(username, password));
     setBusy(false);
   }
 
@@ -37,13 +38,16 @@ export default function LoginPage() {
       ) : (
         <form onSubmit={onSubmit} className="space-y-4 text-start">
           <Input
-            id="admin-email"
-            label="Email"
-            type="email"
+            id="admin-username"
+            label="Username"
+            type="text"
             autoComplete="username"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
             required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
           />
           <Input
             id="admin-password"

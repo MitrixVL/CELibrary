@@ -6,6 +6,10 @@ export const SITE_NAME = 'CE Library';
 export const UNIVERSITY = 'University of Sulaimani';
 export const DEPARTMENT = 'Computer Engineering';
 
+// Admins sign in with a username. Supabase needs an email, so the username becomes
+// <username>@ADMIN_LOGIN_DOMAIN behind the scenes; that address never receives mail.
+export const ADMIN_LOGIN_DOMAIN = 'uosce.admin';
+
 /** Shown on the About page. A placeholder: replace it with the library's real address. */
 export const CONTACT_EMAIL = 'celibrary@example.com';
 

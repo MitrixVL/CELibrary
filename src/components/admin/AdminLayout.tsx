@@ -18,6 +18,7 @@ import { SITE_NAME } from '../../config';
 import { useAuth } from '../../lib/authContext';
 import { useTheme } from '../../styles/theme';
 import { Button } from '../ui';
+import { toAdminName } from '../../lib/adminLogin';
 
 const NAV = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -81,7 +82,7 @@ export default function AdminLayout() {
           {SITE_NAME} admin
         </span>
         <span className="ms-auto hidden truncate text-sm text-[#6C6560] sm:block dark:text-[#B5AEA8]">
-          {user?.email}
+          {toAdminName(user?.email)}
         </span>
         <button
           type="button"
@@ -110,7 +111,7 @@ export default function AdminLayout() {
           className="border-b border-[#ECE4DD] bg-white p-3 md:hidden dark:border-[#2E2A27] dark:bg-[#141312]"
         >
           <p className="mb-2 truncate px-3 text-sm text-[#6C6560] sm:hidden dark:text-[#B5AEA8]">
-            {user?.email}
+            {toAdminName(user?.email)}
           </p>
           <Nav onNavigate={() => setMenuOpen(false)} />
         </div>
