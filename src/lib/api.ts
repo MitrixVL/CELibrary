@@ -87,13 +87,14 @@ export async function getCourse(slug: string): Promise<Course | null> {
 function resourceQuery(db: NonNullable<typeof supabase>, filter: ResourceFilter) {
   let query = db
     .from('resources')
-    .select(filter.stage ? RESOURCE_COLUMNS_WITH_COURSE : RESOURCE_COLUMNS)
+    .select(filter.stage || filter.courseSlug ? RESOURCE_COLUMNS_WITH_COURSE : RESOURCE_COLUMNS)
     .eq('is_published', true);
   if (filter.courseId === null) query = query.is('course_id', null);
   else if (filter.courseId !== undefined) query = query.eq('course_id', filter.courseId);
   if (filter.type) query = query.eq('type', filter.type);
   if (filter.category) query = query.eq('category', filter.category);
   if (filter.stage) query = query.eq('course.stage', filter.stage);
+  if (filter.courseSlug) query = query.eq('course.slug', filter.courseSlug);
   return query;
 }
 

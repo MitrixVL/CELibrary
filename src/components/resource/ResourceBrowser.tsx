@@ -193,7 +193,7 @@ export function ResourceBrowser({
                 </h2>
                 <Badge tone="slate">{items.length}</Badge>
               </div>
-              <div className="grid gap-4 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 {items.map((resource) => (
                   <ResourceCard
                     key={resource.id}

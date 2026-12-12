@@ -41,7 +41,7 @@ export default function AboutPage() {
   const steps = [t('about.suggestStep1'), t('about.suggestStep2'), t('about.suggestStep3')];
 
   return (
-    <Layout title={t('about.pageTitle')}>
+    <Layout title={t('about.pageTitle')} description={t('about.intro')}>
       <div className="mx-auto max-w-3xl space-y-6 px-4 py-8 sm:py-10">
         <Breadcrumb items={[{ label: t('nav.home'), to: '/' }, { label: t('about.pageTitle') }]} />
 
@@ -90,7 +90,7 @@ export default function AboutPage() {
             <a
               href={`mailto:${CONTACT_EMAIL}`}
               dir="ltr"
-              className="font-semibold text-[#111111] underline underline-offset-4 hover:no-underline dark:text-[#F7F4F1]"
+              className="rounded-sm font-semibold text-[#111111] underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 dark:text-[#F7F4F1] dark:focus-visible:ring-[#F5EFEA] dark:focus-visible:ring-offset-[#141312]"
             >
               {CONTACT_EMAIL}
             </a>

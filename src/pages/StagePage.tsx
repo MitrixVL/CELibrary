@@ -94,7 +94,7 @@ function StageContent({ stage }: { stage: Stage }) {
   const stageLabel = t(`stages.${stage}`);
 
   return (
-    <Layout title={stageLabel}>
+    <Layout title={stageLabel} description={t('stage.subtitle', { stage: stageLabel })}>
       <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:py-10">
         {/* Breadcrumb */}
         <nav

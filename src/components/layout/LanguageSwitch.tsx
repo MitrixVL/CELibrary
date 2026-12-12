@@ -14,9 +14,11 @@ export function LanguageButton({ className = '' }: { className?: string }) {
       aria-label={t('language.change', { name: other.name })}
       lang={other.htmlLang}
       dir={other.dir}
-      className={`inline-flex h-11 items-center gap-2 rounded-full bg-[#F5EFEA] px-4 text-sm font-semibold text-[#111111] transition-colors hover:bg-[#ECE3DB] dark:bg-[#262320] dark:text-[#F7F4F1] dark:hover:bg-[#322E2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-[#F5EFEA] dark:focus-visible:ring-offset-[#141312] cursor-pointer ${className}`}
+      // font-sans: on English pages "کوردی" uses the device's own Arabic-script font, so English
+      // visitors never download Noto Sans Arabic (166 KB) for one word.
+      className={`inline-flex h-11 items-center gap-2 rounded-full bg-[#F5EFEA] px-3.5 font-sans text-sm sm:px-4 font-semibold text-[#111111] transition-colors hover:bg-[#ECE3DB] dark:bg-[#262320] dark:text-[#F7F4F1] dark:hover:bg-[#322E2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-[#F5EFEA] dark:focus-visible:ring-offset-[#141312] cursor-pointer ${className}`}
     >
-      <Languages className="h-4 w-4" aria-hidden="true" />
+      <Languages className="hidden h-4 w-4 sm:block" aria-hidden="true" />
       {other.name}
     </button>
   );

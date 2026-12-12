@@ -225,6 +225,8 @@ export const en = {
   'home.recentEmptyTitle': 'No resources yet',
   'home.recentEmptyDescription':
     'New videos, PDFs and links will appear here as soon as they are published.',
+  'home.popularHeading': 'Most opened',
+  'home.popularSubheading': 'What other students open the most.',
   'home.statsHeading': 'Library overview',
   'home.stats.courses': 'Courses',
   'home.stats.videos': 'Videos',

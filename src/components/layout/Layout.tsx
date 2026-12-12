@@ -8,12 +8,14 @@ import { usePageTitle } from './usePageTitle';
 
 export interface LayoutProps {
   title?: string;
+  /** The page's description meta tag; defaults to the home page subtitle. */
+  description?: string;
   children: ReactNode;
 }
 
-export function Layout({ title, children }: LayoutProps) {
+export function Layout({ title, description, children }: LayoutProps) {
   const { pathname } = useLocation();
-  usePageTitle(title);
+  usePageTitle(title, description);
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });

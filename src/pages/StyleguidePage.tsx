@@ -155,7 +155,7 @@ function StyleguideContent() {
 
       {/* 1. Theme, Typography & Colours */}
       <Section title={t('styleguide.sections.tokens')}>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <Card className="space-y-4">
             <h3 className="text-sm font-semibold text-[#111111] dark:text-[#F7F4F1]">
               {t('styleguide.tokens.fonts')}
@@ -200,7 +200,7 @@ function StyleguideContent() {
 
       {/* 2. Side-by-Side Light & Dark Comparison */}
       <Section title={t('styleguide.sections.comparison')}>
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <ComparisonSample title={t('styleguide.comparison.lightTitle')} />
           <ComparisonSample title={t('styleguide.comparison.darkTitle')} dark />
         </div>
@@ -263,7 +263,7 @@ function StyleguideContent() {
 
       {/* 5. Cards */}
       <Section title={t('styleguide.sections.cards')}>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <Card>
             <h3 className="text-base font-semibold text-[#111111] dark:text-[#F7F4F1]">
               {t('styleguide.cards.defaultTitle')}
@@ -305,7 +305,7 @@ function StyleguideContent() {
             )}
           </div>
 
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <Input
               label={t('styleguide.inputs.emailLabel')}
               placeholder={t('styleguide.inputs.emailPlaceholder')}
@@ -370,7 +370,7 @@ function StyleguideContent() {
 
       {/* 8. Loading & Empty States */}
       <Section title={t('styleguide.sections.states')}>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <Card className="space-y-5">
             <div className="space-y-2">
               <h3 className="text-sm font-semibold text-[#111111] dark:text-[#F7F4F1]">
@@ -435,7 +435,7 @@ function StyleguideContent() {
             </Button>
           </div>
 
-          <div className="grid gap-3 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
             <Toast message={t('styleguide.overlays.infoMessage')} variant="info" />
             <Toast message={t('styleguide.overlays.successMessage')} variant="success" />
             <Toast message={t('styleguide.overlays.errorMessage')} variant="error" />
