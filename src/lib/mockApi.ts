@@ -26,6 +26,7 @@ function filterResources(filter: ResourceFilter): Resource[] {
   const stageOf = new Map(mockCourses.map((c) => [c.id, c.stage]));
   let list = mockResources.filter((r) => r.isPublished);
   if (filter.courseId !== undefined) list = list.filter((r) => r.courseId === filter.courseId);
+  if (filter.courseSlug) list = list.filter((r) => r.courseSlug === filter.courseSlug);
   if (filter.type) list = list.filter((r) => r.type === filter.type);
   if (filter.category) list = list.filter((r) => r.category === filter.category);
   if (filter.stage)

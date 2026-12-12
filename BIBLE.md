@@ -124,6 +124,7 @@ export interface Resource {
 
 export interface ResourceFilter {
   courseId?: string | null; // null = General library
+  courseSlug?: string; // the course page loads its resources alongside the course
   type?: ResourceType; category?: Category; stage?: Stage; q?: string; limit?: number;
 }
 

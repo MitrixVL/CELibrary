@@ -43,6 +43,7 @@ export interface Resource {
 
 export interface ResourceFilter {
   courseId?: string | null; // null = General library
+  courseSlug?: string; // lets the course page load its resources alongside the course
   type?: ResourceType;
   category?: Category;
   stage?: Stage;

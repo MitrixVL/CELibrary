@@ -76,12 +76,10 @@ function CourseContent({ slug }: { slug: string }) {
     };
   }, [slug, courseAttempt]);
 
-  const courseId = courseState.data?.id ?? null;
-
+  // Loaded by slug at the same time as the course, not after it: one round trip less on phones.
   useEffect(() => {
-    if (!courseId) return;
     let active = true;
-    getResources({ courseId })
+    getResources({ courseSlug: slug })
       .then((resources) => {
         if (active) setResourcesState({ data: resources, loading: false, error: null });
       })
@@ -91,7 +89,7 @@ function CourseContent({ slug }: { slug: string }) {
     return () => {
       active = false;
     };
-  }, [courseId, resourcesAttempt]);
+  }, [slug, resourcesAttempt]);
 
   const course = courseState.data;
   const allResources = resourcesState.data ?? [];
