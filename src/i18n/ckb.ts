@@ -226,6 +226,8 @@ export const ckb = {
   'home.viewAllSearch': 'گەڕان لە هەموو',
   'home.recentEmptyTitle': 'هێشتا هیچ سەرچاوەیەک نییە',
   'home.recentEmptyDescription': 'ڤیدیۆ، PDF و بەستەرە نوێیەکان هەر کە بڵاوکرانەوە لێرە دەردەکەون.',
+  'home.popularHeading': 'زۆرترین کراوەکان', // check
+  'home.popularSubheading': 'ئەو سەرچاوانەی قوتابیان زۆرتر دەیانکەنەوە.', // check
   'home.statsHeading': 'کورتەی کتێبخانە',
   'home.stats.courses': 'بابەتەکان',
   'home.stats.videos': 'ڤیدیۆکان',

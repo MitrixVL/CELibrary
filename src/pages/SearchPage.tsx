@@ -200,7 +200,7 @@ export default function SearchPage() {
     : t('searchPage.pageTitle');
 
   return (
-    <Layout title={pageTitle}>
+    <Layout title={pageTitle} description={t('searchPage.subtitle')}>
       <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:py-10">
         <header className="space-y-2">
           <h1 className="text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl dark:text-[#F7F4F1]">
@@ -297,12 +297,12 @@ export default function SearchPage() {
         {/* Loading State */}
         {shouldFetch && state.loading && (
           <div className="space-y-6">
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
               {Array.from({ length: 3 }).map((_, idx) => (
                 <CourseCardSkeleton key={idx} />
               ))}
             </div>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {Array.from({ length: 4 }).map((_, idx) => (
                 <ResourceCardSkeleton key={idx} />
               ))}
@@ -380,7 +380,7 @@ export default function SearchPage() {
                     <Badge tone="slate">{courses.length}</Badge>
                   </div>
 
-                  <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                     {courses.map((course) => (
                       <CourseCard key={course.id} course={course} highlightQuery={trimmedQuery} />
                     ))}
@@ -397,7 +397,7 @@ export default function SearchPage() {
                     <Badge tone="slate">{resources.length}</Badge>
                   </div>
 
-                  <div className="grid gap-4 md:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     {resources.map((resource) => (
                       <ResourceCard
                         key={resource.id}

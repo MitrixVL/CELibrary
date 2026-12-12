@@ -111,7 +111,7 @@ function CourseContent({ slug }: { slug: string }) {
   };
 
   return (
-    <Layout title={course?.title}>
+    <Layout title={course?.title} description={course?.description ?? undefined}>
       <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:py-10">
         {courseState.loading && (
           <div className="space-y-6">
@@ -124,7 +124,7 @@ function CourseContent({ slug }: { slug: string }) {
               <Skeleton className="h-8 w-2/3 rounded" />
               <Skeleton variant="text" lines={2} />
             </Card>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {Array.from({ length: 4 }).map((_, idx) => (
                 <ResourceCardSkeleton key={idx} />
               ))}
@@ -223,7 +223,7 @@ function CourseContent({ slug }: { slug: string }) {
 
             {/* Resources Loading / Error / Filters & Groups */}
             {resourcesState.loading && (
-              <div className="grid gap-4 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 {Array.from({ length: 4 }).map((_, idx) => (
                   <ResourceCardSkeleton key={idx} />
                 ))}

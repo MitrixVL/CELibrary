@@ -99,7 +99,7 @@ export default function SuggestPage() {
   const noteLength = values.note.trim().length;
 
   return (
-    <Layout title={t('suggest.pageTitle')}>
+    <Layout title={t('suggest.pageTitle')} description={t('suggest.subtitle')}>
       <div className="mx-auto max-w-2xl space-y-6 px-4 py-8 sm:py-10">
         <Breadcrumb items={[{ label: t('nav.home'), to: '/' }, { label: t('suggest.title') }]} />
 

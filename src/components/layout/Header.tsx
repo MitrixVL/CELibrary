@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { ChevronDown, Menu, Moon, Sun } from 'lucide-react';
+import { ChevronDown, Menu, Moon, Search, Sun } from 'lucide-react';
 import { STAGES } from '../../config';
 import { t } from '../../i18n';
 import { useTheme } from '../../styles/theme';
@@ -132,6 +132,15 @@ export function Header() {
 
           <div className="flex items-center gap-2">
             <HeaderSearch />
+
+            {/* 768 to 1023 px: no room for the search box next to the nav, so an icon opens Search. */}
+            <Link
+              to="/search"
+              aria-label={t('search.label')}
+              className="hidden h-11 w-11 items-center justify-center rounded-full bg-[#F5EFEA] text-[#111111] transition-colors hover:bg-[#ECE3DB] md:flex lg:hidden dark:bg-[#262320] dark:text-[#F7F4F1] dark:hover:bg-[#322E2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-[#F5EFEA] dark:focus-visible:ring-offset-[#141312]"
+            >
+              <Search className="h-4.5 w-4.5" aria-hidden="true" />
+            </Link>
 
             <LanguageButton />
 

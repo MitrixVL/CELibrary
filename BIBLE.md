@@ -208,6 +208,7 @@ Design decisions (read from `src/styles/index.css` and `src/components/ui`):
 - Light theme: white canvas (`#FFFFFF`), stone panels (`#F5EFEA`, hover `#ECE3DB`), warm borders (`#ECE4DD`, `#E7DDD5`), ink text (`#111111`), muted text (`#6C6560`; `#57514C` on ghost buttons).
 - Dark theme: page `#141312`, surfaces `#1E1C1A`, panels `#262320`, borders `#2E2A27` / `#38332F`, text `#F7F4F1`, muted `#B5AEA8`.
 - Accent: there is no blue. Primary buttons are ink (`#111111`, hover `#2A2725`, white text); in dark mode stone (`#F5EFEA`, ink text). Secondary buttons are stone panels; ghost buttons are transparent with a stone hover. Focus rings are ink (stone in dark mode).
+- Placeholders: `#6C6560` (dark `#9D958E`), at least 4.5:1 on the stone input fill.
 - Shapes: cards `rounded-[24px]`, modals `rounded-[28px]`; buttons, badges and chips fully rounded (`rounded-full`); inputs `rounded-2xl` on a stone fill, no border until hover.
 - Pastels (`--color-pastel-*` tokens): rose `#F6CFD4`, amber `#FBE0BC`, violet `#DCD8FF`, teal `#C7F2E2`, blue `#D4E8FF`, slate `#F5EFEA`, each with a darker tint in dark mode.
 - `COURSE_COLORS` keys: `Card accent` fills the whole card with that key's pastel (border one shade darker); `Badge` uses the same tint.

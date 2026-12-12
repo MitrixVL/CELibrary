@@ -43,7 +43,7 @@ export default function GeneralPage() {
   const count = (type: Resource['type']) => resources.filter((r) => r.type === type).length;
 
   return (
-    <Layout title={t('general.pageTitle')}>
+    <Layout title={t('general.pageTitle')} description={t('general.subtitle')}>
       <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:py-10">
         <Breadcrumb items={[{ label: t('nav.home'), to: '/' }, { label: t('general.title') }]} />
 
@@ -89,7 +89,7 @@ export default function GeneralPage() {
         </Card>
 
         {state.status === 'loading' && (
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {Array.from({ length: 4 }).map((_, idx) => (
               <ResourceCardSkeleton key={idx} />
             ))}

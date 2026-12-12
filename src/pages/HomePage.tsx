@@ -12,7 +12,13 @@ import {
 } from 'lucide-react';
 import { STAGES, type CourseColor } from '../config';
 import { t } from '../i18n';
-import { ApiError, getCourses, getRecentResources, getStats } from '../lib/api';
+import {
+  ApiError,
+  getCourses,
+  getPopularResources,
+  getRecentResources,
+  getStats,
+} from '../lib/api';
 import type { Course, Resource, Stats } from '../types';
 import { Layout } from '../components/layout';
 import {
@@ -72,6 +78,8 @@ export default function HomePage() {
     loading: true,
     error: null,
   });
+  // Only resources someone has opened; the row stays hidden until there are any.
+  const [popular, setPopular] = useState<Resource[]>([]);
   const [statsState, setStatsState] = useState<AsyncBlock<Stats>>({
     data: null,
     loading: true,
@@ -105,6 +113,20 @@ export default function HomePage() {
       active = false;
     };
   }, [recentAttempt]);
+
+  useEffect(() => {
+    let active = true;
+    getPopularResources(8)
+      .then((resources) => {
+        if (active) setPopular(resources.filter((r) => r.openCount > 0));
+      })
+      .catch(() => {
+        // A secondary row: on an error it simply stays hidden.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -254,7 +276,7 @@ export default function HomePage() {
           </div>
 
           {coursesState.loading && (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {STAGES.map((stage) => (
                 <Card key={stage.value} className="space-y-3">
                   <Skeleton className="h-5 w-24 rounded" />
@@ -269,7 +291,7 @@ export default function HomePage() {
           )}
 
           {!coursesState.loading && !coursesState.error && coursesState.data && (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {STAGES.map((stage, idx) => {
                 const stageCourses = coursesState.data!.filter((c) => c.stage === stage.value);
                 const courseCount = stageCourses.length;
@@ -341,7 +363,7 @@ export default function HomePage() {
           </div>
 
           {recentState.loading && (
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {Array.from({ length: 8 }).map((_, idx) => (
                 <ResourceCardSkeleton key={idx} />
               ))}
@@ -363,7 +385,7 @@ export default function HomePage() {
             !recentState.error &&
             recentState.data &&
             recentState.data.length > 0 && (
-              <div className="grid gap-4 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 {recentState.data.map((resource) => (
                   <ResourceCard
                     key={resource.id}
@@ -378,7 +400,36 @@ export default function HomePage() {
             )}
         </section>
 
-        {/* 4. Site Stats */}
+        {/* 4. Most opened */}
+        {popular.length > 0 && (
+          <section className="space-y-4" aria-labelledby="home-popular-heading">
+            <div>
+              <h2
+                id="home-popular-heading"
+                className="text-xl font-semibold tracking-tight text-[#111111] dark:text-[#F7F4F1]"
+              >
+                {t('home.popularHeading')}
+              </h2>
+              <p className="mt-1 text-sm text-[#6C6560] dark:text-[#B5AEA8]">
+                {t('home.popularSubheading')}
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {popular.map((resource) => (
+                <ResourceCard
+                  key={resource.id}
+                  resource={resource}
+                  onOpen={(res) => {
+                    fireTrackOpen(res.id);
+                    setOpenedResource(res);
+                  }}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* 5. Site Stats */}
         <section className="space-y-4">
           <h2 className="text-xl font-semibold tracking-tight text-[#111111] dark:text-[#F7F4F1]">
             {t('home.statsHeading')}

@@ -197,7 +197,7 @@ export function HeaderSearch() {
       : undefined;
 
   return (
-    <div ref={wrapperRef} className="relative hidden md:block md:w-56 lg:w-72">
+    <div ref={wrapperRef} className="relative hidden lg:block lg:w-72">
       <form onSubmit={handleSubmit} role="search">
         <SearchInput
           inputRef={inputRef}
