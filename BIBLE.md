@@ -204,7 +204,7 @@ Requirements that hold whatever the design:
   `src/components/ui` and the same theme.
 
 Design decisions (read from `src/styles/index.css` and `src/components/ui`):
-- Fonts: `Plus Jakarta Sans` for Latin text and `Noto Sans Arabic` for Kurdish/Arabic (`[dir="rtl"]` uses `--font-arabic`).
+- Fonts: `Plus Jakarta Sans` for Latin text and `Noto Sans Arabic` for Kurdish/Arabic (`[dir="rtl"]` uses `--font-arabic`). The LTR stack leaves Noto out, and the header's "کوردی" button uses the device's own Arabic-script font, so English visitors never download Noto; Google Fonts load without blocking the first paint.
 - Light theme: white canvas (`#FFFFFF`), stone panels (`#F5EFEA`, hover `#ECE3DB`), warm borders (`#ECE4DD`, `#E7DDD5`), ink text (`#111111`), muted text (`#6C6560`; `#57514C` on ghost buttons).
 - Dark theme: page `#141312`, surfaces `#1E1C1A`, panels `#262320`, borders `#2E2A27` / `#38332F`, text `#F7F4F1`, muted `#B5AEA8`.
 - Accent: there is no blue. Primary buttons are ink (`#111111`, hover `#2A2725`, white text); in dark mode stone (`#F5EFEA`, ink text). Secondary buttons are stone panels; ghost buttons are transparent with a stone hover. Focus rings are ink (stone in dark mode).

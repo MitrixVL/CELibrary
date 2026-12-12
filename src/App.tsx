@@ -4,20 +4,18 @@ import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { LocaleRoot } from './i18n/LocaleRoot';
 import HomePage from './pages/HomePage';
+import StagePage from './pages/StagePage';
+import CoursePage from './pages/CoursePage';
 
-// The home page is in the main bundle; the other pages load on demand, so a phone downloads
-// less before the first page shows. They are fetched in the background once the page is idle,
-// so moving between pages stays instant.
-const loadStage = () => import('./pages/StagePage');
-const loadCourse = () => import('./pages/CoursePage');
+// Home, Stage and Course (the pages students share and land on) are in the main bundle; the
+// others load on demand, so a phone downloads less before the first page shows. They are
+// fetched in the background once the page is idle, so moving between pages stays instant.
 const loadGeneral = () => import('./pages/GeneralPage');
 const loadSearch = () => import('./pages/SearchPage');
 const loadSuggest = () => import('./pages/SuggestPage');
 const loadAbout = () => import('./pages/AboutPage');
 const loadNotFound = () => import('./pages/NotFoundPage');
 
-const StagePage = lazy(loadStage);
-const CoursePage = lazy(loadCourse);
 const GeneralPage = lazy(loadGeneral);
 const SearchPage = lazy(loadSearch);
 const SuggestPage = lazy(loadSuggest);
@@ -31,15 +29,7 @@ const AdminRoutes = lazy(() => import('./pages/admin'));
 function usePrefetchPages() {
   useEffect(() => {
     const prefetch = () => {
-      for (const load of [
-        loadStage,
-        loadCourse,
-        loadSearch,
-        loadGeneral,
-        loadSuggest,
-        loadAbout,
-        loadNotFound,
-      ]) {
+      for (const load of [loadSearch, loadGeneral, loadSuggest, loadAbout, loadNotFound]) {
         void load().catch(() => {
           // offline or a new deploy: the page loads normally when it is opened
         });

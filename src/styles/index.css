@@ -3,8 +3,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans:
-    'Plus Jakarta Sans', 'Noto Sans Arabic', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* No Noto Sans Arabic here: a Kurdish word on an English page (the language button) would
+     make every English visitor download it (166 KB). RTL pages use --font-arabic below. */
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-arabic: 'Noto Sans Arabic', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 1.5rem;
