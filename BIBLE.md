@@ -7,8 +7,8 @@ If you change this file, change the Bible tab in the shared doc too (and the oth
 
 A free online library for Computer Engineering students at the University of Sulaimani.
 Every course has videos (YouTube), PDFs (books, lecture notes, past exams) and useful links,
-organised by stage (year 1 to 4) and semester. Two admins add content through an `/admin`
-page: adding a course or a resource never needs a code change or a redeploy.
+organised by stage (year 1 to 4) and semester. The two people who run it share one admin login
+(username `HKMSSH`) and add content through an `/admin` page: adding a course or a resource never needs a code change or a redeploy.
 
 Goal: a student finds the material for any course in 3 clicks or one search, on a phone.
 
@@ -221,8 +221,9 @@ Design decisions (read from `src/styles/index.css` and `src/components/ui`):
 
 - `/admin/login`: username and password (Supabase Auth). Supabase signs in by email, so a
   username is sent as `<username>@uosce.admin` (`ADMIN_LOGIN_DOMAIN` in `src/config.ts`, an address
-  that never gets mail); a full email still works. Public sign-up is turned off; the two admins
-  are created in the Supabase dashboard and added to the `admins` table.
+  that never gets mail); a full email still works. Public sign-up is turned off. Both people
+  share one login, `HKMSSH` (`hkmssh@uosce.admin`), the only row in the `admins` table; more
+  admins can be added the same way (supabase/README.md section 5).
 - `/admin`: counts and the last 10 resources added, new suggestions.
 - `/admin/courses`: list by stage and semester, add, edit, reorder, publish/unpublish, delete
   (refused while a course still has resources).

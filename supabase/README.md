@@ -11,7 +11,7 @@ The database, logins and PDF storage for CE Library. Do this once, in order.
 
 ## 2. Turn off public sign-up
 
-Only the two admins may have accounts.
+Only the admins may have accounts.
 **Authentication → Sign In / Providers → turn off "Allow new users to sign up" → Save.**
 
 ## 3. Connect the site
@@ -34,23 +34,25 @@ Only the two admins may have accounts.
 
 Run each migration file only once. Later files (`002_...`, `003_...`) are run the same way, in order.
 
-## 5. Make the two admins
+## 5. Make the admin login
 
 Admins sign in at `/admin/login` with a **username**. Supabase only signs in by email, so the
 site sends the username as `<username>@uosce.admin` (lower case). That address never gets mail, so
 a forgotten password is reset here in the dashboard, not by email.
 
+The live site has **one shared login**, `HKMSSH` (`hkmssh@uosce.admin`), used by both people who
+run the library. To set up a login (or add another one later):
+
 1. **Authentication → Users → Add user → Create new user.** Enter `<username>@uosce.admin` (for
-   example `hkmssh@uosce.admin`) and a strong password, and tick **Auto Confirm User**. Do this for
-   both of you.
-2. In the **SQL Editor**, run (with your two usernames):
+   example `hkmssh@uosce.admin`) and a strong password, and tick **Auto Confirm User**.
+2. In the **SQL Editor**, run (with that username):
 
    ```sql
    insert into public.admins (user_id, email)
    select id, email from auth.users
-   where email in ('first@uosce.admin', 'second@uosce.admin');
+   where email = 'hkmssh@uosce.admin';
 
-   select * from public.admins;  -- should list both
+   select * from public.admins;  -- should list it
    ```
 
 To remove an admin later: `delete from public.admins where email = '...';`
