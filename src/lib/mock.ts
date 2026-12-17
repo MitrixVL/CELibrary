@@ -84,6 +84,7 @@ export const mockCourses: Course[] = COURSE_SEEDS.map(
       semester,
       description: `Sample description for ${title}. Real content is added from the admin page.`,
       instructor: null,
+      prefinalWeight: 50,
       color,
       sortOrder: i,
       isPublished: true,

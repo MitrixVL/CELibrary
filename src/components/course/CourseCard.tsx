@@ -5,6 +5,7 @@ import { t } from '../../i18n';
 import type { Course } from '../../types';
 import { Badge, Card } from '../ui';
 import { HighlightText } from '../search';
+import { GradeSplit } from './GradeSplit';
 
 export interface CourseCardProps {
   course: Course;
@@ -52,6 +53,8 @@ export function CourseCard({ course, highlightQuery, className = '' }: CourseCar
                 </span>
               </p>
             )}
+
+            <GradeSplit prefinalWeight={course.prefinalWeight} size="sm" />
 
             {course.description && (
               <p dir="auto" className="line-clamp-2 text-sm text-[#1D1B1A]/75 dark:text-[#C4BCB5]">

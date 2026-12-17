@@ -15,6 +15,8 @@ export interface Course {
   semester: 1 | 2;
   description: string;
   instructor: string | null;
+  /** Share of the grade from the pre-final, 0 to 100; the final exam is the rest. Null = unknown. */
+  prefinalWeight: number | null;
   color: string;
   sortOrder: number;
   isPublished: boolean;

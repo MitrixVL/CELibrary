@@ -8,6 +8,7 @@ import type { Course, Resource } from '../types';
 import { Breadcrumb, Layout } from '../components/layout';
 import { ResourceBrowser, ResourceCardSkeleton } from '../components/resource';
 import { Badge, Button, Card, Skeleton } from '../components/ui';
+import { GradeSplit } from '../components/course';
 import NotFoundPage from './NotFoundPage';
 
 interface CourseLoadState {
@@ -181,6 +182,8 @@ function CourseContent({ slug }: { slug: string }) {
                         <bdi>{course.instructor}</bdi>
                       </p>
                     )}
+
+                    <GradeSplit prefinalWeight={course.prefinalWeight} />
 
                     {course.description && (
                       <p

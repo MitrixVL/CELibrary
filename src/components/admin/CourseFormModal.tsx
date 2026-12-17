@@ -34,6 +34,7 @@ function fromCourse(c: AdminCourse): CourseInput {
     semester: c.semester,
     description: c.description,
     instructor: c.instructor ?? '',
+    prefinal: c.prefinalWeight === null ? '' : String(c.prefinalWeight),
     color: c.color,
     isPublished: c.isPublished,
   };
@@ -184,6 +185,19 @@ export default function CourseFormModal({
           hint="Optional."
           maxLength={100}
           onChange={(e) => set('instructor', e.target.value)}
+        />
+        <Input
+          label="Pre-final %"
+          inputMode="numeric"
+          value={values.prefinal}
+          error={errors.prefinal}
+          hint={
+            /^\d{1,3}$/.test(values.prefinal.trim()) && Number(values.prefinal) <= 100
+              ? `Final exam: ${100 - Number(values.prefinal)}%.`
+              : 'Share of the grade before the final exam, e.g. 50. Empty if not known.'
+          }
+          maxLength={3}
+          onChange={(e) => set('prefinal', e.target.value)}
         />
         <div className="space-y-2">
           <AdminSelect

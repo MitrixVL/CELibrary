@@ -3,7 +3,7 @@ import type { Category, Course, Lang, Resource, ResourceType, Stage } from '../t
 
 /** Columns read for a course, with the type of each of its resources for Course.counts. */
 export const COURSE_COLUMNS =
-  'id, slug, code, title, stage, semester, description, instructor, color, sort_order, is_published, resources(type, is_published)';
+  'id, slug, code, title, stage, semester, description, instructor, prefinal_weight, color, sort_order, is_published, resources(type, is_published)';
 
 const RESOURCE_FIELDS =
   'id, course_id, type, category, title, description, url, file_path, language, tags, source, sort_order, is_published, open_count, created_at';
@@ -23,6 +23,7 @@ export interface CourseRow {
   semester: number;
   description: string;
   instructor: string | null;
+  prefinal_weight?: number | null;
   color: string;
   sort_order: number;
   is_published: boolean;
@@ -62,6 +63,7 @@ export function toCourse(row: CourseRow): Course {
     semester: row.semester as 1 | 2,
     description: row.description ?? '',
     instructor: row.instructor,
+    prefinalWeight: row.prefinal_weight ?? null,
     color: row.color,
     sortOrder: row.sort_order,
     isPublished: row.is_published,

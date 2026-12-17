@@ -243,6 +243,9 @@ export const ckb = {
     'هیچ بابەتێکی بڵاوکراوە لەم وەرزەدا نییە. بابەت یان سەرچاوەیەک دەزانیت کە پێویستە زیاد بکرێت؟',
   'stage.emptySuggestCta': 'پێشنیارکردنی سەرچاوە',
 
+  'course.gradingLabel': 'نمرەدان', // check
+  'course.prefinal': 'پێش کۆتایی {{percent}}٪', // check
+  'course.final': 'کۆتایی {{percent}}٪', // check
   'course.videosCount': '{{count}} ڤیدیۆ',
   'course.pdfsCount': '{{count}} PDF',
   'course.linksCount': '{{count}} بەستەر',

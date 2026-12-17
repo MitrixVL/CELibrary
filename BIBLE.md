@@ -60,6 +60,7 @@ Stages are fixed (1 to 4) and live in `src/config.ts`, not in a table.
 | semester | int | 1 or 2 |
 | description | text | default `''` |
 | instructor | text null | |
+| prefinal_weight | int null | % of the grade from the pre-final, 0 to 100; the final exam is the rest. Null = unknown (migration 004) |
 | color | text | a key from `COURSE_COLORS` in `src/config.ts` |
 | sort_order | int | default 0 |
 | is_published | bool | default true |
@@ -110,6 +111,7 @@ export type Stage = 1 | 2 | 3 | 4;
 export interface Course {
   id: string; slug: string; code: string | null; title: string;
   stage: Stage; semester: 1 | 2; description: string; instructor: string | null;
+  prefinalWeight: number | null; // pre-final % of the grade; the final is 100 minus it
   color: string; sortOrder: number; isPublished: boolean;
   counts: { video: number; pdf: number; link: number };
 }
