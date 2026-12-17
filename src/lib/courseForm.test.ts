@@ -34,6 +34,16 @@ describe('validateCourse', () => {
     expect(validateCourse({ ...valid, slug: 'data--structures' }).slug).toBeDefined();
   });
 
+  it('checks the pre-final share', () => {
+    expect(validateCourse({ ...valid, prefinal: '' })).toEqual({});
+    expect(validateCourse({ ...valid, prefinal: '50' })).toEqual({});
+    expect(validateCourse({ ...valid, prefinal: '0' })).toEqual({});
+    expect(validateCourse({ ...valid, prefinal: '100' })).toEqual({});
+    expect(validateCourse({ ...valid, prefinal: '101' }).prefinal).toBeDefined();
+    expect(validateCourse({ ...valid, prefinal: '-5' }).prefinal).toBeDefined();
+    expect(validateCourse({ ...valid, prefinal: '50.5' }).prefinal).toBeDefined();
+  });
+
   it('checks the lengths the database allows', () => {
     expect(validateCourse({ ...valid, code: 'x'.repeat(31) }).code).toBeDefined();
     expect(validateCourse({ ...valid, instructor: 'x'.repeat(101) }).instructor).toBeDefined();

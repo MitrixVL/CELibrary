@@ -123,6 +123,7 @@ export interface AdminCourse {
   semester: 1 | 2;
   description: string;
   instructor: string | null;
+  prefinalWeight: number | null;
   color: CourseColor;
   sortOrder: number;
   isPublished: boolean;
@@ -139,6 +140,7 @@ interface AdminCourseRow {
   semester: number;
   description: string;
   instructor: string | null;
+  prefinal_weight: number | null;
   color: string;
   sort_order: number;
   is_published: boolean;
@@ -146,7 +148,7 @@ interface AdminCourseRow {
 }
 
 const ADMIN_COURSE_COLUMNS =
-  'id, slug, code, title, stage, semester, description, instructor, color, sort_order, is_published, resources(type)';
+  'id, slug, code, title, stage, semester, description, instructor, prefinal_weight, color, sort_order, is_published, resources(type)';
 
 function toAdminCourse(row: AdminCourseRow): AdminCourse {
   const counts = { video: 0, pdf: 0, link: 0, total: 0 };
@@ -163,6 +165,7 @@ function toAdminCourse(row: AdminCourseRow): AdminCourse {
     semester: row.semester as 1 | 2,
     description: row.description,
     instructor: row.instructor,
+    prefinalWeight: row.prefinal_weight,
     color: row.color as CourseColor,
     sortOrder: row.sort_order,
     isPublished: row.is_published,
@@ -228,6 +231,7 @@ function toCourseRow(input: CourseInput) {
     semester: input.semester,
     description: input.description.trim(),
     instructor: orNull(input.instructor),
+    prefinal_weight: input.prefinal.trim() === '' ? null : Number(input.prefinal),
     color: input.color,
     is_published: input.isPublished,
   };

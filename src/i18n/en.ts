@@ -242,6 +242,9 @@ export const en = {
     'No published courses match this semester. Know a course or resource we should add?',
   'stage.emptySuggestCta': 'Suggest a resource',
 
+  'course.gradingLabel': 'Grading',
+  'course.prefinal': 'Pre-final {{percent}}%',
+  'course.final': 'Final {{percent}}%',
   'course.videosCount': '{{count}} videos',
   'course.pdfsCount': '{{count}} PDFs',
   'course.linksCount': '{{count}} links',

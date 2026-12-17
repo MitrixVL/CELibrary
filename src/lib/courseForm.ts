@@ -10,6 +10,8 @@ export interface CourseInput {
   semester: 1 | 2;
   description: string;
   instructor: string;
+  /** Pre-final share of the grade as typed, "0" to "100"; empty = not known. */
+  prefinal: string;
   color: CourseColor;
   isPublished: boolean;
 }
@@ -39,6 +41,7 @@ export function emptyCourse(stage: Stage = 1, semester: 1 | 2 = 1): CourseInput 
     semester,
     description: '',
     instructor: '',
+    prefinal: '',
     color: COURSE_COLORS[0],
     isPublished: true,
   };
@@ -55,6 +58,9 @@ export function validateCourse(input: CourseInput): CourseErrors {
   if (input.code.trim().length > 30) errors.code = 'Up to 30 characters.';
   if (input.instructor.trim().length > 100) errors.instructor = 'Up to 100 characters.';
   if (input.description.trim().length > 2000) errors.description = 'Up to 2000 characters.';
+  const prefinal = input.prefinal.trim();
+  if (prefinal && !(/^\d{1,3}$/.test(prefinal) && Number(prefinal) <= 100))
+    errors.prefinal = 'A whole number from 0 to 100, or leave it empty.';
   if (![1, 2, 3, 4].includes(input.stage)) errors.stage = 'Choose a stage.';
   if (![1, 2].includes(input.semester)) errors.semester = 'Choose a semester.';
   if (!COURSE_COLORS.includes(input.color)) errors.color = 'Choose a colour.';

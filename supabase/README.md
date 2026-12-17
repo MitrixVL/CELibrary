@@ -32,7 +32,7 @@ Only the admins may have accounts.
 3. Check: **Table Editor** shows `courses`, `resources`, `admins`, `suggestions`, each marked
    RLS enabled; **Storage** shows a public bucket `pdfs`.
 
-Run each migration file only once. Later files (`002_...`, `003_...`) are run the same way, in order.
+Run each migration file only once. Later files (`002_...` to `004_...`) are run the same way, in order.
 
 ## 5. Make the admin login
 
@@ -108,3 +108,7 @@ content or read suggestions and admins.
   the main README); if it ever pauses anyway, open the dashboard and click **Restore**.
 - `003_stats.sql` adds `track_open`, which counts how often each resource is opened (for
   "popular"), and keeps `updated_at` unchanged when only that count changes.
+- `004_course_grades.sql` adds `courses.prefinal_weight`: how much of a course's grade comes from
+  the pre-final (the final exam is the rest). The site shows it as "Pre-final 50% · Final 50%".
+- `curriculum.sql` (not a migration) adds the courses of semesters 1 to 6 from the department's
+  curriculum sheets with their pre-final weights. Run it after 004; running it again is safe.
